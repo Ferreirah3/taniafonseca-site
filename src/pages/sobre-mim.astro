@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Retrato from '../components/Retrato.astro';
+import Chamada from '../components/Chamada.astro';
+import { ligacao, site } from '../lib/site.js';
+---
+<Base
+  titulo="Sobre mim | Tânia Fonseca, Psicóloga"
+  descricao="Percurso e formação de Tânia Fonseca, psicóloga em Aveiro, com cédula profissional n.º 27788 da Ordem dos Psicólogos Portugueses."
+  pagina="sobre-mim"
+>
+  <header class="pagina-topo">
+    <div class="pagina-topo-dentro">
+      <h1>Sobre mim</h1>
+      <p class="entrada">
+        Sou a Tânia Fonseca, psicóloga. Acredito que cada pessoa merece um espaço seguro, próximo e sem julgamentos.
+      </p>
+      <svg class="ramo ramo-pagina" aria-hidden="true"><use href="#ramo" /></svg>
+    </div>
+  </header>
+
+  <div class="conteudo conteudo-duas">
+    <Retrato />
+    <div>
+      <section class="bloco">
+        <h2>Percurso</h2>
+        <p>
+          <span class="pc">Sou licenciada em Psicologia e mestre em Psicologia da Saúde e Reabilitação Neuropsicológica pela
+          Universidade de Aveiro.</span>{' '}
+          Dou consultas no {site.local}, em {site.cidade}, e online, a crianças, adolescentes e adultos.
+        </p>
+        <p><span class="pc">Texto de apresentação da Tânia, por escrever.</span></p>
+      </section>
+
+      <section class="bloco">
+        <h2>Formação</h2>
+        <ul class="lista">
+          <li><span class="pc">Mestrado em Psicologia da Saúde e Reabilitação Neuropsicológica, Universidade de Aveiro</span></li>
+          <li><span class="pc">Licenciatura em Psicologia, Universidade de Aveiro</span></li>
+          <li>Formação em EMDR <span class="pc">nível, entidade e ano por confirmar</span></li>
+        </ul>
+        <p><a class="ligacao" href={ligacao('emdr')}>Saber mais sobre EMDR</a></p>
+      </section>
+
+      <section class="bloco">
+        <h2>Identificação profissional</h2>
+        <p>
+          Membro da Ordem dos Psicólogos Portugueses, com a cédula profissional n.º {site.cedula}.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <Chamada />
+</Base>

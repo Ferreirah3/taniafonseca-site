@@ -1,0 +1,53 @@
+---
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+
+const { titulo, descricao, pagina = '' } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titulo}</title>
+<meta name="description" content={descricao}>
+<!-- Versão de teste: não indexar. Retirar quando o site for publicado. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script is:inline>document.documentElement.classList.add('js');</script>
+</head>
+<body data-pagina={pagina}>
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+<p class="aviso-teste">Versão de teste para revisão. Os textos <span class="pc">assinalados assim</span> ainda estão por confirmar.</p>
+<Cabecalho pagina={pagina} />
+<main id="conteudo">
+<slot />
+</main>
+<Rodape />
+
+<svg class="so-definicoes" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <!-- Recorte curvo da imagem principal, tirado do mockup aprovado -->
+    <clipPath id="recorte-hero" clipPathUnits="objectBoundingBox">
+      <path d="M0.172 0 A0.455 0.712 0 0 0 0.11 1 L1 1 L1 0 Z" />
+    </clipPath>
+    <symbol id="ramo" viewBox="0 0 120 120">
+      <path d="M8 114c32-7 60-26 77-60" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M85 54c-5-19 3-37 21-47 7 20-1 38-21 47z" fill="currentColor" />
+      <path d="M57 90c-15-7-22-22-17-39 15 7 22 22 17 39z" fill="currentColor" />
+      <path d="M72 78c9-13 25-18 42-13-9 13-25 18-42 13z" fill="currentColor" />
+    </symbol>
+    <symbol id="icone-local" viewBox="0 0 24 24">
+      <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z" fill="currentColor" />
+    </symbol>
+    <symbol id="icone-online" viewBox="0 0 24 24">
+      <path d="M5 5h14a1 1 0 0 1 1 1v10H4V6a1 1 0 0 1 1-1zm1 2v7h12V7zM2 18h20v1.5H2z" fill="currentColor" />
+    </symbol>
+  </defs>
+</svg>
+<script is:inline src="assets/site.js"></script>
+</body>
+</html>

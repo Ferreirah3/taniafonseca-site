@@ -1,0 +1,13 @@
+---
+import { marcar } from '../lib/site.js';
+
+const { titulo = 'Quer marcar uma consulta ou esclarecer uma dúvida?' } = Astro.props;
+---
+<section class="chamada">
+  <div class="chamada-dentro">
+    <h2>{titulo}</h2>
+    <p>Envie o seu pedido pelo formulário de contacto. Não precisa de explicar tudo por escrito.</p>
+    <a class="botao" href={marcar}>Marcar consulta</a>
+    <svg class="ramo ramo-chamada" aria-hidden="true"><use href="#ramo" /></svg>
+  </div>
+</section>

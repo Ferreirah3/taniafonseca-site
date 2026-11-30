@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { ligacao } from '../lib/site.js';
+---
+<Base
+  titulo="Política de privacidade | Tânia Fonseca, Psicóloga"
+  descricao="Como são tratados os dados pessoais enviados através do site de Tânia Fonseca, psicóloga."
+  pagina="politica-de-privacidade"
+>
+  <header class="pagina-topo">
+    <div class="pagina-topo-dentro">
+      <h1>Política de privacidade</h1>
+      <p class="entrada">
+        <span class="pc">Rascunho de estrutura. O texto final tem de ser revisto antes da publicação do site.</span>
+      </p>
+    </div>
+  </header>
+
+  <div class="conteudo">
+    <section class="bloco">
+      <h2>Quem é responsável pelos seus dados</h2>
+      <p>
+        Tânia Fonseca, psicóloga, cédula profissional n.º 27788 da Ordem dos Psicólogos Portugueses.
+        Contacto para questões de privacidade: <span class="pc">por confirmar</span>.
+      </p>
+    </section>
+
+    <section class="bloco">
+      <h2>Que dados são recolhidos</h2>
+      <p>
+        Os dados que escreve no formulário de <a href={ligacao('contactos', 'pedido')}>marcação de consulta</a>: nome,
+        email, telemóvel, para quem é a consulta, preferência de modalidade e de horário, e a mensagem, se a
+        escrever. O formulário não pede informação clínica.
+      </p>
+    </section>
+
+    <section class="bloco">
+      <h2>Para que são usados</h2>
+      <p>Apenas para responder ao seu pedido e combinar a consulta. Não são usados para publicidade nem partilhados para outros fins.</p>
+    </section>
+
+    <section class="bloco">
+      <h2>Durante quanto tempo são guardados</h2>
+      <p><span class="pc">Prazo de conservação por definir.</span></p>
+    </section>
+
+    <section class="bloco">
+      <h2>Quem mais tem acesso</h2>
+      <p><span class="pc">Serviços usados para alojar o site e receber os pedidos, por definir quando o formulário for ligado.</span></p>
+    </section>
+
+    <section class="bloco">
+      <h2>Os seus direitos</h2>
+      <p>
+        Pode pedir para consultar, corrigir ou apagar os seus dados, e pode retirar o seu consentimento em qualquer
+        altura. Tem também o direito de apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD).
+      </p>
+    </section>
+
+    <section class="bloco">
+      <h2>Cookies</h2>
+      <p>Este site não usa cookies de publicidade nem de seguimento.</p>
+    </section>
+  </div>
+</Base>

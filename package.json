@@ -1,0 +1,20 @@
+{
+  "name": "taniafonseca-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Site de Tânia Fonseca, Psicóloga",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "preview:bundle": "node scripts/build-preview.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@fontsource-variable/figtree": "*",
+    "@fontsource-variable/source-serif-4": "*"
+  }
+}

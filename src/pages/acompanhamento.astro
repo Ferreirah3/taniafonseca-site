@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Chamada from '../components/Chamada.astro';
+import { ligacao, site } from '../lib/site.js';
+---
+<Base
+  titulo="Acompanhamento psicológico para crianças, adolescentes e adultos | Tânia Fonseca, Psicóloga"
+  descricao="Consulta de psicologia em Aveiro e online para crianças, adolescentes e adultos, com a psicóloga Tânia Fonseca."
+  pagina="acompanhamento"
+>
+  <header class="pagina-topo">
+    <div class="pagina-topo-dentro">
+      <h1>Acompanhamento</h1>
+      <p class="entrada">
+        Cada pessoa chega com uma história e um ritmo próprios. O acompanhamento começa por compreender o que se
+        passa e por definir, em conjunto, o que faz sentido trabalhar.
+      </p>
+      <svg class="ramo ramo-pagina" aria-hidden="true"><use href="#ramo" /></svg>
+    </div>
+  </header>
+
+  <div class="conteudo">
+    <section class="bloco" id="criancas">
+      <h2>Crianças</h2>
+      <p class="destaque">Um espaço seguro para compreender emoções, comportamentos e desafios do dia a dia.</p>
+      <p>
+        <span class="pc">O acompanhamento de crianças faz-se em colaboração com os pais ou cuidadores. O pedido de consulta é feito
+        por um adulto responsável, e a primeira conversa serve para perceber as preocupações da família.</span>
+      </p>
+    </section>
+
+    <section class="bloco" id="adolescentes">
+      <h2>Adolescentes</h2>
+      <p class="destaque">Apoio numa fase de mudança, com escuta, compreensão e orientação.</p>
+      <p>
+        <span class="pc">A adolescência traz mudanças rápidas na escola, nas relações e na forma como cada jovem se vê. As consultas
+        são um espaço do próprio adolescente, e o envolvimento dos pais é combinado de forma clara desde o início.</span>
+      </p>
+    </section>
+
+    <section class="bloco" id="adultos">
+      <h2>Adultos</h2>
+      <p class="destaque">Um acompanhamento próximo para lidar com desafios, transições e etapas da vida.</p>
+      <p>
+        <span class="pc">Há muitas razões para procurar um psicólogo, e não é preciso estar em crise para o fazer. O ponto de partida é
+        sempre aquilo que o traz à consulta.</span>
+      </p>
+    </section>
+
+    <section class="bloco bloco-caixa" id="menores">
+      <h2>Consultas de crianças e adolescentes</h2>
+      <p>
+        <span class="pc">O acompanhamento psicológico de menores requer o consentimento dos pais ou representantes legais. Quando os
+        pais estão separados, o consentimento é pedido a ambos.</span>
+      </p>
+    </section>
+
+    <section class="bloco" id="presencial-e-online">
+      <h2>Presencial ou online</h2>
+      <p>
+        As consultas presenciais decorrem no {site.local}, em {site.cidade}. As consultas online são feitas por
+        videochamada, num horário combinado.
+      </p>
+      <p><a class="ligacao" href={ligacao('perguntas-frequentes')}>Ver as perguntas frequentes</a></p>
+    </section>
+  </div>
+
+  <Chamada />
+</Base>

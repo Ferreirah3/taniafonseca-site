@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import { ligacao, site } from '../lib/site.js';
+---
+<Base
+  titulo="Contactos e marcação de consulta | Tânia Fonseca, Psicóloga"
+  descricao="Peça uma consulta de psicologia com Tânia Fonseca, presencial no Centro de Psicologia do Marquês, em Aveiro, ou online."
+  pagina="contactos"
+>
+  <header class="pagina-topo">
+    <div class="pagina-topo-dentro">
+      <h1>Contactos</h1>
+      <p class="entrada">
+        Para marcar uma consulta ou esclarecer uma dúvida, envie o seu pedido. Respondo assim que possível para
+        combinarmos o dia e a hora.
+      </p>
+      <svg class="ramo ramo-pagina" aria-hidden="true"><use href="#ramo" /></svg>
+    </div>
+  </header>
+
+  <div class="conteudo conteudo-contactos">
+    <section class="bloco onde">
+      <h2>Onde decorrem as consultas</h2>
+      <dl class="dados">
+        <div>
+          <dt>Presencial</dt>
+          <dd>{site.local}, {site.cidade}<br><span class="pc">morada completa por confirmar</span></dd>
+        </div>
+        <div>
+          <dt>Online</dt>
+          <dd>Por videochamada, num horário combinado</dd>
+        </div>
+        <div>
+          <dt>Telefone</dt>
+          <dd><span class="pc">por confirmar</span></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd><span class="pc">por confirmar</span></dd>
+        </div>
+      </dl>
+      <p class="nota">
+        Este site não é um serviço de urgência. Em caso de emergência, ligue 112. Para aconselhamento psicológico,
+        ligue SNS 24: 808 24 24 24.
+      </p>
+    </section>
+
+    <section class="bloco" id="pedido">
+      <h2>Marcar consulta</h2>
+      <form class="formulario" id="formulario-pedido" novalidate>
+        <p class="formulario-ajuda">Os campos assinalados com * são obrigatórios.</p>
+
+        <div class="campo">
+          <label for="nome">Nome *</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required>
+          <p class="erro" id="erro-nome" hidden>Indique o seu nome.</p>
+        </div>
+
+        <div class="campos-lado">
+          <div class="campo">
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <p class="erro" id="erro-email" hidden>Indique um endereço de email válido, por exemplo nome@exemplo.pt.</p>
+          </div>
+          <div class="campo">
+            <label for="telemovel">Telemóvel</label>
+            <input id="telemovel" name="telemovel" type="tel" autocomplete="tel" inputmode="tel">
+          </div>
+        </div>
+
+        <fieldset class="campo">
+          <legend>A consulta é para *</legend>
+          <label class="opcao"><input type="radio" name="para-quem" value="proprio" required> Para mim</label>
+          <label class="opcao"><input type="radio" name="para-quem" value="menor"> Para o meu filho ou a minha filha</label>
+          <p class="erro" id="erro-para-quem" hidden>Indique para quem é a consulta.</p>
+        </fieldset>
+
+        <div class="campo" id="campo-idade" hidden>
+          <label for="idade">Idade da criança ou do adolescente</label>
+          <input id="idade" name="idade" type="number" min="0" max="17" inputmode="numeric">
+          <p class="campo-dica">O pedido de consulta para menores é feito pelos pais ou representantes legais.</p>
+        </div>
+
+        <fieldset class="campo">
+          <legend>Prefere consulta</legend>
+          <label class="opcao"><input type="radio" name="modalidade" value="presencial"> Presencial, em Aveiro</label>
+          <label class="opcao"><input type="radio" name="modalidade" value="online"> Online</label>
+          <label class="opcao"><input type="radio" name="modalidade" value="indiferente" checked> Sem preferência</label>
+        </fieldset>
+
+        <fieldset class="campo">
+          <legend>Quando tem mais disponibilidade</legend>
+          <label class="opcao"><input type="checkbox" name="horario" value="manha"> Manhã</label>
+          <label class="opcao"><input type="checkbox" name="horario" value="tarde"> Tarde</label>
+          <label class="opcao"><input type="checkbox" name="horario" value="fim-do-dia"> Fim do dia</label>
+        </fieldset>
+
+        <div class="campo">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="4"></textarea>
+          <p class="campo-dica">Opcional. Não precisa de descrever a situação em detalhe: falamos disso na consulta.</p>
+        </div>
+
+        <div class="campo campo-consentimento">
+          <label class="opcao">
+            <input type="checkbox" name="consentimento" value="sim" required>
+            <span>
+              Aceito que os meus dados sejam usados para responder a este pedido, de acordo com a{' '}
+              <a href={ligacao('politica-de-privacidade')}>política de privacidade</a>. *
+            </span>
+          </label>
+          <p class="erro" id="erro-consentimento" hidden>Para enviar o pedido, é necessário aceitar a política de privacidade.</p>
+        </div>
+
+        <!-- campo-armadilha para robôs; fica escondido das pessoas -->
+        <div class="armadilha" aria-hidden="true">
+          <label for="website">Não preencha este campo</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button class="botao" type="submit">Enviar pedido</button>
+        <p class="formulario-teste">
+          Formulário em modo de teste: nesta versão o pedido é validado, mas não é enviado nem guardado.
+        </p>
+      </form>
+
+      <div class="confirmacao" id="confirmacao-pedido" role="status" tabindex="-1" hidden>
+        <h3>Pedido validado</h3>
+        <p>
+          Nesta versão de teste, nada foi enviado nem guardado. No site final, o pedido segue para o email da Tânia
+          e esta mensagem confirma o envio.
+        </p>
+        <dl class="dados" id="resumo-pedido"></dl>
+        <button class="botao botao-secundario" type="button" id="novo-pedido">Preencher outro pedido</button>
+      </div>
+    </section>
+  </div>
+</Base>

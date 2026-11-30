@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import Retrato from '../components/Retrato.astro';
+import Chamada from '../components/Chamada.astro';
+import { ligacao, marcar, site } from '../lib/site.js';
+
+const publicos = [
+  {
+    id: 'criancas',
+    titulo: 'Crianças',
+    texto: 'Um espaço seguro para compreender emoções, comportamentos e desafios do dia a dia.',
+  },
+  {
+    id: 'adolescentes',
+    titulo: 'Adolescentes',
+    texto: 'Apoio numa fase de mudança, com escuta, compreensão e orientação.',
+  },
+  {
+    id: 'adultos',
+    titulo: 'Adultos',
+    texto: 'Um acompanhamento próximo para lidar com desafios, transições e etapas da vida.',
+  },
+];
+
+const passos = [
+  {
+    titulo: 'Pedido de consulta',
+    texto: 'Preencha o formulário de contacto. Basta dizer para quem é a consulta e quando tem disponibilidade.',
+  },
+  {
+    titulo: 'Marcação',
+    texto: 'Entro em contacto para marcar a primeira consulta, presencial em Aveiro ou online.',
+  },
+  {
+    titulo: 'Primeira consulta',
+    texto: 'Conversamos sobre o que o traz, esclareço as suas dúvidas e explico como funciona o acompanhamento.',
+  },
+  {
+    titulo: 'Próximos passos',
+    texto: 'No final, decidimos em conjunto se faz sentido continuar e de que forma.',
+  },
+];
+---
+<Base
+  titulo="Tânia Fonseca, Psicóloga | Acompanhamento psicológico em Aveiro e online"
+  descricao="Tânia Fonseca, psicóloga. Acompanhamento psicológico para crianças, adolescentes e adultos, no Centro de Psicologia do Marquês, em Aveiro, e online."
+  pagina="inicio"
+>
+  <section class="hero">
+    <div class="hero-texto">
+      <h1>Acompanhamento psicológico em Aveiro e online</h1>
+      <p class="hero-sub">Crianças, adolescentes e adultos</p>
+      <p class="hero-acoes">
+        <a class="botao" href={marcar}>Marcar consulta</a>
+        <a class="ligacao" href="#primeira-consulta">Como funciona a primeira consulta</a>
+      </p>
+      <svg class="ramo ramo-hero" aria-hidden="true"><use href="#ramo" /></svg>
+    </div>
+    <div class="hero-imagem">
+      <picture>
+        <source srcset="assets/img/hero-consultorio.webp" type="image/webp">
+        <img
+          src="assets/img/hero-consultorio.jpg"
+          alt="Espaço de consulta com duas poltronas azuis, uma mesa redonda e um tapete claro"
+          width="886"
+          height="566"
+          fetchpriority="high"
+        >
+      </picture>
+    </div>
+  </section>
+
+  <section class="publicos" aria-label="A quem se dirige o acompanhamento">
+    <ul class="cartoes">
+      {publicos.map((p) => (
+        <li>
+          <a class="cartao" href={ligacao('acompanhamento', p.id)}>
+            <h2>{p.titulo}</h2>
+            <p>{p.texto}</p>
+            <svg class="ramo ramo-cartao" aria-hidden="true"><use href="#ramo" /></svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <ul class="locais">
+      <li>
+        <svg class="icone" aria-hidden="true"><use href="#icone-local" /></svg>
+        {site.local}, {site.cidade}
+      </li>
+      <li>
+        <svg class="icone" aria-hidden="true"><use href="#icone-online" /></svg>
+        Consultas online
+      </li>
+    </ul>
+  </section>
+
+  <section class="sobre-resumo">
+    <Retrato />
+    <div class="sobre-resumo-texto">
+      <h2>Um pouco sobre mim</h2>
+      <p class="destaque">
+        Sou a Tânia Fonseca, psicóloga. Acredito que cada pessoa merece um espaço seguro, próximo e sem julgamentos.
+      </p>
+      <p><a class="ligacao" href={ligacao('sobre-mim')}>Conheça o meu percurso</a></p>
+      <svg class="ramo ramo-sobre" aria-hidden="true"><use href="#ramo" /></svg>
+    </div>
+  </section>
+
+  <section class="primeira" id="primeira-consulta">
+    <div class="secao-dentro">
+      <h2>Como funciona a primeira consulta</h2>
+      <ol class="passos">
+        {passos.map((passo) => (
+          <li>
+            <h3>{passo.titulo}</h3>
+            <p>{passo.texto}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="nota">
+        <span class="pc">Quando a consulta é para uma criança ou um adolescente, o pedido é feito pelos pais ou representantes legais.</span>
+      </p>
+    </div>
+  </section>
+
+  <Chamada />
+</Base>

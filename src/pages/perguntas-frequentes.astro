@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Chamada from '../components/Chamada.astro';
+
+// "confirmado: false" assinala a resposta como por confirmar pela Tânia.
+const perguntas = [
+  {
+    p: 'Como posso marcar uma consulta?',
+    r: 'Através do formulário de contacto. Depois de receber o seu pedido, entro em contacto para combinarmos o dia e a hora.',
+    confirmado: false,
+  },
+  {
+    p: 'Como é a primeira consulta?',
+    r: 'É uma conversa para perceber o que o traz, esclarecer as suas dúvidas e explicar como funciona o acompanhamento. No final, decidimos em conjunto os próximos passos.',
+    confirmado: false,
+  },
+  {
+    p: 'Quanto tempo dura cada consulta e com que frequência acontece?',
+    r: 'Duração e periodicidade das consultas, por confirmar.',
+    confirmado: false,
+  },
+  {
+    p: 'Qual é o valor da consulta?',
+    r: 'Valor das consultas presenciais e online, por confirmar. O valor é sempre comunicado antes da primeira consulta.',
+    confirmado: false,
+  },
+  {
+    p: 'E se precisar de desmarcar?',
+    r: 'Antecedência mínima e condições para desmarcar, por confirmar.',
+    confirmado: false,
+  },
+  {
+    p: 'As consultas podem ser online?',
+    r: 'Sim. As consultas online são feitas por videochamada. Precisa de uma ligação estável à internet e de um espaço onde possa falar com privacidade.',
+    confirmado: false,
+  },
+  {
+    p: 'O que conversamos nas consultas é confidencial?',
+    r: 'Sim. Os psicólogos estão obrigados a sigilo profissional pelo Código Deontológico da Ordem dos Psicólogos Portugueses. Os limites desse sigilo são explicados na primeira consulta.',
+    confirmado: false,
+  },
+  {
+    p: 'O meu filho precisa de acompanhamento. Como funciona?',
+    r: 'O pedido de consulta é feito pelos pais ou representantes legais, e o acompanhamento de menores requer o seu consentimento. Quando os pais estão separados, o consentimento é pedido a ambos.',
+    confirmado: false,
+  },
+  {
+    p: 'Qual é a diferença entre um psicólogo e um psiquiatra?',
+    r: 'O psiquiatra é médico e pode receitar medicação. O psicólogo faz avaliação e intervenção psicológica e não receita medicação. Em algumas situações, os dois acompanhamentos complementam-se.',
+    confirmado: false,
+  },
+  {
+    p: 'Preciso de ajuda urgente. O que devo fazer?',
+    r: 'Este site não é um serviço de urgência. Em caso de emergência, ligue 112. Para aconselhamento psicológico, ligue SNS 24: 808 24 24 24.',
+    confirmado: true,
+  },
+];
+---
+<Base
+  titulo="Perguntas frequentes | Tânia Fonseca, Psicóloga"
+  descricao="Respostas às dúvidas mais comuns sobre as consultas de psicologia com Tânia Fonseca: marcação, primeira consulta, consultas online e confidencialidade."
+  pagina="perguntas-frequentes"
+>
+  <header class="pagina-topo">
+    <div class="pagina-topo-dentro">
+      <h1>Perguntas frequentes</h1>
+      <p class="entrada">Como funcionam as consultas, presenciais e online, e o que esperar do primeiro contacto.</p>
+      <svg class="ramo ramo-pagina" aria-hidden="true"><use href="#ramo" /></svg>
+    </div>
+  </header>
+
+  <div class="conteudo">
+    <div class="perguntas">
+      {perguntas.map((item) => (
+        <details>
+          <summary>{item.p}</summary>
+          <p>{item.confirmado ? item.r : <span class="pc">{item.r}</span>}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+
+  <Chamada titulo="Não encontrou a resposta que procurava?" />
+</Base>

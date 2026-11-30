@@ -1,0 +1,27 @@
+---
+import { menu, ligacao, marcar } from '../lib/site.js';
+
+const { pagina = '' } = Astro.props;
+---
+<header class="topo">
+  <div class="topo-dentro">
+    <a class="marca" href={ligacao('inicio')} aria-label="Tânia Fonseca, Psicóloga: página inicial">
+      <img src="assets/img/simbolo.svg" alt="" width="64" height="60">
+      <span class="marca-texto">
+        <span class="marca-nome">Tânia Fonseca</span>
+        <span class="marca-papel">Psicóloga</span>
+      </span>
+    </a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Principal">
+      <ul>
+        {menu.map((item) => (
+          <li>
+            <a href={ligacao(item.slug)} aria-current={pagina === item.slug ? 'page' : undefined}>{item.rotulo}</a>
+          </li>
+        ))}
+      </ul>
+      <a class="botao botao-escuro" href={marcar}>Marcar consulta</a>
+    </nav>
+  </div>
+</header>

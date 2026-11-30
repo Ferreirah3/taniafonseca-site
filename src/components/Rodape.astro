@@ -1,0 +1,33 @@
+---
+import { menu, ligacao, site } from '../lib/site.js';
+---
+<footer class="rodape">
+  <div class="rodape-dentro">
+    <div class="rodape-identidade">
+      <p class="rodape-nome">Tânia Fonseca</p>
+      <p>Psicóloga<br>Cédula profissional n.º {site.cedula}, Ordem dos Psicólogos Portugueses</p>
+      <p>
+        Consultas presenciais no {site.local}, em {site.cidade}, e online.<br>
+        Registo na ERS: <span class="pc">por confirmar</span>
+      </p>
+    </div>
+    <nav class="rodape-menu" aria-label="Rodapé">
+      <ul>
+        {menu.map((item) => (
+          <li><a href={ligacao(item.slug)}>{item.rotulo}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="rodape-legal">
+      <ul>
+        <li><a href={ligacao('politica-de-privacidade')}>Política de privacidade</a></li>
+        <li><a href="https://www.livroreclamacoes.pt/inicio" rel="noopener">Livro de Reclamações</a></li>
+      </ul>
+      <p class="rodape-urgencia">
+        Este site não é um serviço de urgência. Em caso de emergência, ligue 112.
+        Para aconselhamento psicológico, ligue SNS 24: 808 24 24 24.
+      </p>
+    </div>
+  </div>
+  <p class="rodape-fim">© 2026 Tânia Fonseca. Todos os direitos reservados.</p>
+</footer>
