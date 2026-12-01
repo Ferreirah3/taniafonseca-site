@@ -16,6 +16,11 @@ export const site = {
   // Mudar para o domínio definitivo quando existir (ex.: 'https://taniafonseca.pt/').
   url: 'https://ferreirah3.github.io/taniafonseca-site/',
 
+  // Endereço do serviço que recebe os pedidos do formulário e os envia por email
+  // à Tânia (Formspark: 'https://submit-form.com/ID-DO-FORMULARIO').
+  // Enquanto estiver a null, o formulário fica em modo de teste e não envia nada.
+  envioFormulario: process.env.ENVIO_FORMULARIO || null,
+
   // Modo de teste: mostra o aviso no topo e pede aos motores de pesquisa para
   // não indexarem. Passar a false no dia da publicação.
   emTeste: true,

@@ -51,7 +51,7 @@ import { ligacao, site } from '../lib/site.js';
 
     <section class="bloco" id="pedido">
       <h2>Marcar consulta</h2>
-      <form class="formulario" id="formulario-pedido" novalidate>
+      <form class="formulario" id="formulario-pedido" novalidate data-envio={site.envioFormulario}>
         <p class="formulario-ajuda">Os campos assinalados com * são obrigatórios.</p>
 
         <div class="campo">
@@ -123,17 +123,34 @@ import { ligacao, site } from '../lib/site.js';
         </div>
 
         <button class="botao" type="submit">Enviar pedido</button>
-        <p class="formulario-teste">
-          Formulário em modo de teste: nesta versão o pedido é validado, mas não é enviado nem guardado.
+        {!site.envioFormulario && (
+          <p class="formulario-teste">
+            Formulário em modo de teste: nesta versão o pedido é validado, mas não é enviado nem guardado.
+          </p>
+        )}
+        <p class="formulario-erro" id="erro-envio" role="alert" tabindex="-1" hidden>
+          Não foi possível enviar o pedido. Verifique a ligação à internet e tente novamente.
         </p>
       </form>
 
       <div class="confirmacao" id="confirmacao-pedido" role="status" tabindex="-1" hidden>
-        <h3>Pedido validado</h3>
-        <p>
-          Nesta versão de teste, nada foi enviado nem guardado. No site final, o pedido segue para o email da Tânia
-          e esta mensagem confirma o envio.
-        </p>
+        {site.envioFormulario ? (
+          <Fragment>
+            <h3>Pedido enviado</h3>
+            <p>
+              Obrigada pelo seu contacto. Recebi o seu pedido e vou responder-lhe pessoalmente, para combinarmos o dia
+              e a hora.
+            </p>
+          </Fragment>
+        ) : (
+          <Fragment>
+            <h3>Pedido validado</h3>
+            <p>
+              Nesta versão de teste, nada foi enviado nem guardado. No site final, o pedido segue para o email da Tânia
+              e esta mensagem confirma o envio.
+            </p>
+          </Fragment>
+        )}
         <dl class="dados" id="resumo-pedido"></dl>
         <button class="botao botao-secundario" type="button" id="novo-pedido">Preencher outro pedido</button>
       </div>

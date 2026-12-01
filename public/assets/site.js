@@ -24,16 +24,19 @@
     });
   }
 
-  // ---------- formulário de marcação (modo de teste) ----------
-  // Nesta versão o pedido é validado no browser e não sai da página.
-  // Para ligar o envio real: enviar os dados para o serviço escolhido
-  // dentro de enviarPedido() e só então mostrar a confirmação.
+  // ---------- formulário de marcação ----------
+  // O pedido é validado no browser. Se o formulário tiver o atributo data-envio
+  // (definido em src/lib/site.js, envioFormulario), os dados seguem para esse
+  // endereço, que os envia por email à Tânia. Sem esse atributo fica em modo
+  // de teste: valida, mostra a confirmação e nada sai da página.
   var formulario = document.getElementById('formulario-pedido');
   if (!formulario) return;
 
   var confirmacao = document.getElementById('confirmacao-pedido');
   var resumo = document.getElementById('resumo-pedido');
   var campoIdade = document.getElementById('campo-idade');
+  var erroEnvio = document.getElementById('erro-envio');
+  var botaoEnviar = formulario.querySelector('button[type="submit"]');
 
   var rotulos = {
     proprio: 'Para mim',
@@ -104,25 +107,71 @@
     resumo.appendChild(linha);
   }
 
-  function enviarPedido() {
+  function camposDoPedido() {
     var horarios = Array.prototype.slice
       .call(formulario.querySelectorAll('[name="horario"]:checked'))
       .map(function (c) { return rotulos[c.value]; })
       .join(', ');
 
-    resumo.textContent = '';
-    linhaResumo('Nome', valor('nome'));
-    linhaResumo('Email', valor('email'));
-    linhaResumo('Telemóvel', valor('telemovel'));
-    linhaResumo('A consulta é', rotulos[valor('para-quem')]);
-    if (valor('para-quem') === 'menor') linhaResumo('Idade', valor('idade'));
-    linhaResumo('Modalidade', rotulos[valor('modalidade')]);
-    linhaResumo('Disponibilidade', horarios);
-    linhaResumo('Mensagem', valor('mensagem'));
+    var campos = [
+      ['Nome', valor('nome')],
+      ['Email', valor('email')],
+      ['Telemóvel', valor('telemovel')],
+      ['A consulta é', rotulos[valor('para-quem')]],
+    ];
+    if (valor('para-quem') === 'menor') campos.push(['Idade', valor('idade')]);
+    campos.push(['Modalidade', rotulos[valor('modalidade')]]);
+    campos.push(['Disponibilidade', horarios]);
+    campos.push(['Mensagem', valor('mensagem')]);
+    return campos;
+  }
 
+  function mostrarConfirmacao(campos) {
+    resumo.textContent = '';
+    campos.forEach(function (campo) { linhaResumo(campo[0], campo[1]); });
     formulario.hidden = true;
     confirmacao.hidden = false;
     confirmacao.focus();
+  }
+
+  function enviarPedido() {
+    var campos = camposDoPedido();
+    var destino = formulario.getAttribute('data-envio');
+    if (!destino) { mostrarConfirmacao(campos); return; } // modo de teste
+
+    // O assunto e o endereço de resposta fazem com que a Tânia possa
+    // responder diretamente a quem fez o pedido.
+    var corpo = {
+      _email: {
+        subject: 'Pedido de consulta pelo site',
+        from: valor('nome'),
+        replyto: valor('email'),
+      },
+    };
+    campos.forEach(function (campo) { if (campo[1]) corpo[campo[0]] = campo[1]; });
+
+    var textoBotao = botaoEnviar.textContent;
+    botaoEnviar.disabled = true;
+    botaoEnviar.textContent = 'A enviar o pedido';
+    erroEnvio.hidden = true;
+
+    fetch(destino, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(corpo),
+    })
+      .then(function (resposta) {
+        if (!resposta.ok) throw new Error('Resposta ' + resposta.status);
+        mostrarConfirmacao(campos);
+      })
+      .catch(function () {
+        erroEnvio.hidden = false;
+        erroEnvio.focus();
+      })
+      .then(function () {
+        botaoEnviar.disabled = false;
+        botaoEnviar.textContent = textoBotao;
+      });
   }
 
   formulario.addEventListener('change', function (evento) {
@@ -140,6 +189,7 @@
   document.getElementById('novo-pedido').addEventListener('click', function () {
     formulario.reset();
     campoIdade.hidden = true;
+    erroEnvio.hidden = true;
     confirmacao.hidden = true;
     formulario.hidden = false;
     formulario.elements.nome.focus();

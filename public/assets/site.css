@@ -875,6 +875,14 @@ a {
   padding-bottom: var(--espaco-secao);
 }
 
+.formulario-erro {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--erro);
+  background: #fbeceb;
+  color: var(--erro);
+}
+
 .conteudo-erro {
   padding-bottom: var(--espaco-secao);
 }

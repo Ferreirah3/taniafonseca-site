@@ -49,8 +49,9 @@ Procurar `class="pc"` e `confirmado: false` para ver o que falta.
    aviso de versão de teste e o `noindex`, liga o endereço canónico e abre o `robots.txt`.
 2. Confirmar todos os textos `pc` e preencher os dados em `src/lib/site.js` (morada, telefone e email
    entram sozinhos nos dados estruturados).
-3. Ligar o formulário a um serviço de envio em `public/assets/site.js` (`enviarPedido`) e configurar
-   nesse serviço o email automático de confirmação a quem pede a consulta.
+3. Ligar o envio do formulário: pôr em `envioFormulario` (`src/lib/site.js`) o endereço do formulário no
+   Formspark (`https://submit-form.com/ID`). Cada pedido passa a chegar por email à Tânia. Enquanto
+   estiver a `null`, o formulário fica em modo de teste. Nomear o serviço na política de privacidade.
 4. Fechar a política de privacidade, o número de registo na ERS e a ligação ao Livro de Reclamações.
 5. Trocar o lugar reservado do retrato e a imagem do consultório por fotografias reais.
 6. Registar o site no Google Search Console e enviar `sitemap.xml`.
