@@ -1451,18 +1451,19 @@ body > header .botao {
 
 .neve span {
   position: absolute;
-  top: -12px;
-  border-radius: 50%;
-  background: var(--azul);
-  opacity: 0.26;
-  animation: nevar linear infinite;
+  top: -28px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23438cb5' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 6l-2.2-2M12 6l2.2-2M12 18l-2.2 2M12 18l2.2 2M6.8 9 4 8.6M6.8 9l-.6-2.8M17.2 15l2.8.4M17.2 15l.6 2.8M17.2 9l2.8-.4M17.2 9l.6-2.8M6.8 15 4 15.4M6.8 15l-.6 2.8'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation:
+    nevar var(--queda, 12s) linear var(--atraso, 0s) infinite,
+    neve-balancar var(--balanco, 5s) ease-in-out var(--atraso, 0s) infinite alternate,
+    neve-girar var(--giro, 10s) linear infinite;
 }
 
 .neve span.neve-clique {
-  width: 7px;
-  height: 7px;
+  width: 16px;
+  height: 16px;
   opacity: 0;
-  animation: nevar-clique 1.3s ease-in forwards;
+  animation: nevar-clique 1.5s ease-out forwards;
 }
 
 .neve-botao {
@@ -1485,11 +1486,20 @@ body > header .botao {
 }
 
 @keyframes nevar {
-  from { top: -12px; transform: translateX(0); }
-  to { top: 100%; transform: translateX(28px); }
+  from { top: -28px; }
+  to { top: 100%; }
+}
+
+@keyframes neve-balancar {
+  from { translate: 0 0; }
+  to { translate: var(--desvio, 20px) 0; }
+}
+
+@keyframes neve-girar {
+  to { rotate: 360deg; }
 }
 
 @keyframes nevar-clique {
-  0% { opacity: 0.55; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(140px); }
+  0% { opacity: 0.75; translate: 0 0; rotate: 0deg; scale: 0.6; }
+  100% { opacity: 0; translate: var(--dx, 0) var(--dy, 120px); rotate: 220deg; scale: 1.1; }
 }

@@ -110,14 +110,15 @@ import { ligacao, site } from '../lib/site.js';
         <fieldset class="campo">
           <legend>A consulta é para *</legend>
           <label class="opcao"><input type="radio" name="para-quem" value="proprio" required> Para mim</label>
-          <label class="opcao"><input type="radio" name="para-quem" value="menor"> Para o meu filho ou a minha filha</label>
+          <label class="opcao"><input type="radio" name="para-quem" value="menor"> Para um menor de 18 anos</label>
           <p class="erro" id="erro-para-quem" hidden>Indique para quem é a consulta.</p>
         </fieldset>
 
         <div class="campo" id="campo-idade" hidden>
-          <label for="idade">Idade da criança ou do adolescente</label>
-          <input id="idade" name="idade" type="number" min="0" max="17" inputmode="numeric">
-          <p class="campo-dica">O pedido de consulta para menores é feito pelos pais ou representantes legais.</p>
+          <label for="idade" id="rotulo-idade">Idade</label>
+          <input id="idade" name="idade" type="number" min="0" max="120" inputmode="numeric">
+          <p class="campo-dica" id="dica-idade">O pedido de consulta para menores é feito pelos pais ou representantes legais.</p>
+          <p class="erro" id="erro-idade" hidden>Se tem menos de 18 anos, o pedido tem de ser feito pelos seus pais ou representantes legais, escolhendo "Para um menor de 18 anos".</p>
         </div>
 
         <fieldset class="campo">
@@ -129,6 +130,8 @@ import { ligacao, site } from '../lib/site.js';
 
         <fieldset class="campo">
           <legend>Quando tem mais disponibilidade</legend>
+          <label class="opcao"><input type="checkbox" name="dias" value="dias-uteis"> Dias úteis</label>
+          <label class="opcao"><input type="checkbox" name="dias" value="fim-de-semana"> Fim de semana</label>
           <label class="opcao"><input type="checkbox" name="horario" value="manha"> Manhã</label>
           <label class="opcao"><input type="checkbox" name="horario" value="tarde"> Tarde</label>
           <label class="opcao"><input type="checkbox" name="horario" value="fim-do-dia"> Fim do dia</label>

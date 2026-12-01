@@ -38,14 +38,18 @@
     var neve = document.createElement('div');
     neve.className = 'neve';
     neve.setAttribute('aria-hidden', 'true');
-    for (var i = 0; i < 18; i += 1) {
+    for (var i = 0; i < 28; i += 1) {
       var floco = document.createElement('span');
-      var tamanho = 4 + Math.random() * 6;
+      var tamanho = 9 + Math.random() * 15;
       floco.style.left = (Math.random() * 100) + '%';
       floco.style.width = tamanho + 'px';
       floco.style.height = tamanho + 'px';
-      floco.style.animationDuration = (10 + Math.random() * 8) + 's';
-      floco.style.animationDelay = (-Math.random() * 18) + 's';
+      floco.style.opacity = (0.22 + Math.random() * 0.4).toFixed(2);
+      floco.style.setProperty('--queda', (9 + Math.random() * 9).toFixed(1) + 's');
+      floco.style.setProperty('--balanco', (3 + Math.random() * 4).toFixed(1) + 's');
+      floco.style.setProperty('--giro', (6 + Math.random() * 10).toFixed(1) + 's');
+      floco.style.setProperty('--atraso', (-Math.random() * 18).toFixed(1) + 's');
+      floco.style.setProperty('--desvio', (10 + Math.random() * 26).toFixed(0) + 'px');
       neve.appendChild(floco);
     }
 
@@ -69,12 +73,16 @@
     hero.addEventListener('click', function (evento) {
       if (neveParada || evento.target.closest('a, button')) return;
       var caixa = hero.getBoundingClientRect();
-      for (var n = 0; n < 7; n += 1) {
+      for (var n = 0; n < 10; n += 1) {
         var extra = document.createElement('span');
+        var angulo = Math.random() * Math.PI * 2;
+        var forca = 30 + Math.random() * 70;
         extra.className = 'neve-clique';
-        extra.style.left = (evento.clientX - caixa.left + (Math.random() * 60 - 30)) + 'px';
-        extra.style.top = (evento.clientY - caixa.top) + 'px';
-        extra.style.animationDelay = (n * 70) + 'ms';
+        extra.style.left = (evento.clientX - caixa.left - 8) + 'px';
+        extra.style.top = (evento.clientY - caixa.top - 8) + 'px';
+        extra.style.setProperty('--dx', (Math.cos(angulo) * forca).toFixed(0) + 'px');
+        extra.style.setProperty('--dy', (Math.sin(angulo) * forca * 0.6 + 90).toFixed(0) + 'px');
+        extra.style.animationDelay = (n * 40) + 'ms';
         extra.addEventListener('animationend', function (fim) { fim.target.remove(); });
         neve.appendChild(extra);
       }
@@ -113,7 +121,9 @@
 
   var rotulos = {
     proprio: 'Para mim',
-    menor: 'Para o meu filho ou a minha filha',
+    menor: 'Para um menor de 18 anos',
+    'dias-uteis': 'Dias úteis',
+    'fim-de-semana': 'Fim de semana',
     presencial: 'Presencial, em Aveiro',
     online: 'Online',
     indiferente: 'Sem preferência',
@@ -160,6 +170,12 @@
     marcarErro('erro-para-quem', paraQuem, semParaQuem);
     if (semParaQuem) primeiro = primeiro || paraQuem[0];
 
+    // Quem pede para si tem de ser maior de idade; para menores, pedem os pais.
+    var idade = formulario.elements.idade;
+    var menorPorSi = valor('para-quem') === 'proprio' && idade.value !== '' && Number(idade.value) < 18;
+    marcarErro('erro-idade', [idade], menorPorSi);
+    if (menorPorSi) primeiro = primeiro || idade;
+
     var semConsentimento = !consentimento.checked;
     marcarErro('erro-consentimento', [consentimento], semConsentimento);
     if (semConsentimento) primeiro = primeiro || consentimento;
@@ -182,7 +198,7 @@
 
   function camposDoPedido() {
     var horarios = Array.prototype.slice
-      .call(formulario.querySelectorAll('[name="horario"]:checked'))
+      .call(formulario.querySelectorAll('[name="dias"]:checked, [name="horario"]:checked'))
       .map(function (c) { return rotulos[c.value]; })
       .join(', ');
 
@@ -192,7 +208,7 @@
       ['Telemóvel', valor('telemovel')],
       ['A consulta é', rotulos[valor('para-quem')]],
     ];
-    if (valor('para-quem') === 'menor') campos.push(['Idade', valor('idade')]);
+    campos.push(['Idade', valor('idade')]);
     campos.push(['Modalidade', rotulos[valor('modalidade')]]);
     campos.push(['Disponibilidade', horarios]);
     campos.push(['Mensagem', valor('mensagem')]);
@@ -249,7 +265,13 @@
 
   formulario.addEventListener('change', function (evento) {
     if (evento.target.name === 'para-quem') {
-      campoIdade.hidden = evento.target.value !== 'menor';
+      // A idade é pedida nos dois casos; muda a pergunta e os limites.
+      var paraMenor = evento.target.value === 'menor';
+      campoIdade.hidden = false;
+      document.getElementById('rotulo-idade').textContent = paraMenor ? 'Idade da criança ou do adolescente' : 'A sua idade';
+      document.getElementById('dica-idade').hidden = !paraMenor;
+      formulario.elements.idade.max = paraMenor ? '17' : '120';
+      marcarErro('erro-idade', [formulario.elements.idade], false);
     }
   });
 

@@ -19,7 +19,8 @@ export const site = {
   // Número para o botão de WhatsApp, só com algarismos e indicativo (ex.: '351912345678').
   // A null, o botão não aparece.
   whatsapp: null,
-  email: null,
+  // Email profissional da Tânia, confirmado a 1 de dezembro de 2026.
+  email: 'psi.tfonseca@gmail.com',
   registoErs: '174966',
   // Localização do centro, para o mapa da página de contactos.
   mapa: { lat: 40.63879, lon: -8.65196, idGoogle: 'ChIJ7Xe1XxqZIw0RN6f7OzxuBTo' },
