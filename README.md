@@ -83,3 +83,7 @@ Procurar `class="pc"` e `confirmado: false` para ver o que falta.
   ```
 
 - Testes: `testes/testar_folhas.py <url> <pasta de capturas>`. Em `testes/testar_site.py`, o segundo argumento é `-` (a pré-visualização numa só página já não é gerada).
+
+## Fotografias
+
+As três fotografias da Tânia em `public/assets/img/` (`tania-fonseca`, `tania-fonseca-rosto`, `tania-fonseca-formacao`) partem dos ficheiros que ela enviou e foram tratadas com `ferramentas/tratar_fotos.py`: fundo preto trocado pelo azul da marca, tons suavizados, recorte e ampliação. O rosto não é alterado. Os originais não estão no repositório.

@@ -2237,3 +2237,49 @@ html:not(.js) .folhas-dica {
   gap: 0.75rem 1rem;
   margin: 1.25rem 0;
 }
+
+/* ---------- fotografias da Tânia ---------- */
+/* Em Sobre mim há duas: o retrato e uma fotografia mais descontraída, por baixo. */
+.sobre-fotos {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.retrato-segunda {
+  max-width: 17rem;
+  margin-left: auto;
+  border-radius: 1.25rem;
+}
+
+/* em ecrãs estreitos, a segunda fotografia passa para depois do texto */
+@media (max-width: 56rem) {
+  .sobre-fotos {
+    display: contents;
+  }
+
+  .sobre-texto {
+    order: 2;
+  }
+
+  .retrato-segunda {
+    order: 3;
+    max-width: 16rem;
+    margin-left: 0;
+  }
+}
+
+.quem-responde {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.75rem;
+  color: var(--azul-noite);
+}
+
+.quem-responde img {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}

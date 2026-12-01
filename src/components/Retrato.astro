@@ -1,10 +1,12 @@
 ---
-// Fotografia de retrato enviada pela Tânia no formulário (pergunta H5), a 1 de dezembro de 2026.
-// O ficheiro tem 407 px de largura: serve para este tamanho, mas não para ampliar.
+// Retrato da Tânia. Parte de uma fotografia de estúdio que ela enviou no formulário
+// (pergunta H5), tratada a 1 de dezembro de 2026: o fundo preto passou a azul da marca,
+// os tons foram suavizados e a imagem foi ampliada para o dobro. O rosto não foi alterado.
+// O tratamento está em ferramentas/tratar_fotos.py; os originais ficam fora do repositório, na Drive.
 ---
 <figure class="retrato">
   <picture>
-    <source srcset="assets/img/tania-fonseca.webp" type="image/webp">
-    <img class="retrato-foto" src="assets/img/tania-fonseca.jpg" alt="Tânia Fonseca" width="407" height="543" loading="lazy">
+    <source srcset="assets/img/tania-fonseca-407.webp 407w, assets/img/tania-fonseca.webp 814w" sizes="(max-width: 56rem) 80vw, 22rem" type="image/webp">
+    <img class="retrato-foto" src="assets/img/tania-fonseca.jpg" alt="Tânia Fonseca" width="814" height="1085" loading="lazy">
   </picture>
 </figure>

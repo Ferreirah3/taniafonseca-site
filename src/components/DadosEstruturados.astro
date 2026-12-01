@@ -26,6 +26,7 @@ const pessoa = {
   memberOf: { '@type': 'Organization', name: 'Ordem dos Psicólogos Portugueses' },
   identifier: { '@type': 'PropertyValue', name: 'Cédula profissional', value: site.cedula },
   knowsLanguage: 'pt',
+  image: absoluta('assets/img/tania-fonseca.jpg'),
   ...(site.telefone ? { telephone: site.telefone } : {}),
   ...(site.email ? { email: site.email } : {}),
 };
