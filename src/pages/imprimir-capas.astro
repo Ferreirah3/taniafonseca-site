@@ -1,0 +1,93 @@
+---
+// Capas e imagem de perfil para LinkedIn, perfil no Google e Facebook, e símbolo para a assinatura de email.
+// Não é publicado. As imagens são geradas com ferramentas/gerar_digital.py.
+import simbolo from '../../public/assets/img/simbolo.svg?raw';
+---
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Capas</title>
+<meta name="robots" content="noindex, nofollow">
+<style is:inline>
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-4-latin.woff2") format("woff2"); font-weight: 200 900; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-latin.woff2") format("woff2"); font-weight: 300 900; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Figtree", system-ui, sans-serif; color: #14304a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+p { margin: 0; }
+.claro path[fill="#08294B"] { fill: #f7f3ef; }
+.claro path[fill="#40688E"] { fill: #a9cbe2; }
+.serifa { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; }
+body { background: #777; }
+.capa { position: relative; display: flex; align-items: center; overflow: hidden; margin-bottom: 30px; background: #08294b; color: #f7f3ef; }
+.capa svg { display: block; width: auto; }
+.fundo { position: absolute; opacity: 0.07; }
+.nome { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; line-height: 1.04; color: #f7f3ef; }
+.papel { font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: #a9cbe2; }
+.frase { color: #ddeaf3; line-height: 1.3; }
+.sitio { font-weight: 700; color: #f7f3ef; }
+.coluna { display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center; }
+
+#capa-linkedin { width: 1584px; height: 396px; padding-left: 560px; gap: 34px; }
+#capa-linkedin .fundo { right: -70px; top: -60px; }
+#capa-linkedin .fundo svg { height: 520px; }
+#capa-linkedin .simb svg { height: 176px; }
+#capa-linkedin .nome { font-size: 54px; }
+#capa-linkedin .papel { margin-top: 10px; font-size: 15px; }
+#capa-linkedin .lado { margin-left: 26px; padding-left: 44px; border-left: 2px solid #40688e; }
+#capa-linkedin .frase { max-width: 400px; font-size: 25px; }
+#capa-linkedin .sitio { margin-top: 12px; font-size: 22px; }
+
+#capa-facebook { width: 1640px; height: 624px; }
+#capa-google { width: 1024px; height: 576px; }
+#capa-facebook .fundo { right: -120px; top: -90px; }
+#capa-facebook .fundo svg { height: 820px; }
+#capa-google .fundo { right: -110px; top: -70px; }
+#capa-google .fundo svg { height: 720px; }
+#capa-facebook .simb svg { height: 170px; }
+#capa-facebook .nome { margin-top: 22px; font-size: 62px; }
+#capa-facebook .papel { margin-top: 10px; font-size: 16px; }
+#capa-facebook .frase { margin-top: 26px; max-width: 760px; font-size: 27px; }
+#capa-facebook .sitio { margin-top: 12px; font-size: 24px; }
+#capa-google .simb svg { height: 150px; }
+#capa-google .nome { margin-top: 20px; font-size: 54px; }
+#capa-google .papel { margin-top: 9px; font-size: 14px; }
+#capa-google .frase { margin-top: 22px; max-width: 640px; font-size: 23px; }
+#capa-google .sitio { margin-top: 10px; font-size: 21px; }
+
+#perfil { width: 800px; height: 800px; justify-content: center; }
+#perfil svg { height: 400px; }
+#simbolo-assinatura { display: inline-block; margin-bottom: 30px; }
+#simbolo-assinatura svg { display: block; width: auto; height: 192px; }
+</style>
+</head>
+<body>
+<div class="capa" id="capa-linkedin">
+  <div class="fundo claro" set:html={simbolo} />
+  <div class="simb claro" set:html={simbolo} />
+  <div>
+    <p class="nome">Tânia Fonseca</p>
+    <p class="papel">Psicóloga</p>
+  </div>
+  <div class="lado">
+    <p class="frase">Acompanhamento psicológico para crianças, adolescentes e adultos, em Aveiro e online</p>
+    <p class="sitio">taniafonseca.pt</p>
+  </div>
+</div>
+{['capa-facebook', 'capa-google'].map((id) => (
+  <div class="capa" id={id}>
+    <div class="fundo claro" set:html={simbolo} />
+    <div class="coluna">
+      <div class="simb claro" set:html={simbolo} />
+      <p class="nome">Tânia Fonseca</p>
+      <p class="papel">Psicóloga</p>
+      <p class="frase">Acompanhamento psicológico para crianças, adolescentes e adultos, em Aveiro e online</p>
+      <p class="sitio">taniafonseca.pt</p>
+    </div>
+  </div>
+))}
+<div class="capa" id="perfil"><div class="claro" set:html={simbolo} /></div>
+<div id="simbolo-assinatura" set:html={simbolo} />
+</body>
+</html>

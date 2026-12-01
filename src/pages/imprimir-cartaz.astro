@@ -1,0 +1,72 @@
+---
+// Cartaz A4 para a sala de espera, com código QR. Sem cor até à margem. Não é publicado.
+import simbolo from '../../public/assets/img/simbolo.svg?raw';
+import Emocao from '../components/Emocao.astro';
+import { site } from '../lib/site.js';
+import { qrSite } from '../lib/qr.js';
+---
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Cartaz</title>
+<meta name="robots" content="noindex, nofollow">
+<style is:inline>
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-4-latin.woff2") format("woff2"); font-weight: 200 900; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-latin.woff2") format("woff2"); font-weight: 300 900; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Figtree", system-ui, sans-serif; color: #14304a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+p { margin: 0; }
+.claro path[fill="#08294B"] { fill: #f7f3ef; }
+.claro path[fill="#40688E"] { fill: #a9cbe2; }
+.serifa { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; }
+@page { size: A4; margin: 0; }
+.folha { display: flex; flex-direction: column; width: 210mm; height: 297mm; padding: 18mm 18mm 15mm; overflow: hidden; background: #fff; }
+.marca { display: flex; align-items: center; gap: 5mm; }
+.marca svg { display: block; width: auto; height: 24mm; }
+.marca .nome { font-size: 21pt; line-height: 1.05; color: #08294b; }
+.marca .papel { margin-top: 1mm; font-size: 8.5pt; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #40688e; }
+h1 { margin: 22mm 0 0; font-family: "Source Serif 4", Georgia, serif; font-size: 50pt; font-weight: 700; line-height: 1.02; letter-spacing: -0.015em; color: #08294b; }
+.para { margin-top: 7mm; font-size: 19pt; line-height: 1.3; color: #40688e; }
+.painel { display: flex; align-items: center; gap: 12mm; margin-top: auto; padding: 12mm; border-radius: 7mm; background: #08294b; color: #f7f3ef; }
+.painel .qr svg { display: block; width: 62mm; height: 62mm; border-radius: 3mm; }
+.painel .serifa { font-size: 24pt; line-height: 1.1; color: #f7f3ef; }
+.painel .como { margin-top: 4mm; font-size: 13.5pt; line-height: 1.35; color: #ddeaf3; }
+.painel .sitio { margin-top: 6mm; font-size: 17pt; font-weight: 700; }
+.fim { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 10mm; }
+.fim .contactos { font-size: 13pt; line-height: 1.5; }
+.fim .contactos strong { font-size: 17pt; color: #08294b; }
+.fim .legal { margin-top: 3mm; font-size: 8.5pt; color: #51666f; }
+.fim .emocao { display: block; width: 26mm; height: auto; overflow: visible; }
+</style>
+</head>
+<body>
+<section class="folha">
+  <div class="marca">
+    <div set:html={simbolo} />
+    <div>
+      <p class="nome serifa">{site.nome}</p>
+      <p class="papel">{site.designacao}</p>
+    </div>
+  </div>
+  <h1>Acompanhamento psicológico</h1>
+  <p class="para">Para crianças, adolescentes e adultos.<br>Em Aveiro e online.</p>
+  <div class="painel">
+    <div class="qr" set:html={qrSite} />
+    <div>
+      <p class="serifa">Quer saber mais ou pedir uma consulta?</p>
+      <p class="como">Aponte a câmara do telemóvel para o código. Não precisa de explicar tudo por escrito.</p>
+      <p class="sitio">taniafonseca.pt</p>
+    </div>
+  </div>
+  <div class="fim">
+    <div>
+      <p class="contactos"><strong>{site.telefone}</strong><br>{site.email}</p>
+      <p class="legal">Cédula profissional n.º {site.cedula} da Ordem dos Psicólogos Portugueses</p>
+    </div>
+    <Emocao tipo="curiosidade" decorativa />
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,76 @@
+---
+// Assinatura de email da Tânia. Página de apoio: não está no menu nem no sitemap e não é indexada.
+// Abre-se, carrega-se em "Copiar assinatura" e cola-se nas definições do Gmail.
+import { site } from '../lib/site.js';
+const telefoneLigacao = `+351${site.telefone.replace(/\s/g, '')}`;
+---
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assinatura de email | Tânia Fonseca</title>
+<meta name="robots" content="noindex, nofollow">
+<style is:inline>
+body { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; color: #14304a; background: #f7f3ef; }
+h1 { margin: 0 0 0.5rem; font-family: Georgia, serif; font-size: 1.7rem; color: #08294b; }
+ol { padding-left: 1.2rem; }
+.caixa { margin: 1.5rem 0; padding: 1.5rem; border: 1px solid #c9d6df; border-radius: 0.75rem; background: #fff; }
+button { padding: 0.7rem 1.1rem; border: 0; border-radius: 0.5rem; background: #08294b; font: inherit; font-weight: 600; color: #fff; cursor: pointer; }
+button:focus-visible { outline: 3px solid #438cb5; outline-offset: 2px; }
+#estado { margin-left: 0.75rem; color: #2b6e99; }
+</style>
+</head>
+<body>
+<h1>Assinatura de email</h1>
+<p>Para usar no Gmail:</p>
+<ol>
+  <li>Carregue em «Copiar assinatura».</li>
+  <li>No Gmail, abra Definições, «Ver todas as definições», e desça até «Assinatura».</li>
+  <li>Crie uma assinatura nova, cole (Ctrl+V) e guarde as alterações no fim da página.</li>
+</ol>
+<div class="caixa">
+  <div id="assinatura">
+    <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#14304a;">
+      <tr>
+        <td style="padding:0 16px 0 0;vertical-align:middle;">
+          <img src="https://taniafonseca.pt/assets/img/simbolo-assinatura.png" width="68" height="64" alt="Tânia Fonseca, Psicóloga" style="display:block;border:0;">
+        </td>
+        <td style="padding:0 0 0 16px;border-left:2px solid #c9d6df;vertical-align:middle;">
+          <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:bold;line-height:1.2;color:#08294b;">{site.nome}</p>
+          <p style="margin:2px 0 0;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#40688e;">{site.designacao}</p>
+          <p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:#14304a;">
+            <a href={`tel:${telefoneLigacao}`} style="color:#14304a;text-decoration:none;">{site.telefone}</a>
+            &nbsp;|&nbsp; <a href="https://taniafonseca.pt" style="color:#2b6e99;text-decoration:none;font-weight:bold;">taniafonseca.pt</a><br>
+            Centro de Psicologia do Marquês, Aveiro<br>
+            <span style="font-size:11px;color:#51666f;">Cédula profissional n.º {site.cedula} da Ordem dos Psicólogos Portugueses</span>
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" style="padding:10px 0 0;font-size:11px;line-height:1.4;color:#51666f;">Se recebeu esta mensagem por engano, por favor avise-me e apague-a.</td>
+      </tr>
+    </table>
+  </div>
+</div>
+<button type="button" id="copiar">Copiar assinatura</button><span id="estado" role="status"></span>
+<script is:inline>
+document.getElementById('copiar').addEventListener('click', async () => {
+  const el = document.getElementById('assinatura');
+  const estado = document.getElementById('estado');
+  try {
+    await navigator.clipboard.write([new ClipboardItem({
+      'text/html': new Blob([el.innerHTML], { type: 'text/html' }),
+      'text/plain': new Blob([el.innerText], { type: 'text/plain' }),
+    })]);
+    estado.textContent = 'Copiada. Cole no Gmail.';
+  } catch (e) {
+    const sel = window.getSelection(); const r = document.createRange();
+    r.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(r);
+    const ok = document.execCommand('copy');
+    estado.textContent = ok ? 'Copiada. Cole no Gmail.' : 'Selecionada. Carregue em Ctrl+C para copiar.';
+  }
+});
+</script>
+</body>
+</html>
