@@ -13,8 +13,9 @@ export const site = {
   registoErs: null,
 
   // Endereço público onde este build é servido, com barra no fim.
-  // Mudar para o domínio definitivo quando existir (ex.: 'https://taniafonseca.pt/').
-  url: 'https://ferreirah3.github.io/taniafonseca-site/',
+  // Domínio registado a 1 de dezembro de 2026 (PTServidor). O ficheiro public/CNAME
+  // diz ao GitHub Pages para servir o site neste domínio.
+  url: 'https://taniafonseca.pt/',
 
   // Endereço do serviço que recebe os pedidos do formulário e os envia por email
   // à Tânia (Formspark: 'https://submit-form.com/ID-DO-FORMULARIO').
