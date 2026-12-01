@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Retrato from '../components/Retrato.astro';
 import Chamada from '../components/Chamada.astro';
 import Emocao from '../components/Emocao.astro';
+import { folhasRevistas } from '../lib/folhas.js';
 import { ligacao, marcar, site } from '../lib/site.js';
 
 const publicos = [
@@ -125,6 +126,7 @@ const passos = [
     </div>
   </section>
 
+  {folhasRevistas && (
   <section class="folhas-convite">
     <div class="folhas-convite-dentro">
       <div class="folhas-convite-figuras" aria-hidden="true">
@@ -143,6 +145,7 @@ const passos = [
       </div>
     </div>
   </section>
+  )}
 
   <Chamada />
 </Base>

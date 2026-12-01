@@ -55,12 +55,18 @@ with sync_playwright() as p:
     check(page.locator("#folha-raiva").is_visible() and page.locator(".folha-ficha:visible").count() == 1, "endereço com #folha-raiva abre a ficha da Raiva")
     for f in ["assets/materiais/cartas-das-emocoes.pdf", "assets/materiais/roda-das-emocoes.pdf", "assets/materiais/cartas-das-emocoes.png", "assets/materiais/roda-das-emocoes.png"]:
         r = page.request.get(f"{BASE}/{f}"); check(r.status == 200, f"{f} → HTTP {r.status}, {len(r.body())//1024} KB")
+    page.goto(f"{BASE}/folhas.html")
+    aprovada = "noindex" not in (page.locator('meta[name="robots"]').get_attribute("content") if page.locator('meta[name="robots"]').count() else "") or page.locator(".folhas-estado").count() == 0
     for pag, alvo in [("index.html", "folhas.html"), ("artigos.html", "folhas.html")]:
         page.goto(f"{BASE}/{pag}")
-        check(page.locator(f'main a[href="{alvo}"]').count() >= 1, f"{pag} liga à página das folhas")
-        check(page.locator(f'footer a[href="{alvo}"]').count() == 1, f"{pag}: rodapé liga à página das folhas")
-    page.goto(f"{BASE}/index.html"); page.locator(".folhas-convite").scroll_into_view_if_needed(); page.wait_for_timeout(300)
-    page.locator(".folhas-convite").screenshot(path=f"{SHOTS}/inicio-convite.png")
+        n = page.locator(f'a[href="{alvo}"]').count()
+        if aprovada:
+            check(n >= 2, f"{pag} liga à página das folhas (no texto e no rodapé)")
+        else:
+            check(n == 0, f"{pag}: página das folhas por aprovar, sem ligações ({n})")
+    if not aprovada:
+        mapa = page.request.get(f"{BASE}/sitemap.xml").text()
+        check("folhas.html" not in mapa, "página das folhas por aprovar fica fora do sitemap")
     page.goto(f"{BASE}/pagina-que-nao-existe.html"); 
     page.goto(f"{BASE}/404.html"); page.screenshot(path=f"{SHOTS}/erro-404.png")
     # sem JavaScript: as fichas ficam todas visíveis

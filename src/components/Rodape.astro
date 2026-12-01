@@ -1,5 +1,6 @@
 ---
 import { menu, ligacao, site } from '../lib/site.js';
+import { folhasRevistas } from '../lib/folhas.js';
 ---
 <footer class="rodape">
   <div class="rodape-dentro">
@@ -18,7 +19,7 @@ import { menu, ligacao, site } from '../lib/site.js';
         {menu.map((item) => (
           <li><a href={ligacao(item.slug)}>{item.rotulo}</a></li>
         ))}
-        <li><a href={ligacao('folhas')}>Folhas das emoções</a></li>
+        {folhasRevistas && <li><a href={ligacao('folhas')}>Folhas das emoções</a></li>}
       </ul>
     </nav>
     <div class="rodape-legal">

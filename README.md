@@ -87,3 +87,10 @@ Procurar `class="pc"` e `confirmado: false` para ver o que falta.
 ## Fotografias
 
 O retrato em `public/assets/img/tania-fonseca.*` é a fotografia que a Tânia enviou, sem edição, só com o enquadramento ajustado. Qualquer edição de fotografias dela é mostrada primeiro em prova e só entra no site depois de ela aprovar.
+
+## Publicar e gerir o que aparece
+
+- `ferramentas/publicar.sh "mensagem"` constrói o site e envia-o para o ramo `gh-pages`, que o GitHub Pages serve em taniafonseca.pt.
+- O que a Tânia ainda não aprovou fica escondido: não entra no menu, nas listas nem no sitemap, e não é indexado, mas abre pelo endereço direto para ela rever. Um artigo aparece quando `revisto` passa a `true` em `src/lib/artigos.js`; a página das folhas aparece quando `folhasRevistas` passa a `true` em `src/lib/folhas.js`.
+- O bloqueio geral aos motores de pesquisa é `emTeste`, em `src/lib/site.js`. Passa a `false` no dia do lançamento.
+- Onde está cada informação: contactos, horário, valor de resposta e registos em `src/lib/site.js`; perguntas frequentes em `src/pages/perguntas-frequentes.astro`; artigos em `src/lib/artigos.js`.

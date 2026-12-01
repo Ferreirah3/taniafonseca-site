@@ -2,6 +2,7 @@
 // O que estiver a null ainda não foi confirmado pela Tânia e aparece no site
 // assinalado como "por confirmar".
 import { artigos, enderecoDoArtigo } from './artigos.js';
+import { folhasRevistas } from './folhas.js';
 
 export const site = {
   nome: 'Tânia Fonseca',
@@ -61,11 +62,14 @@ export const menu = [
 ];
 
 // Todas as páginas públicas, pela ordem em que entram no sitemap.
+// Lançamento em modo A (decisão do Henrique, 1 de dezembro de 2026): o que a Tânia ainda não aprovou
+// fica fora do menu, das listas e do sitemap, e não é indexado. Continua a abrir pelo endereço direto,
+// para ela poder rever. Entra no site quando "revisto" (artigos.js) ou "folhasRevistas" (folhas.js) passar a true.
 export const paginas = [
   'inicio',
   ...menu.map((item) => item.slug),
-  ...artigos.map(enderecoDoArtigo),
-  'folhas',
+  ...artigos.filter((artigo) => artigo.revisto).map(enderecoDoArtigo),
+  ...(folhasRevistas ? ['folhas'] : []),
   'linhas-de-apoio',
   'politica-de-privacidade',
 ];

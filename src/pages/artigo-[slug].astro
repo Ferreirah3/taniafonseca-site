@@ -15,6 +15,7 @@ const { artigo } = Astro.props;
   titulo={`${artigo.titulo} | Tânia Fonseca, psicóloga em Aveiro`}
   descricao={artigo.resumo}
   pagina={enderecoDoArtigo(artigo)}
+  privada={!artigo.revisto}
 >
   <article>
     <header class="pagina-topo artigo-topo">
