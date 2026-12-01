@@ -8,7 +8,9 @@ import { menu, ligacao, site } from '../lib/site.js';
       <p>Psicóloga<br>Cédula profissional n.º {site.cedula}, Ordem dos Psicólogos Portugueses</p>
       <p>
         Consultas presenciais no {site.local}, em {site.cidade}, e online.<br>
-        Registo na ERS: <span class="pc">por confirmar</span>
+        {site.registoErs
+          ? <Fragment>Estabelecimento registado na ERS com o n.º {site.registoErs}</Fragment>
+          : <Fragment>Registo na ERS: <span class="pc">por confirmar</span></Fragment>}
       </p>
     </div>
     <nav class="rodape-menu" aria-label="Rodapé">

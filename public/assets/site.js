@@ -24,6 +24,22 @@
     });
   }
 
+  // ---------- mapa da página de contactos ----------
+  // O mapa só é pedido ao OpenStreetMap quando a pessoa carrega no botão.
+  var mapa = document.getElementById('mapa');
+  var botaoMapa = document.getElementById('mostrar-mapa');
+  if (mapa && botaoMapa) {
+    botaoMapa.addEventListener('click', function () {
+      var moldura = document.createElement('iframe');
+      moldura.src = mapa.getAttribute('data-src');
+      moldura.title = 'Mapa com a localização do consultório';
+      moldura.loading = 'lazy';
+      moldura.referrerPolicy = 'no-referrer';
+      mapa.insertBefore(moldura, mapa.firstChild);
+      botaoMapa.hidden = true;
+    });
+  }
+
   // ---------- formulário de marcação ----------
   // O pedido é validado no browser. Se o formulário tiver o atributo data-envio
   // (definido em src/lib/site.js, envioFormulario), os dados seguem para esse

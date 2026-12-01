@@ -1,0 +1,53 @@
+---
+// Figura animada de cada artigo: uma folha do logótipo com expressão.
+// Desenho original deste site. tipo: ansiedade | tristeza | calma.
+const { tipo = 'calma', decorativa = false } = Astro.props;
+const cores = { ansiedade: 'var(--azul)', tristeza: 'var(--azul-folha)', calma: '#8fbbd6' };
+const nomes = { ansiedade: 'Folha com ar preocupado', tristeza: 'Folha com ar triste', calma: 'Folha com ar tranquilo' };
+const cor = cores[tipo] ?? cores.calma;
+const tracos = { fill: 'none', stroke: 'var(--azul-noite)', 'stroke-width': 3, 'stroke-linecap': 'round' };
+---
+<svg
+  class={`emocao emocao-${tipo}`}
+  viewBox="0 0 120 132"
+  role={decorativa ? undefined : 'img'}
+  aria-label={decorativa ? undefined : nomes[tipo]}
+  aria-hidden={decorativa ? 'true' : undefined}
+>
+  <g class="emocao-corpo">
+    <path d="M60 124 V104" {...tracos} stroke-width="4" />
+    <path d="M60 8 C96 30 104 72 60 106 C16 72 24 30 60 8 Z" fill={cor} />
+    <path d="M60 22 V42" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" stroke-linecap="round" />
+
+    {tipo === 'ansiedade' && (
+      <Fragment>
+        <circle cx="46" cy="60" r="8.5" fill="#fff" />
+        <circle cx="74" cy="60" r="8.5" fill="#fff" />
+        <circle class="emocao-pupila" cx="46" cy="61" r="3.2" fill="var(--azul-noite)" />
+        <circle class="emocao-pupila" cx="74" cy="61" r="3.2" fill="var(--azul-noite)" />
+        <path d="M38 47 q7 -6 13 -2 M69 45 q6 -4 13 2" {...tracos} stroke-width="2.6" />
+        <path d="M47 82 q4.5 -5 9 0 t9 0 t9 0" {...tracos} />
+        <path class="emocao-gota" d="M95 34 c4.5 6.5 4.5 11 0 13 c-4.5 -2 -4.5 -6.5 0 -13z" fill="var(--azul-claro)" stroke="var(--azul)" stroke-width="1.2" />
+      </Fragment>
+    )}
+
+    {tipo === 'tristeza' && (
+      <Fragment>
+        <circle cx="47" cy="62" r="3.6" fill="#fff" />
+        <circle cx="73" cy="62" r="3.6" fill="#fff" />
+        <path d="M39 55 l13 -5 M81 55 l-13 -5" {...tracos} stroke="#fff" stroke-width="2.6" />
+        <path d="M50 85 q10 -9 20 0" {...tracos} stroke="#fff" />
+        <path class="emocao-lagrima" d="M44 69 c3.2 4.8 3.2 8 0 9.5 c-3.2 -1.5 -3.2 -4.7 0 -9.5z" fill="var(--azul-claro)" />
+      </Fragment>
+    )}
+
+    {tipo === 'calma' && (
+      <Fragment>
+        <path d="M40 60 q6.5 5.5 13 0 M67 60 q6.5 5.5 13 0" {...tracos} />
+        <path d="M49 77 q11 10 22 0" {...tracos} />
+        <circle cx="38" cy="72" r="4.5" fill="rgba(255,255,255,0.45)" />
+        <circle cx="82" cy="72" r="4.5" fill="rgba(255,255,255,0.45)" />
+      </Fragment>
+    )}
+  </g>
+</svg>

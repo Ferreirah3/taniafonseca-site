@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Chamada from '../components/Chamada.astro';
+import Emocao from '../components/Emocao.astro';
+import { artigos, enderecoDoArtigo } from '../lib/artigos.js';
+import { ligacao } from '../lib/site.js';
+---
+<Base
+  titulo="Artigos sobre psicologia para pais, adolescentes e adultos | Tânia Fonseca"
+  descricao="Textos curtos da psicóloga Tânia Fonseca sobre ansiedade, adolescência e o que esperar de uma consulta de psicologia."
+  pagina="artigos"
+>
+  <header class="pagina-topo">
+    <div class="pagina-topo-dentro">
+      <h1>Artigos</h1>
+      <p class="entrada">
+        Textos curtos sobre perguntas que ouço muitas vezes em consulta, de pais, de adolescentes e de adultos.
+      </p>
+      <svg class="ramo ramo-pagina" aria-hidden="true"><use href="#ramo" /></svg>
+    </div>
+  </header>
+
+  <div class="conteudo">
+    <ul class="artigos-grelha">
+      {artigos.map((artigo) => (
+        <li class="artigo-cartao">
+          <Emocao tipo={artigo.emocao} decorativa />
+          <h2><a href={ligacao(enderecoDoArtigo(artigo))}>{artigo.titulo}</a></h2>
+          <p>{artigo.resumo}</p>
+          {!artigo.revisto && <p class="artigo-estado"><span class="pc">Rascunho por rever</span></p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <Chamada />
+</Base>

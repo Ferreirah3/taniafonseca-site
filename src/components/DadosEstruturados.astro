@@ -10,6 +10,7 @@ const local = {
   address: {
     '@type': 'PostalAddress',
     ...(site.morada ? { streetAddress: site.morada } : {}),
+    ...(site.codigoPostal ? { postalCode: site.codigoPostal } : {}),
     addressLocality: site.cidade,
     addressCountry: 'PT',
   },

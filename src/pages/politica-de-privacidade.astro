@@ -1,65 +1,155 @@
 ---
 import Base from '../layouts/Base.astro';
-import { ligacao } from '../lib/site.js';
+import { site, ligacao } from '../lib/site.js';
+
+// Política de privacidade escrita a partir do que o site realmente faz.
+// Os pontos assinalados com "pc" dependem de respostas da Tânia ou de serviços
+// ainda por configurar. Rever sempre que mudar o formulário, o alojamento,
+// o serviço de envio ou o email.
+const atualizada = '1 de dezembro de 2026';
+const servicoFormulario = site.envioFormulario ? 'Formspark' : null;
 ---
 <Base
   titulo="Política de privacidade | Tânia Fonseca, Psicóloga"
-  descricao="Como são tratados os dados pessoais enviados através do site de Tânia Fonseca, psicóloga."
+  descricao="Que dados pessoais este site recolhe, para que servem, durante quanto tempo ficam guardados e como exercer os seus direitos."
   pagina="politica-de-privacidade"
 >
   <header class="pagina-topo">
     <div class="pagina-topo-dentro">
       <h1>Política de privacidade</h1>
       <p class="entrada">
-        <span class="pc">Rascunho de estrutura. O texto final tem de ser revisto antes da publicação do site.</span>
+        Este site recolhe o mínimo de dados possível. Não usa cookies, não mede visitas e não partilha dados para
+        publicidade. Os únicos dados pessoais que recebe são os que escrever no formulário de marcação.
       </p>
+      <p class="nota">Última atualização: {atualizada}. <span class="pc">Versão para revisão antes do lançamento.</span></p>
     </div>
   </header>
 
   <div class="conteudo">
-    <section class="bloco">
-      <h2>Quem é responsável pelos seus dados</h2>
-      <p>
-        Tânia Fonseca, psicóloga, cédula profissional n.º 27788 da Ordem dos Psicólogos Portugueses.
-        Contacto para questões de privacidade: <span class="pc">por confirmar</span>.
-      </p>
-    </section>
+    <div class="artigo-corpo">
+      <section class="bloco">
+        <h2>Quem é responsável pelos seus dados</h2>
+        <p>
+          {site.nome}, psicóloga, cédula profissional n.º {site.cedula} da Ordem dos Psicólogos Portugueses, com
+          consultório no {site.local}, {site.morada}, {site.codigoPostal} {site.cidade}. O estabelecimento está
+          registado na Entidade Reguladora da Saúde com o n.º {site.registoErs}.
+        </p>
+        <p>
+          Para qualquer questão sobre os seus dados, use o contacto:
+          {site.email
+            ? <a class="ligacao" href={`mailto:${site.email}`}>{site.email}</a>
+            : <span class="pc">email por confirmar</span>}.
+        </p>
+      </section>
 
-    <section class="bloco">
-      <h2>Que dados são recolhidos</h2>
-      <p>
-        Os dados que escreve no formulário de <a href={ligacao('contactos', 'pedido')}>marcação de consulta</a>: nome,
-        email, telemóvel, para quem é a consulta, preferência de modalidade e de horário, e a mensagem, se a
-        escrever. O formulário não pede informação clínica.
-      </p>
-    </section>
+      <section class="bloco">
+        <h2>Que dados são recolhidos</h2>
+        <p>Só os que escrever no formulário de marcação:</p>
+        <ul class="lista">
+          <li>nome, email e, se quiser, telemóvel;</li>
+          <li>se a consulta é para si ou para um filho e, nesse caso, a idade da criança ou do adolescente;</li>
+          <li>a preferência por consulta presencial ou online e a disponibilidade de horário;</li>
+          <li>a mensagem, se a escrever.</li>
+        </ul>
+        <p>
+          Peço-lhe que não inclua informação clínica na mensagem. O que tiver de ser conversado sobre saúde fica para
+          a consulta.
+        </p>
+      </section>
 
-    <section class="bloco">
-      <h2>Para que são usados</h2>
-      <p>Apenas para responder ao seu pedido e combinar a consulta. Não são usados para publicidade nem partilhados para outros fins.</p>
-    </section>
+      <section class="bloco">
+        <h2>Para que servem e com que fundamento</h2>
+        <p>
+          Os dados servem apenas para responder ao seu pedido e combinar a consulta. O fundamento é a realização de
+          diligências pedidas por si antes de um eventual acompanhamento (artigo 6.º, n.º 1, alínea b), do Regulamento
+          Geral sobre a Proteção de Dados).
+        </p>
+        <p>
+          Se, apesar do pedido acima, a mensagem incluir informação de saúde, ela é tratada com base no consentimento
+          que dá ao enviar o formulário e fica sujeita ao sigilo profissional.
+        </p>
+        <p>Os seus dados não são usados para publicidade, não são vendidos e não entram em listas de divulgação.</p>
+      </section>
 
-    <section class="bloco">
-      <h2>Durante quanto tempo são guardados</h2>
-      <p><span class="pc">Prazo de conservação por definir.</span></p>
-    </section>
+      <section class="bloco">
+        <h2>Quem tem acesso</h2>
+        <p>Só eu leio os pedidos. Para o site funcionar, recorro a estes prestadores de serviços:</p>
+        <ul class="lista">
+          <li>
+            Envio do formulário:
+            {servicoFormulario
+              ? <Fragment>{servicoFormulario}, que recebe o pedido e o encaminha para o meu email.</Fragment>
+              : <span class="pc">serviço por configurar. Enquanto o site estiver em modo de teste, o formulário não envia nem guarda nada.</span>}
+          </li>
+          <li>
+            Alojamento do site: GitHub Pages (GitHub, Inc., Estados Unidos). Como qualquer alojamento, regista o
+            endereço IP de quem visita o site, por razões técnicas e de segurança. As transferências para fora da
+            União Europeia são feitas ao abrigo dos mecanismos previstos no Regulamento.
+          </li>
+          <li>Correio eletrónico: <span class="pc">fornecedor por confirmar</span>.</li>
+        </ul>
+      </section>
 
-    <section class="bloco">
-      <h2>Quem mais tem acesso</h2>
-      <p><span class="pc">Serviços usados para alojar o site e receber os pedidos, por definir quando o formulário for ligado.</span></p>
-    </section>
+      <section class="bloco">
+        <h2>Durante quanto tempo ficam guardados</h2>
+        <p>
+          <span class="pc">Se o pedido não der origem a uma consulta, os dados são apagados no prazo de 12 meses. Se der
+          origem a acompanhamento, passam a fazer parte do processo clínico e são conservados pelos prazos aplicáveis
+          aos registos de saúde.</span>
+        </p>
+      </section>
 
-    <section class="bloco">
-      <h2>Os seus direitos</h2>
-      <p>
-        Pode pedir para consultar, corrigir ou apagar os seus dados, e pode retirar o seu consentimento em qualquer
-        altura. Tem também o direito de apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD).
-      </p>
-    </section>
+      <section class="bloco">
+        <h2>Cookies, estatísticas e conteúdos de terceiros</h2>
+        <ul class="lista">
+          <li>O site não usa cookies nem ferramentas de estatística.</li>
+          <li>Os tipos de letra e as imagens são servidos pelo próprio site.</li>
+          <li>
+            Na página de contactos, o mapa só é carregado se carregar em "Mostrar mapa". Nesse momento, o seu
+            navegador faz um pedido ao OpenStreetMap, que fica a conhecer o seu endereço IP.
+          </li>
+          <li>As ligações para o Google Maps e para o Livro de Reclamações abrem sites externos, com regras próprias.</li>
+        </ul>
+      </section>
 
-    <section class="bloco">
-      <h2>Cookies</h2>
-      <p>Este site não usa cookies de publicidade nem de seguimento.</p>
-    </section>
+      <section class="bloco">
+        <h2>Crianças e adolescentes</h2>
+        <p>
+          Os pedidos de consulta para menores devem ser feitos pelos pais ou por quem tem as responsabilidades
+          parentais. O formulário pede apenas a idade, e não o nome da criança ou do adolescente.
+        </p>
+      </section>
+
+      <section class="bloco">
+        <h2>Dados tratados em consulta</h2>
+        <p>
+          Esta política cobre apenas o site. A informação partilhada em consulta é tratada no âmbito da relação
+          clínica, com sigilo profissional, e é explicada na primeira consulta.
+        </p>
+      </section>
+
+      <section class="bloco">
+        <h2>Os seus direitos</h2>
+        <p>
+          Pode pedir para consultar, corrigir ou apagar os seus dados, limitar ou opor-se ao seu tratamento, receber
+          uma cópia e retirar o consentimento a qualquer momento. Basta escrever para o contacto indicado acima;
+          respondo no prazo máximo de um mês.
+        </p>
+        <p>
+          Se entender que os seus dados não foram tratados corretamente, pode apresentar reclamação à Comissão
+          Nacional de Proteção de Dados, em
+          <a class="ligacao" href="https://www.cnpd.pt/" target="_blank" rel="noopener">www.cnpd.pt</a>.
+        </p>
+      </section>
+
+      <section class="bloco">
+        <h2>Alterações a esta política</h2>
+        <p>
+          Quando alguma coisa mudar na forma como o site trata dados, esta página é atualizada e a data no topo
+          muda. Pode voltar ao <a class="ligacao" href={ligacao('contactos', 'pedido')}>formulário de marcação</a>
+          a qualquer momento.
+        </p>
+      </section>
+    </div>
   </div>
 </Base>

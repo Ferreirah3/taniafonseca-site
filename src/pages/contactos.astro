@@ -24,7 +24,7 @@ import { ligacao, site } from '../lib/site.js';
       <dl class="dados">
         <div>
           <dt>Presencial</dt>
-          <dd>{site.local}, {site.cidade}<br><span class="pc">Rua dos Combatentes da Grande Guerra, 127, 3810-087 Aveiro</span></dd>
+          <dd>{site.local}<br>{site.morada}<br>{site.codigoPostal} {site.cidade}</dd>
         </div>
         <div>
           <dt>Como chegar</dt>
@@ -36,13 +36,48 @@ import { ligacao, site } from '../lib/site.js';
         </div>
         <div>
           <dt>Telefone</dt>
-          <dd><span class="pc">por confirmar</span></dd>
+          <dd>
+            {site.telefone
+              ? <a class="ligacao" href={`tel:+351${site.telefone.replace(/\s/g, '')}`}>{site.telefone}</a>
+              : <span class="pc">{site.telefonePorConfirmar ?? 'por confirmar'}</span>}
+          </dd>
         </div>
         <div>
           <dt>Email</dt>
-          <dd><span class="pc">por confirmar</span></dd>
+          <dd>
+            {site.email
+              ? <a class="ligacao" href={`mailto:${site.email}`}>{site.email}</a>
+              : <span class="pc">por confirmar</span>}
+          </dd>
         </div>
+        {site.whatsapp && (
+          <div>
+            <dt>WhatsApp</dt>
+            <dd>
+              <a
+                class="ligacao"
+                href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Olá. Gostaria de marcar uma consulta.')}`}
+                target="_blank"
+                rel="noopener"
+              >Enviar mensagem</a>
+            </dd>
+          </div>
+        )}
       </dl>
+
+      <div class="mapa" id="mapa" data-src={`https://www.openstreetmap.org/export/embed.html?bbox=${(site.mapa.lon - 0.004).toFixed(5)}%2C${(site.mapa.lat - 0.002).toFixed(5)}%2C${(site.mapa.lon + 0.004).toFixed(5)}%2C${(site.mapa.lat + 0.002).toFixed(5)}&layer=mapnik&marker=${site.mapa.lat}%2C${site.mapa.lon}`}>
+        <div class="mapa-acoes">
+          <button class="botao botao-secundario" type="button" id="mostrar-mapa">Mostrar mapa</button>
+          <a
+            class="ligacao"
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.local}, ${site.cidade}`)}&query_place_id=${site.mapa.idGoogle}`}
+            target="_blank"
+            rel="noopener"
+          >Abrir no Google Maps</a>
+        </div>
+        <p class="mapa-nota">O mapa só é carregado, a partir do OpenStreetMap, quando carrega no botão.</p>
+      </div>
+
       <p class="nota">
         Este site não é um serviço de urgência. Em caso de emergência, ligue 112. Para aconselhamento psicológico,
         ligue SNS 24: 808 24 24 24.

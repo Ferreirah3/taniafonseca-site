@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Chamada from '../components/Chamada.astro';
+import Emocao from '../components/Emocao.astro';
+import { artigos, enderecoDoArtigo } from '../lib/artigos.js';
+import { site, ligacao } from '../lib/site.js';
+
+export function getStaticPaths() {
+  return artigos.map((artigo) => ({ params: { slug: artigo.slug }, props: { artigo } }));
+}
+
+const { artigo } = Astro.props;
+---
+<Base
+  titulo={`${artigo.titulo} | Tânia Fonseca, psicóloga em Aveiro`}
+  descricao={artigo.resumo}
+  pagina={enderecoDoArtigo(artigo)}
+>
+  <article>
+    <header class="pagina-topo artigo-topo">
+      <div class="pagina-topo-dentro artigo-topo-dentro">
+        <div>
+          <p class="artigo-voltar"><a class="ligacao" href={ligacao('artigos')}>Artigos</a></p>
+          <h1>{artigo.titulo}</h1>
+          <p class="entrada">{artigo.resumo}</p>
+        </div>
+        <Emocao tipo={artigo.emocao} />
+      </div>
+    </header>
+
+    <div class="conteudo">
+      <div class="artigo-corpo">
+        {!artigo.revisto && (
+          <p class="artigo-estado">
+            <span class="pc">Rascunho para a Tânia rever. Ainda não é o texto final.</span>
+          </p>
+        )}
+
+        {artigo.blocos.map((bloco) => (
+          bloco.h ? <h2>{bloco.h}</h2>
+          : bloco.lista ? <ul class="lista">{bloco.lista.map((item) => <li>{item}</li>)}</ul>
+          : <p>{bloco.p}</p>
+        ))}
+
+        <p class="nota">
+          Este texto é informativo e não substitui uma consulta. {site.nome}, psicóloga, cédula profissional
+          n.º {site.cedula} da Ordem dos Psicólogos Portugueses.
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <Chamada />
+</Base>

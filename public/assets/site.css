@@ -265,12 +265,12 @@ a {
 .menu {
   display: flex;
   align-items: center;
-  gap: 1.8rem;
+  gap: 1.25rem;
 }
 
 .menu ul {
   display: flex;
-  gap: 1.7rem;
+  gap: 1.1rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -281,7 +281,7 @@ a {
   padding-block: 0.4rem;
   border-bottom: 2px solid transparent;
   color: var(--azul-noite);
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
@@ -308,7 +308,7 @@ a {
   cursor: pointer;
 }
 
-@media (max-width: 68rem) {
+@media (max-width: 76rem) {
   .js .menu-botao {
     display: block;
   }
@@ -1185,4 +1185,253 @@ a {
   .botao {
     transition: none;
   }
+}
+
+/* ---------- artigos ---------- */
+.artigos-grelha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.artigo-cartao {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  border: 1px solid var(--linha);
+  border-radius: 1rem;
+  background: var(--creme-claro);
+}
+
+.artigo-cartao .emocao {
+  width: 5.5rem;
+}
+
+.artigo-cartao h2 {
+  margin: 0;
+  font-family: var(--serifa);
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.artigo-cartao h2 a {
+  color: var(--azul-noite);
+  text-decoration: none;
+}
+
+.artigo-cartao h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+}
+
+.artigo-cartao:hover,
+.artigo-cartao:focus-within {
+  border-color: var(--azul);
+}
+
+.artigo-cartao p {
+  margin: 0;
+  color: var(--texto-2);
+}
+
+.artigo-topo-dentro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.artigo-voltar {
+  margin: 0 0 1rem;
+}
+
+.artigo-corpo {
+  max-width: 44rem;
+}
+
+.artigo-corpo h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-family: var(--serifa);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--azul-noite);
+}
+
+.artigo-corpo p,
+.artigo-corpo li {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.artigo-corpo .nota {
+  margin-top: 3rem;
+  font-size: 1rem;
+}
+
+.artigo-estado {
+  margin: 0 0 1.5rem;
+}
+
+/* figuras dos artigos: folhas do símbolo com expressão */
+.emocao {
+  width: clamp(7rem, 16vw, 11rem);
+  height: auto;
+  overflow: visible;
+}
+
+.emocao-corpo {
+  transform-origin: 60px 124px;
+}
+
+.emocao-ansiedade .emocao-corpo {
+  animation: folha-tremer 0.9s ease-in-out infinite;
+}
+
+.emocao-tristeza .emocao-corpo {
+  animation: folha-descair 5s ease-in-out infinite;
+}
+
+.emocao-calma .emocao-corpo {
+  animation: folha-respirar 6s ease-in-out infinite;
+}
+
+.emocao-gota,
+.emocao-lagrima {
+  transform-box: fill-box;
+}
+
+.emocao-gota {
+  animation: folha-gota 2.4s ease-in infinite;
+}
+
+.emocao-lagrima {
+  animation: folha-lagrima 3.4s ease-in infinite;
+}
+
+@keyframes folha-tremer {
+  0%, 100% { transform: rotate(-1.5deg); }
+  25% { transform: rotate(1.5deg) translateX(1px); }
+  50% { transform: rotate(-1deg); }
+  75% { transform: rotate(1.8deg) translateX(-1px); }
+}
+
+@keyframes folha-descair {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(-9deg); }
+}
+
+@keyframes folha-respirar {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes folha-gota {
+  0% { opacity: 0; transform: translateY(-4px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes folha-lagrima {
+  0%, 40% { opacity: 0; transform: translateY(0); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(18px); }
+}
+
+/* ---------- a árvore do símbolo (Sobre mim) ---------- */
+.arvore-entrada {
+  max-width: 40rem;
+}
+
+.arvore-partes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arvore-partes li {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--azul-claro);
+}
+
+.arvore-partes svg {
+  width: 4.25rem;
+  height: 4.25rem;
+}
+
+.arvore-partes h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--serifa);
+  font-size: 1.25rem;
+  color: var(--azul-noite);
+}
+
+.arvore-partes p {
+  margin: 0;
+}
+
+/* ---------- mapa (Contactos) ---------- */
+.mapa {
+  margin: 1.5rem 0;
+}
+
+.mapa iframe {
+  display: block;
+  width: 100%;
+  height: 20rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--linha);
+  border-radius: 0.75rem;
+}
+
+.mapa-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.mapa-nota {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--texto-2);
+}
+
+@media (max-width: 40rem) {
+  .artigo-topo-dentro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .artigo-topo-dentro .emocao {
+    order: -1;
+    width: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emocao * {
+    animation: none !important;
+  }
+}
+
+/* o botão do cabeçalho nunca parte em duas linhas */
+body > header .botao {
+  white-space: nowrap;
+}
+
+.artigo-cartao h2,
+.artigo-topo h1 {
+  text-wrap: balance;
 }

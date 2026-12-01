@@ -3,6 +3,31 @@ import Base from '../layouts/Base.astro';
 import Retrato from '../components/Retrato.astro';
 import Chamada from '../components/Chamada.astro';
 import { ligacao, site } from '../lib/site.js';
+// As quatro partes do símbolo e o que cada uma representa na forma de trabalhar.
+// Texto por confirmar pela Tânia.
+const traco = 'fill="none" stroke="var(--azul-noite)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+const partesDaArvore = [
+  {
+    nome: 'Raízes', valor: 'confiança',
+    texto: 'O que se diz em consulta fica em consulta. A confidencialidade é a base de tudo o resto, e os seus limites são explicados logo no início.',
+    desenho: `<path ${traco} d="M32 6v20M32 26c-6 7-14 9-23 9M32 26c6 7 14 9 23 9M32 26c-2 11-8 20-17 27M32 26c2 11 8 20 17 27M32 26v32"/>`,
+  },
+  {
+    nome: 'Tronco', valor: 'rigor',
+    texto: 'Trabalho com métodos apoiados em evidência científica, dentro das áreas em que tenho formação, e continuo a estudar.',
+    desenho: `<path ${traco} fill="var(--azul-claro)" d="M23 58c5-15 5-31 3-52h12c-2 21-2 37 3 52z"/><path ${traco} d="M32 20c-1 9-1 18 0 27"/>`,
+  },
+  {
+    nome: 'Copa', valor: 'compreender',
+    texto: 'Pensamentos, emoções e corpo estão ligados. Antes de mudar alguma coisa, procuramos perceber o que se passa.',
+    desenho: `<path ${traco} fill="var(--azul-claro)" d="M21 46c-8 0-13-6-11-13-4-6 0-15 8-15 2-9 15-11 19-4 8-4 18 2 16 11 6 4 6 14-2 17-2 6-10 8-16 4-4 4-11 4-14 0z"/><path ${traco} d="M33 18c-5 6 4 11 0 18M22 29c4 0 7 2 9 5M46 30c-4 0-7 2-9 5"/>`,
+  },
+  {
+    nome: 'Folhas', valor: 'crescer ao seu ritmo',
+    texto: 'Cada pessoa decide os seus objetivos e o seu ritmo. O meu papel é acompanhar, sem julgar e sem promessas de resultados rápidos.',
+    desenho: `<path fill="var(--azul)" d="M32 58C11 41 15 18 32 6c17 12 21 35 0 52z"/><path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.4" stroke-linecap="round" d="M32 20v28M32 32l-7-6M32 40l7-6"/>`,
+  },
+];
 ---
 <Base
   titulo="Sobre Tânia Fonseca, psicóloga em Aveiro"
@@ -47,8 +72,36 @@ import { ligacao, site } from '../lib/site.js';
         <p>
           Membro da Ordem dos Psicólogos Portugueses, com a cédula profissional n.º {site.cedula}.
         </p>
+        <p>
+          O {site.local} está registado na Entidade Reguladora da Saúde com o n.º {site.registoErs}.
+        </p>
       </section>
     </div>
+  </div>
+
+  <div class="conteudo">
+    <section class="bloco arvore">
+      <h2>O que a árvore do símbolo quer dizer</h2>
+      <p class="arvore-entrada">
+        <span class="pc">O símbolo junta uma árvore e um cérebro. Uso-o para explicar como trabalho.</span>
+      </p>
+      <ol class="arvore-partes">
+        {partesDaArvore.map((parte) => (
+          <li>
+            <svg viewBox="0 0 64 64" aria-hidden="true" set:html={parte.desenho} />
+            <div>
+              <h3>{parte.nome}: {parte.valor}</h3>
+              <p><span class="pc">{parte.texto}</span></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="nota">
+        <span class="pc">Estes compromissos seguem os princípios do Código Deontológico da Ordem dos Psicólogos Portugueses:
+        respeito pela dignidade e pelos direitos da pessoa, competência, responsabilidade, integridade, e beneficência
+        e não-maleficência.</span>
+      </p>
+    </section>
   </div>
 
   <Chamada />

@@ -1,21 +1,34 @@
 // Dados partilhados por todas as páginas.
 // O que estiver a null ainda não foi confirmado pela Tânia e aparece no site
 // assinalado como "por confirmar".
+import { artigos, enderecoDoArtigo } from './artigos.js';
+
 export const site = {
   nome: 'Tânia Fonseca',
   designacao: 'Psicóloga',
   cedula: '27788',
   local: 'Centro de Psicologia do Marquês',
   cidade: 'Aveiro',
-  morada: null,
+  // Morada e registo confirmados no registo público da ERS a 1 de dezembro de 2026.
+  morada: 'Rua dos Combatentes da Grande Guerra, 127',
+  codigoPostal: '3810-087',
   telefone: null,
+  // Telefone que consta do registo público da ERS. Só passa para "telefone"
+  // quando a Tânia confirmar que o quer no site.
+  telefonePorConfirmar: '925 916 515',
+  // Número para o botão de WhatsApp, só com algarismos e indicativo (ex.: '351912345678').
+  // A null, o botão não aparece.
+  whatsapp: null,
   email: null,
-  registoErs: null,
+  registoErs: '174966',
+  // Localização do centro, para o mapa da página de contactos.
+  mapa: { lat: 40.63879, lon: -8.65196, idGoogle: 'ChIJ7Xe1XxqZIw0RN6f7OzxuBTo' },
 
   // Endereço público onde este build é servido, com barra no fim.
   // Domínio registado a 1 de dezembro de 2026 (PTServidor). O ficheiro public/CNAME
   // diz ao GitHub Pages para servir o site neste domínio.
-  url: 'https://taniafonseca.pt/',
+  // SITE_URL só é usado para gerar a versão de teste no endereço do GitHub.
+  url: process.env.SITE_URL || 'https://taniafonseca.pt/',
 
   // Endereço do serviço que recebe os pedidos do formulário e os envia por email
   // à Tânia (Formspark: 'https://submit-form.com/ID-DO-FORMULARIO').
@@ -31,12 +44,18 @@ export const menu = [
   { slug: 'acompanhamento', rotulo: 'Acompanhamento' },
   { slug: 'sobre-mim', rotulo: 'Sobre mim' },
   { slug: 'emdr', rotulo: 'EMDR' },
+  { slug: 'artigos', rotulo: 'Artigos' },
   { slug: 'perguntas-frequentes', rotulo: 'Perguntas frequentes' },
   { slug: 'contactos', rotulo: 'Contactos' },
 ];
 
 // Todas as páginas públicas, pela ordem em que entram no sitemap.
-export const paginas = ['inicio', ...menu.map((item) => item.slug), 'politica-de-privacidade'];
+export const paginas = [
+  'inicio',
+  ...menu.map((item) => item.slug),
+  ...artigos.map(enderecoDoArtigo),
+  'politica-de-privacidade',
+];
 
 // Ligação relativa para uma página ("inicio" é a página inicial).
 export function ligacao(slug, ancora) {
