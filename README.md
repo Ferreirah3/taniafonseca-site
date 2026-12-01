@@ -86,4 +86,4 @@ Procurar `class="pc"` e `confirmado: false` para ver o que falta.
 
 ## Fotografias
 
-As três fotografias da Tânia em `public/assets/img/` (`tania-fonseca`, `tania-fonseca-rosto`, `tania-fonseca-formacao`) partem dos ficheiros que ela enviou e foram tratadas com `ferramentas/tratar_fotos.py`: fundo preto trocado pelo azul da marca, tons suavizados, recorte e ampliação. O rosto não é alterado. Os originais não estão no repositório.
+O retrato em `public/assets/img/tania-fonseca.*` é a fotografia que a Tânia enviou, sem edição, só com o enquadramento ajustado. Qualquer edição de fotografias dela é mostrada primeiro em prova e só entra no site depois de ela aprovar.

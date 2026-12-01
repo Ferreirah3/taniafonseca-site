@@ -92,13 +92,6 @@ import { ligacao, site } from '../lib/site.js';
 
     <section class="bloco" id="pedido">
       <h2>Marcar consulta</h2>
-      <p class="quem-responde">
-        <picture>
-          <source srcset="assets/img/tania-fonseca-rosto.webp" type="image/webp">
-          <img src="assets/img/tania-fonseca-rosto.jpg" alt="" width="480" height="480" loading="lazy">
-        </picture>
-        <span>Sou eu que leio e respondo a cada pedido, {site.resposta}.</span>
-      </p>
       <form class="formulario" id="formulario-pedido" novalidate data-envio={site.envioFormulario} data-email={site.email} data-whatsapp={site.whatsapp}>
         <p class="formulario-ajuda">Os campos assinalados com * são obrigatórios.</p>
 
