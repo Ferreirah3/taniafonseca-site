@@ -11,8 +11,8 @@ import { ligacao, site } from '../lib/site.js';
     <div class="pagina-topo-dentro">
       <h1>Contactos</h1>
       <p class="entrada">
-        Para marcar uma consulta ou esclarecer uma dúvida, envie o seu pedido. Respondo assim que possível para
-        combinarmos o dia e a hora.
+        Para marcar uma consulta ou esclarecer uma dúvida, envie o seu pedido, ligue ou escreva. Respondo {site.resposta},
+        para combinarmos o dia e a hora.
       </p>
       <svg class="ramo ramo-pagina" aria-hidden="true"><use href="#ramo" /></svg>
     </div>
@@ -28,11 +28,15 @@ import { ligacao, site } from '../lib/site.js';
         </div>
         <div>
           <dt>Como chegar</dt>
-          <dd><span class="pc">Parque de estacionamento subterrâneo (pago) na Praça Marquês de Pombal, mesmo ao lado. No centro de Aveiro, a poucos minutos a pé de várias escolas.</span></dd>
+          <dd>Parque de estacionamento subterrâneo (pago) na Praça Marquês de Pombal, mesmo ao lado. No centro de Aveiro, a poucos minutos a pé de várias escolas. A entrada do edifício tem um degrau.</dd>
         </div>
         <div>
           <dt>Online</dt>
-          <dd>Por videochamada, num horário combinado</dd>
+          <dd>Por videochamada, habitualmente pelo Microsoft Teams</dd>
+        </div>
+        <div>
+          <dt>Horário</dt>
+          <dd>{site.horario}, por marcação</dd>
         </div>
         {(site.telefone || site.mostrarRevisao) && (
         <div>
@@ -88,7 +92,7 @@ import { ligacao, site } from '../lib/site.js';
 
     <section class="bloco" id="pedido">
       <h2>Marcar consulta</h2>
-      <form class="formulario" id="formulario-pedido" novalidate data-envio={site.envioFormulario}>
+      <form class="formulario" id="formulario-pedido" novalidate data-envio={site.envioFormulario} data-email={site.email} data-whatsapp={site.whatsapp}>
         <p class="formulario-ajuda">Os campos assinalados com * são obrigatórios.</p>
 
         <div class="campo">
@@ -146,11 +150,8 @@ import { ligacao, site } from '../lib/site.js';
 
         <fieldset class="campo">
           <legend>Quando tem mais disponibilidade</legend>
-          <label class="opcao"><input type="checkbox" name="dias" value="dias-uteis"> Dias úteis</label>
-          <label class="opcao"><input type="checkbox" name="dias" value="fim-de-semana"> Fim de semana</label>
-          <label class="opcao"><input type="checkbox" name="horario" value="manha"> Manhã</label>
-          <label class="opcao"><input type="checkbox" name="horario" value="tarde"> Tarde</label>
-          <label class="opcao"><input type="checkbox" name="horario" value="fim-do-dia"> Fim do dia</label>
+          <label class="opcao"><input type="checkbox" name="horario" value="dias-uteis"> Dias úteis, a partir das 17h30</label>
+          <label class="opcao"><input type="checkbox" name="horario" value="sabado"> Sábado à tarde</label>
         </fieldset>
 
         <div class="campo">
@@ -176,12 +177,9 @@ import { ligacao, site } from '../lib/site.js';
           <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
 
-        <button class="botao" type="submit">Enviar pedido</button>
+        <button class="botao" type="submit">{site.envioFormulario ? 'Enviar pedido' : 'Continuar'}</button>
         {!site.envioFormulario && (
-          <p class="formulario-teste">
-            Formulário em modo de teste: nesta versão o pedido é validado, mas não é enviado nem guardado.
-            Até estar ligado, o pedido pode ser feito por email: <a class="ligacao" href={`mailto:${site.email}`}>{site.email}</a>.
-          </p>
+          <p class="campo-dica">No passo seguinte, escolhe se envia o pedido por WhatsApp ou por email.</p>
         )}
         <p class="formulario-erro" id="erro-envio" role="alert" tabindex="-1" hidden>
           Não foi possível enviar o pedido. Verifique a ligação à internet e tente novamente.
@@ -193,16 +191,20 @@ import { ligacao, site } from '../lib/site.js';
           <Fragment>
             <h3>Pedido enviado</h3>
             <p>
-              Obrigada pelo seu contacto. Recebi o seu pedido e vou responder-lhe pessoalmente, para combinarmos o dia
-              e a hora.
+              Obrigada pelo seu contacto. Recebi o seu pedido de consulta e entrarei em contacto consigo em breve,
+              {site.resposta}, para agendarmos o dia e a hora da primeira consulta.
             </p>
           </Fragment>
         ) : (
           <Fragment>
-            <h3>Pedido validado</h3>
+            <h3>Falta só enviar</h3>
             <p>
-              Nesta versão de teste, nada foi enviado nem guardado. No site final, o pedido segue para o email da Tânia
-              e esta mensagem confirma o envio.
+              O seu pedido está pronto. Escolha por onde o quer enviar: abre-se a aplicação com a mensagem já escrita,
+              e basta carregar em enviar. Respondo {site.resposta}.
+            </p>
+            <p class="confirmacao-envio">
+              {site.whatsapp && <a class="botao" id="enviar-whatsapp" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">Enviar por WhatsApp</a>}
+              <a class="botao botao-secundario" id="enviar-email" href={`mailto:${site.email}`}>Enviar por email</a>
             </p>
           </Fragment>
         )}

@@ -11,7 +11,7 @@ def check(c, m):
 def preencher(pg):
     pg.fill("#nome", "Maria Teste"); pg.fill("#email", "maria@example.com"); pg.fill("#telemovel", "910000000")
     pg.check('input[name="para-quem"][value="menor"]'); pg.select_option("#relacao", "Pai"); pg.fill("#idade", "9")
-    pg.check('input[name="modalidade"][value="presencial"]'); pg.check('input[name="horario"][value="tarde"]')
+    pg.check('input[name="modalidade"][value="presencial"]'); pg.check('input[name="horario"][value="sabado"]')
     pg.fill("#mensagem", "Pedido de teste"); pg.check('input[name="consentimento"]')
 ENVIAR = '#formulario-pedido button[type="submit"]'
 with sync_playwright() as p:

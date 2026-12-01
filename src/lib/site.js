@@ -12,16 +12,21 @@ export const site = {
   // Morada e registo confirmados no registo público da ERS a 1 de dezembro de 2026.
   morada: 'Rua dos Combatentes da Grande Guerra, 127',
   codigoPostal: '3810-087',
-  telefone: null,
-  // O telefone a mostrar é o profissional, indicado pela Tânia no formulário (pergunta A1).
-  // Até lá fica "por confirmar"; o número do registo público da ERS não é usado.
+  // Telemóvel profissional, indicado pela Tânia no formulário a 1 de dezembro de 2026 (pergunta A1).
+  telefone: '923 171 571',
   telefonePorConfirmar: null,
   // Número para o botão de WhatsApp, só com algarismos e indicativo (ex.: '351912345678').
   // A null, o botão não aparece.
-  whatsapp: null,
+  whatsapp: '351923171571',
   // Email profissional da Tânia, confirmado a 1 de dezembro de 2026.
   email: 'psi.tfonseca@gmail.com',
+  // Dois registos na ERS, indicados pela Tânia: consultas presenciais e consultas online.
   registoErs: '174966',
+  registoErsOnline: '174967',
+  // A Tânia não quer mostrar o horário completo, só esta indicação (pergunta A6).
+  horario: 'Dias úteis a partir das 17h30 e sábados à tarde',
+  // Tempo de resposta a um pedido (pergunta B6).
+  resposta: 'até dois dias úteis',
   // Localização do centro, para o mapa da página de contactos.
   mapa: { lat: 40.63879, lon: -8.65196, idGoogle: 'ChIJ7Xe1XxqZIw0RN6f7OzxuBTo' },
 

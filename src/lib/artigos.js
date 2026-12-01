@@ -58,14 +58,14 @@ export const artigos = [
         'Dizer com clareza que está disponível, sem exigir resposta imediata.',
       ] },
       { h: 'Quando procurar ajuda' },
-      { p: 'Se as mudanças se mantêm, se o seu filho pede ajuda ou se os pais se sentem sem saída, uma consulta pode ajudar a perceber o que se passa. Com adolescentes, a primeira conversa combina-se de forma a que ele ou ela se sinta parte da decisão.' },
+      { p: 'Se as mudanças se mantêm, se o seu filho pede ajuda ou se os pais se sentem sem saída, uma consulta pode ajudar a perceber o que se passa. Com adolescentes, a primeira consulta combina-se de forma a que ele ou ela se sinta parte da decisão.' },
       { p: 'Se estiver preocupado com a segurança do seu filho, não espere pela consulta: ligue SNS 24 (808 24 24 24) ou, em caso de emergência, 112.' },
     ],
   },
   {
     slug: 'primeira-consulta-de-psicologia',
     titulo: 'Primeira consulta de psicologia: o que esperar',
-    resumo: 'Não é preciso trazer nada preparado. Como decorre a primeira conversa, o que é confidencial e como se decide o que vem a seguir.',
+    resumo: 'Não é preciso trazer nada preparado. Como decorre a primeira consulta, o que é confidencial e como se decide o que vem a seguir.',
     emocao: 'calma',
     revisto: true,
     blocos: [
@@ -82,7 +82,7 @@ export const artigos = [
       { h: 'No fim da consulta' },
       { p: 'Conversamos sobre o que faz sentido a seguir: continuar ou não, com que regularidade e com que objetivos. A decisão é sua.' },
       { h: 'Se a consulta é para uma criança' },
-      { p: 'A primeira conversa é, em regra, com os pais ou com quem cuida da criança, para perceber a preocupação e combinar os passos seguintes.' },
+      { p: 'A primeira consulta é, em regra, com os pais ou tutores da criança, para perceber a preocupação e combinar os passos seguintes.' },
     ],
   },
   {

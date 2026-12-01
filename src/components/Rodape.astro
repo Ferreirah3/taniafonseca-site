@@ -9,7 +9,7 @@ import { menu, ligacao, site } from '../lib/site.js';
       <p>
         Consultas presenciais no {site.local}, em {site.cidade}, e online.<br>
         {site.registoErs
-          ? <Fragment>Estabelecimento registado na ERS com o n.º {site.registoErs}</Fragment>
+          ? <Fragment>Registo na ERS: n.º {site.registoErs} (consultas presenciais) e n.º {site.registoErsOnline} (consultas online)</Fragment>
           : <Fragment>Registo na ERS: <span class="pc">por confirmar</span></Fragment>}
       </p>
     </div>

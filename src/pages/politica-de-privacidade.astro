@@ -31,8 +31,8 @@ const servicoFormulario = site.envioFormulario ? 'Formspark' : null;
         <h2>Quem é responsável pelos seus dados</h2>
         <p>
           {site.nome}, psicóloga, cédula profissional n.º {site.cedula} da Ordem dos Psicólogos Portugueses, com
-          consultório no {site.local}, {site.morada}, {site.codigoPostal} {site.cidade}. O estabelecimento está
-          registado na Entidade Reguladora da Saúde com o n.º {site.registoErs}.
+          consultório no {site.local}, {site.morada}, {site.codigoPostal} {site.cidade}. Registo na Entidade
+          Reguladora da Saúde: n.º {site.registoErs} (consultas presenciais) e n.º {site.registoErsOnline} (consultas online).
         </p>
         <p>
           Para qualquer questão sobre os seus dados, use o contacto:
@@ -79,8 +79,13 @@ const servicoFormulario = site.envioFormulario ? 'Formspark' : null;
             Envio do formulário:
             {servicoFormulario
               ? <Fragment>{servicoFormulario}, que recebe o pedido e o encaminha para o meu email.</Fragment>
-              : <Fragment>o formulário ainda não está ligado a nenhum serviço de envio. Até estar, os pedidos não são enviados nem guardados.</Fragment>}
+              : <Fragment>o pedido não passa por nenhum serviço intermédio. Depois de o preencher, é enviado por si, a partir da sua aplicação de email ou do WhatsApp, e o site não guarda nada.</Fragment>}
           </li>
+          <li>
+            WhatsApp (WhatsApp Ireland Limited, do grupo Meta), se escolher esse meio para enviar o pedido ou para
+            me contactar. O WhatsApp tem condições e política de privacidade próprias.
+          </li>
+          <li>Consultas online: Microsoft Teams (Microsoft Ireland Operations Limited), usado para as videochamadas.</li>
           <li>
             Alojamento do site: GitHub Pages (GitHub, Inc., Estados Unidos). Como qualquer alojamento, regista o
             endereço IP de quem visita o site, por razões técnicas e de segurança. As transferências para fora da

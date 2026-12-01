@@ -50,31 +50,46 @@ const partesDaArvore = [
       <section class="bloco">
         <h2>Percurso</h2>
         <p>
-          <span class="pc">Sou licenciada em Psicologia e mestre em Psicologia da Saúde e Reabilitação Neuropsicológica pela
-          Universidade de Aveiro.</span>{' '}
-          Dou consultas no {site.local}, em {site.cidade}, e online, a crianças, adolescentes e adultos.
+          A minha escolha pela Psicologia começou com uma pergunta: porque é que as pessoas reagem de formas tão
+          diferentes? O que está por trás dessas reações, e que experiências e aprendizagens as foram moldando?
         </p>
-        <p><span class="pc">Texto de apresentação da Tânia, por escrever.</span></p>
+        <p>
+          Procuro conhecer cada pessoa para além da dificuldade que a trouxe à consulta. O acompanhamento é
+          construído em conjunto, ao ritmo de cada um, e as estratégias são escolhidas de acordo com a sua história
+          e as suas necessidades. A minha formação em Terapia Cognitivo-Comportamental e em EMDR contribui para este
+          trabalho, sempre com atenção ao que faz sentido para aquela pessoa.
+        </p>
+        <p>
+          Não precisa de saber exatamente o que dizer, nem de ter tudo organizado, para marcar uma consulta. Vai
+          encontrar respeito e uma escuta atenta, e pode dar o primeiro passo ao seu ritmo.
+        </p>
+        <p>
+          Dou consultas no {site.local}, em {site.cidade}, desde novembro de 2024, e online, a crianças, adolescentes
+          e adultos. Também sou formadora.
+        </p>
       </section>
 
       <section class="bloco">
         <h2>Formação</h2>
         <ul class="lista">
-          <li><span class="pc">Mestrado em Psicologia da Saúde e Reabilitação Neuropsicológica, Universidade de Aveiro</span></li>
-          <li><span class="pc">Licenciatura em Psicologia, Universidade de Aveiro</span></li>
-          <li>Formação em EMDR{site.mostrarRevisao && <span class="pc"> nível, entidade e ano por confirmar</span>}</li>
+          <li>Mestrado em Psicologia da Saúde e Reabilitação Neuropsicológica, Universidade de Aveiro</li>
+          <li>Licenciatura em Psicologia, Universidade de Aveiro</li>
+          <li>Especialização Avançada em Terapias Cognitivo-Comportamentais</li>
+          <li>Formação em EMDR: nível 1 concluído e nível 2 em fase de supervisão</li>
         </ul>
         <p><a class="ligacao" href={ligacao('emdr')}>Saber mais sobre EMDR</a></p>
       </section>
 
       <section class="bloco">
         <h2>Identificação profissional</h2>
-        <p>
-          Membro da Ordem dos Psicólogos Portugueses, com a cédula profissional n.º {site.cedula}.
-        </p>
-        <p>
-          O {site.local} está registado na Entidade Reguladora da Saúde com o n.º {site.registoErs}.
-        </p>
+        <ul class="lista">
+          <li>Membro efetivo da Ordem dos Psicólogos Portugueses, com a cédula profissional n.º {site.cedula}</li>
+          <li>Membro da Associação EMDR Portugal, com o n.º 720</li>
+          <li>
+            Registo na Entidade Reguladora da Saúde: n.º {site.registoErs} (consultas presenciais, no {site.local})
+            e n.º {site.registoErsOnline} (consultas online)
+          </li>
+        </ul>
       </section>
     </div>
   </div>

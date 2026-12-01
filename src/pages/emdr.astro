@@ -1,19 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import Chamada from '../components/Chamada.astro';
-import { site } from '../lib/site.js';
 ---
 <Base
   titulo="EMDR: o que é e como funciona | Tânia Fonseca, psicóloga em Aveiro"
-  descricao="O que é a EMDR, como decorre uma sessão e em que situações pode ser considerada, explicado pela psicóloga Tânia Fonseca."
+  descricao="O que é a EMDR, como funciona e em que situações pode ser considerada, explicado pela psicóloga Tânia Fonseca, membro da Associação EMDR Portugal."
   pagina="emdr"
 >
   <header class="pagina-topo">
     <div class="pagina-topo-dentro">
       <h1>EMDR</h1>
       <p class="entrada">
-        <span class="pc">EMDR é a sigla inglesa de Dessensibilização e Reprocessamento por Movimentos Oculares. É uma abordagem de
-        psicoterapia usada sobretudo para trabalhar memórias de experiências difíceis ou traumáticas.</span>
+        EMDR é a sigla inglesa de Dessensibilização e Reprocessamento através de Movimentos Oculares. É uma abordagem
+        terapêutica usada sobretudo para trabalhar memórias de experiências difíceis ou traumáticas.
       </p>
       <svg class="ramo ramo-pagina" aria-hidden="true"><use href="#ramo" /></svg>
     </div>
@@ -21,26 +20,44 @@ import { site } from '../lib/site.js';
 
   <div class="conteudo">
     <section class="bloco">
-      <h2>Como decorre uma sessão</h2>
+      <h2>Como funciona</h2>
       <p>
-        <span class="pc">Numa sessão de EMDR, a pessoa recorda por breves momentos uma experiência perturbadora enquanto acompanha uma
-        estimulação alternada, como movimentos dos olhos orientados pela psicóloga. O objetivo é que essa memória
-        passe a ser recordada com menos sofrimento.</span>
+        Durante o sono, sobretudo na fase REM, o cérebro vai processando as experiências do dia. Quando uma experiência
+        é muito perturbadora, esse processamento pode ficar incompleto, e a memória continua a causar sofrimento
+        muito tempo depois.
+      </p>
+      <p>
+        Na EMDR segue-se um protocolo estruturado, que foca os vários componentes dessa memória enquanto a pessoa
+        acompanha uma estimulação bilateral alternada. A estimulação pode ser visual, com movimentos dos olhos,
+        auditiva ou tátil, conforme o que for mais confortável.
+      </p>
+      <p>
+        O objetivo é ajudar a dessensibilizar e a integrar a memória, para que passe a ser recordada com menos
+        sofrimento e possa ser vista de outra forma: em vez de «a culpa foi minha», por exemplo, «fiz o melhor que
+        pude».
       </p>
     </section>
 
     <section class="bloco">
       <h2>Em que situações pode ser considerada</h2>
       <p>
-        <span class="pc">A EMDR é mais estudada no acompanhamento de pessoas que viveram experiências traumáticas. A decisão de a
-        utilizar é tomada caso a caso, depois de uma avaliação inicial, e faz sempre parte de um acompanhamento
-        psicológico mais amplo.</span>
+        A EMDR é mais conhecida pelo trabalho com o trauma e a perturbação de stress pós-traumático, por exemplo
+        depois de situações de violência, abuso, assaltos, guerra ou catástrofes naturais. Tem sido também aplicada
+        noutras situações, como o luto e a depressão, as fobias e a perturbação de pânico, a dor crónica e as
+        dependências.
+      </p>
+      <p>
+        A decisão de a utilizar pressupõe sempre uma avaliação e é tomada caso a caso. Utilizo EMDR com adultos,
+        em consultas presenciais ou online.
       </p>
     </section>
 
     <section class="bloco bloco-caixa">
       <h2>A minha formação em EMDR</h2>
-      {site.mostrarRevisao && <p><span class="pc">Nível de formação, entidade formadora e ano, por confirmar.</span></p>}
+      <p>
+        Concluí o nível 1 da formação em EMDR, com supervisão, e a formação do nível 2, do qual estou a completar as
+        horas de supervisão. Sou membro da Associação EMDR Portugal, com o n.º 720.
+      </p>
     </section>
   </div>
 

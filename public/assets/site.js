@@ -234,8 +234,8 @@
   // ---------- formulário de marcação ----------
   // O pedido é validado no browser. Se o formulário tiver o atributo data-envio
   // (definido em src/lib/site.js, envioFormulario), os dados seguem para esse
-  // endereço, que os envia por email à Tânia. Sem esse atributo fica em modo
-  // de teste: valida, mostra a confirmação e nada sai da página.
+  // endereço, que os envia por email à Tânia. Sem esse atributo, a pessoa escolhe
+  // enviar o pedido por WhatsApp ou por email, a partir das suas aplicações.
   var formulario = document.getElementById('formulario-pedido');
   if (!formulario) return;
 
@@ -248,14 +248,11 @@
   var rotulos = {
     proprio: 'Para mim',
     menor: 'Para um menor de 18 anos',
-    'dias-uteis': 'Dias úteis',
-    'fim-de-semana': 'Fim de semana',
+    'dias-uteis': 'Dias úteis, a partir das 17h30',
+    sabado: 'Sábado à tarde',
     presencial: 'Presencial, em Aveiro',
     online: 'Online',
     indiferente: 'Sem preferência',
-    manha: 'Manhã',
-    tarde: 'Tarde',
-    'fim-do-dia': 'Fim do dia',
   };
 
   function valor(nome) {
@@ -329,7 +326,7 @@
 
   function camposDoPedido() {
     var horarios = Array.prototype.slice
-      .call(formulario.querySelectorAll('[name="dias"]:checked, [name="horario"]:checked'))
+      .call(formulario.querySelectorAll('[name="horario"]:checked'))
       .map(function (c) { return rotulos[c.value]; })
       .join(', ');
 
@@ -350,6 +347,22 @@
   function mostrarConfirmacao(campos) {
     resumo.textContent = '';
     campos.forEach(function (campo) { linhaResumo(campo[0], campo[1]); });
+    // Sem serviço de envio, é a própria pessoa que envia o pedido, por WhatsApp ou
+    // por email: as ligações levam a mensagem já escrita com o que preencheu.
+    var porEmail = document.getElementById('enviar-email');
+    var porWhatsApp = document.getElementById('enviar-whatsapp');
+    if (porEmail) {
+      var assunto = 'Pedido de consulta pelo site';
+      var texto = assunto + '\n\n' + campos
+        .filter(function (campo) { return campo[1]; })
+        .map(function (campo) { return campo[0] + ': ' + campo[1]; })
+        .join('\n');
+      porEmail.href = 'mailto:' + formulario.getAttribute('data-email') +
+        '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(texto);
+      if (porWhatsApp) {
+        porWhatsApp.href = 'https://wa.me/' + formulario.getAttribute('data-whatsapp') + '?text=' + encodeURIComponent(texto);
+      }
+    }
     formulario.hidden = true;
     confirmacao.hidden = false;
     confirmacao.focus();
