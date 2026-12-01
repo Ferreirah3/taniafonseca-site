@@ -1,0 +1,189 @@
+---
+// Folheto em tríptico: A4 ao baixo, dobrado em três. Página 1 = fora (aba, verso, capa); página 2 = dentro.
+// Sem cor até à margem, para se poder imprimir em qualquer impressora. Não é publicado.
+// Os textos são os das páginas já aprovadas do site.
+import simbolo from '../../public/assets/img/simbolo.svg?raw';
+import Emocao from '../components/Emocao.astro';
+import { site } from '../lib/site.js';
+import { qrSite } from '../lib/qr.js';
+---
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Folheto</title>
+<meta name="robots" content="noindex, nofollow">
+<style is:inline>
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-4-latin.woff2") format("woff2"); font-weight: 200 900; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-latin.woff2") format("woff2"); font-weight: 300 900; }
+@page { size: 297mm 210mm; margin: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Figtree", system-ui, sans-serif; font-size: 10.3pt; line-height: 1.45; color: #14304a; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+p { margin: 0; }
+.face { display: grid; width: 297mm; height: 210mm; overflow: hidden; break-after: page; }
+.face:last-child { break-after: auto; }
+.fora { grid-template-columns: 97mm 100mm 100mm; }
+.dentro { grid-template-columns: 100mm 100mm 97mm; }
+.painel { position: relative; display: flex; flex-direction: column; padding: 12mm 9mm 11mm; }
+h1, h2, h3 { margin: 0; font-family: "Source Serif 4", Georgia, serif; font-weight: 700; color: #08294b; }
+h2 { font-size: 18.5pt; line-height: 1.1; }
+h3 { font-size: 12.8pt; line-height: 1.15; }
+h2 + p, h2 + ol, h2 + dl { margin-top: 4mm; }
+.bloco + .bloco { margin-top: 6.5mm; }
+.bloco h3 + p { margin-top: 1.2mm; }
+.bloco p + p { margin-top: 1.4mm; }
+.suave { color: #51666f; }
+.fundo { margin-top: auto; }
+
+.capa { padding: 8mm; }
+.capa-caixa { display: flex; flex-direction: column; height: 100%; padding: 13mm 10mm 11mm; border-radius: 5mm; background: #08294b; color: #f7f3ef; }
+.capa .simbolo svg { display: block; width: auto; height: 34mm; }
+.capa .simbolo path[fill="#08294B"] { fill: #f7f3ef; }
+.capa .simbolo path[fill="#40688E"] { fill: #a9cbe2; }
+.capa h1 { margin-top: 24mm; font-size: 21pt; line-height: 1.04; letter-spacing: -0.01em; color: #f7f3ef; }
+.capa .para { margin-top: 5mm; font-size: 12pt; line-height: 1.35; color: #ddeaf3; }
+.capa .assina { margin-top: auto; padding-top: 4mm; border-top: 0.25mm solid #40688e; }
+.capa .nome { font-family: "Source Serif 4", Georgia, serif; font-size: 14pt; font-weight: 700; line-height: 1.1; }
+.capa .papel { margin-top: 1mm; font-size: 6.8pt; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #a9cbe2; }
+
+.passos { margin: 4mm 0 0; padding: 0; list-style: none; counter-reset: passo; }
+.passos li { position: relative; padding-left: 10mm; counter-increment: passo; }
+.passos li + li { margin-top: 6mm; }
+.passos li::before { content: counter(passo); position: absolute; left: 0; top: -0.6mm; width: 7mm; height: 7mm; border-radius: 50%; background: #ddeaf3; font-family: "Source Serif 4", Georgia, serif; font-size: 11pt; font-weight: 700; line-height: 7mm; text-align: center; color: #08294b; }
+.passos p { margin-top: 0.8mm; }
+.nota { margin-top: 8mm; padding: 4mm 4.5mm; border-radius: 3mm; background: #f7f3ef; font-size: 9.4pt; }
+
+.contactos { margin: 4mm 0 0; }
+.contactos dt { margin-top: 4.2mm; font-size: 8.2pt; font-weight: 700; color: #2b6e99; }
+.contactos dd { margin: 0.3mm 0 0; }
+.contactos dd strong { font-size: 13.5pt; color: #08294b; }
+.qr-linha { display: flex; align-items: center; gap: 4mm; margin-top: 8mm; }
+.qr-linha svg { display: block; flex: none; width: 24mm; height: 24mm; }
+.legal { font-size: 7.8pt; line-height: 1.45; color: #51666f; }
+.legal p + p { margin-top: 1.6mm; }
+
+.lista { margin: 1.4mm 0 0; padding-left: 4.2mm; }
+.lista li + li { margin-top: 0.8mm; }
+.folha-canto { align-self: flex-end; margin-top: auto; }
+.nota.fundo { margin-top: auto; }
+.arvore { margin: 2mm 0 0; }
+.arvore dt { margin-top: 2.6mm; font-weight: 700; color: #08294b; }
+.arvore dd { margin: 0.2mm 0 0; }
+.folha-canto .emocao { display: block; width: 19mm; height: auto; overflow: visible; }
+.dentro .painel + .painel::before, .fora .painel:nth-child(2)::before { content: ""; position: absolute; left: 0; top: 14mm; bottom: 14mm; border-left: 0.2mm solid #e3ebf0; }
+</style>
+</head>
+<body>
+<section class="face fora">
+  <div class="painel">
+    <h2>Como funciona a primeira consulta</h2>
+    <ol class="passos">
+      <li><h3>Pedido de consulta</h3><p>Pelo formulário do site, por telefone, por WhatsApp ou por email. Basta dizer para quem é a consulta e quando tem disponibilidade.</p></li>
+      <li><h3>Marcação</h3><p>Entro em contacto, {site.resposta}, para marcar a primeira consulta, presencial em Aveiro ou online.</p></li>
+      <li><h3>Primeira consulta</h3><p>Conversamos sobre o que o traz, esclareço as suas dúvidas e explico como funciona o acompanhamento.</p></li>
+      <li><h3>Próximos passos</h3><p>No final, decidimos em conjunto se faz sentido continuar e de que forma.</p></li>
+    </ol>
+    <p class="nota">Quando a consulta é para uma criança ou um adolescente, o pedido é feito pelos pais ou representantes legais.</p>
+    <div class="folha-canto"><Emocao tipo="calma" decorativa /></div>
+  </div>
+
+  <div class="painel">
+    <h2>Contactos</h2>
+    <dl class="contactos">
+      <dt>Telefone e WhatsApp</dt><dd><strong>{site.telefone}</strong></dd>
+      <dt>Email</dt><dd>{site.email}</dd>
+      <dt>Consultas presenciais</dt><dd>Centro de Psicologia do Marquês<br>Rua dos Combatentes da Grande Guerra, 127<br>3810-087 Aveiro</dd>
+      <dt>Como chegar</dt><dd>Parque de estacionamento subterrâneo (pago) na Praça Marquês de Pombal, mesmo ao lado. A entrada do edifício tem um degrau.</dd>
+    </dl>
+    <div class="qr-linha">
+      <Fragment set:html={qrSite} />
+      <p>Marque a sua consulta em<br><strong>taniafonseca.pt</strong></p>
+    </div>
+    <div class="legal fundo">
+      <p>Este folheto não substitui um serviço de urgência. Em caso de emergência, ligue 112. Para aconselhamento psicológico, SNS 24: 808 24 24 24.</p>
+      <p>{site.nome}, psicóloga. Cédula profissional n.º {site.cedula} da Ordem dos Psicólogos Portugueses. Registo na ERS n.º {site.registoErs} (consultas presenciais) e n.º {site.registoErsOnline} (consultas online).</p>
+    </div>
+  </div>
+
+  <div class="painel capa">
+    <div class="capa-caixa">
+      <div class="simbolo" set:html={simbolo} />
+      <h1>Acompanhamento psicológico</h1>
+      <p class="para">Crianças, adolescentes e adultos, em Aveiro e online</p>
+      <div class="assina">
+        <p class="nome">{site.nome}</p>
+        <p class="papel">{site.designacao}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="face dentro">
+  <div class="painel">
+    <h2>Para quem</h2>
+    <div class="bloco" style="margin-top:4mm">
+      <h3>Crianças</h3>
+      <p>Um espaço seguro para compreender emoções, comportamentos e desafios do dia a dia.</p>
+      <p class="suave">A partir dos 5 ou 6 anos, em colaboração com os pais, cuidadores ou tutores.</p>
+    </div>
+    <div class="bloco">
+      <h3>Adolescentes</h3>
+      <p>Apoio numa fase de mudança, com escuta, compreensão e orientação.</p>
+      <p class="suave">As consultas são um espaço do próprio adolescente, e o envolvimento dos pais ou tutores é combinado de forma clara desde o início.</p>
+    </div>
+    <div class="bloco">
+      <h3>Adultos</h3>
+      <p>Um acompanhamento próximo para lidar com desafios, transições e etapas da vida.</p>
+      <p class="suave">O ponto de partida é aquilo que está a viver e que gostaria de compreender melhor.</p>
+    </div>
+    <p class="nota fundo">O acompanhamento psicológico de menores requer o consentimento dos pais ou representantes legais. A criança ou o jovem é informado e envolvido de acordo com a sua idade.</p>
+  </div>
+
+  <div class="painel">
+    <h2>Como trabalho</h2>
+    <div class="bloco" style="margin-top:4mm">
+      <h3>Presencial ou online</h3>
+      <p>As consultas presenciais decorrem no Centro de Psicologia do Marquês, em Aveiro. As consultas online são feitas por videochamada, habitualmente pelo Microsoft Teams.</p>
+    </div>
+    <div class="bloco">
+      <h3>EMDR</h3>
+      <p>EMDR é a sigla inglesa de Dessensibilização e Reprocessamento através de Movimentos Oculares. É uma abordagem terapêutica usada sobretudo para trabalhar memórias de experiências difíceis ou traumáticas.</p>
+      <p class="suave">A decisão de a utilizar pressupõe sempre uma avaliação e é tomada caso a caso. Utilizo EMDR com adultos, em consultas presenciais ou online.</p>
+    </div>
+    <div class="bloco">
+      <h3>Duração e frequência</h3>
+      <p>Cada consulta dura cerca de uma hora. A primeira costuma demorar um pouco mais. Numa fase inicial, sugiro consultas semanais ou, pelo menos, quinzenais.</p>
+    </div>
+    <div class="bloco">
+      <h3>Confidencialidade</h3>
+      <p>Os psicólogos têm o dever de manter a confidencialidade da informação partilhada em consulta. No início do acompanhamento, explicarei a natureza e os limites éticos e legais dessa confidencialidade.</p>
+    </div>
+  </div>
+
+  <div class="painel">
+    <h2>Sobre mim</h2>
+    <p>Sou a Tânia Fonseca, psicóloga. Acredito que cada pessoa merece um espaço seguro, próximo e sem julgamentos.</p>
+    <p style="margin-top:1.6mm">Não precisa de saber exatamente o que dizer, nem de ter tudo organizado, para marcar uma consulta. Vai encontrar respeito e uma escuta atenta, e pode dar o primeiro passo ao seu ritmo.</p>
+    <div class="bloco" style="margin-top:5.5mm">
+      <h3>Formação</h3>
+      <ul class="lista">
+        <li>Mestrado em Psicologia da Saúde e Reabilitação Neuropsicológica, Universidade de Aveiro</li>
+        <li>Licenciatura em Psicologia, Universidade de Aveiro</li>
+        <li>Especialização Avançada em Terapias Cognitivo-Comportamentais</li>
+        <li>Formação em EMDR: nível 1 concluído e nível 2 em fase de supervisão</li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>O que a árvore do símbolo quer dizer</h3>
+      <dl class="arvore">
+        <dt>Raízes: confiança</dt><dd>O que se diz em consulta fica em consulta.</dd>
+        <dt>Tronco: rigor</dt><dd>Métodos apoiados em evidência científica.</dd>
+        <dt>Copa: compreender</dt><dd>Antes de mudar alguma coisa, procuramos perceber o que se passa.</dd>
+        <dt>Folhas: crescer ao seu ritmo</dt><dd>Cada pessoa decide os seus objetivos e o seu ritmo.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</body>
+</html>

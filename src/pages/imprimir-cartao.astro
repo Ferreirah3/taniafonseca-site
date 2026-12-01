@@ -1,0 +1,88 @@
+---
+// Cartão de visita e cartão de marcação: 85 x 55 mm, com 3 mm de sangria (página de 91 x 61 mm).
+// Não é publicado. Os PDF são gerados com ferramentas/gerar_papelaria.py.
+import simbolo from '../../public/assets/img/simbolo.svg?raw';
+import { site } from '../lib/site.js';
+import { qrSite } from '../lib/qr.js';
+---
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Cartão de visita</title>
+<meta name="robots" content="noindex, nofollow">
+<style is:inline>
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-4-latin.woff2") format("woff2"); font-weight: 200 900; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-latin.woff2") format("woff2"); font-weight: 300 900; }
+@page { size: 91mm 61mm; margin: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Figtree", system-ui, sans-serif; color: #14304a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+p { margin: 0; }
+.lado { position: relative; width: 91mm; height: 61mm; padding: 9mm 9.5mm; overflow: hidden; break-after: page; background: #f7f3ef; }
+.lado:last-child { break-after: auto; }
+.serifa { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; color: #08294b; }
+
+.frente { display: flex; align-items: center; gap: 5.5mm; background: #08294b; }
+.frente .simbolo svg { display: block; width: auto; height: 27mm; }
+.frente .simbolo path[fill="#08294B"] { fill: #f7f3ef; }
+.frente .simbolo path[fill="#40688E"] { fill: #a9cbe2; }
+.frente .nome { font-family: "Source Serif 4", Georgia, serif; font-size: 17pt; font-weight: 700; line-height: 1.05; color: #f7f3ef; }
+.frente .papel { margin-top: 1.4mm; font-size: 6.6pt; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #a9cbe2; }
+
+.verso { display: grid; grid-template-columns: 1fr 19mm; column-gap: 5mm; align-content: space-between; }
+.verso .oferta { grid-column: 1 / -1; }
+.verso .oferta .serifa { font-size: 11.5pt; line-height: 1.1; }
+.verso .oferta p + p { margin-top: 0.9mm; font-size: 7.4pt; color: #40688e; }
+.verso .contactos { align-self: end; font-size: 7.6pt; line-height: 1.5; }
+.verso .contactos strong { font-weight: 700; color: #08294b; }
+.verso .morada { margin-top: 1.4mm; font-size: 6.4pt; line-height: 1.4; color: #51666f; }
+.verso .qr { align-self: end; }
+.verso .qr svg { display: block; width: 19mm; height: 19mm; border-radius: 1.2mm; }
+.verso .cedula { grid-column: 1 / -1; padding-top: 1.6mm; border-top: 0.2mm solid #c9d6df; font-size: 6pt; color: #51666f; }
+
+.marcacao { display: flex; flex-direction: column; }
+.marcacao .serifa { font-size: 12.5pt; line-height: 1.1; }
+.marcacao .linhas { margin-top: 3.2mm; }
+.marcacao .linha { display: flex; align-items: flex-end; gap: 1.6mm; height: 7.2mm; font-size: 7.6pt; color: #40688e; }
+.marcacao .linha i { flex: 1; border-bottom: 0.25mm solid #9fb3c2; }
+.marcacao .linha i.hora { flex: 0 0 15mm; }
+.marcacao .nota { margin-top: auto; font-size: 6.8pt; line-height: 1.4; color: #14304a; }
+.marcacao .nota strong { color: #08294b; }
+</style>
+</head>
+<body>
+<section class="lado frente">
+  <div class="simbolo" set:html={simbolo} />
+  <div>
+    <p class="nome">{site.nome}</p>
+    <p class="papel">{site.designacao}</p>
+  </div>
+</section>
+
+<section class="lado verso">
+  <div class="oferta">
+    <p class="serifa">Acompanhamento psicológico</p>
+    <p>Crianças, adolescentes e adultos, em Aveiro e online</p>
+  </div>
+  <div class="contactos">
+    <p><strong>{site.telefone}</strong></p>
+    <p>{site.email}</p>
+    <p><strong>taniafonseca.pt</strong></p>
+    <p class="morada">Centro de Psicologia do Marquês<br>Rua dos Combatentes da Grande Guerra, 127<br>3810-087 Aveiro</p>
+  </div>
+  <div class="qr" set:html={qrSite} />
+  <p class="cedula">Cédula profissional n.º 27788, Ordem dos Psicólogos Portugueses</p>
+</section>
+
+<section class="lado marcacao">
+  <p class="serifa">Próxima consulta</p>
+  <div class="linhas">
+    <p class="linha">Dia <i></i> às <i class="hora"></i></p>
+    <p class="linha">Dia <i></i> às <i class="hora"></i></p>
+    <p class="linha">Dia <i></i> às <i class="hora"></i></p>
+  </div>
+  <p class="nota">Se precisar de desmarcar, avise com pelo menos 24 horas de antecedência, por telefone ou por email.<br><strong>{site.telefone}</strong> &nbsp; {site.email}</p>
+</section>
+</body>
+</html>
