@@ -31,6 +31,21 @@ const pessoa = {
   ...(site.email ? { email: site.email } : {}),
 };
 
+// Consultório, para a pesquisa local. O horário não entra: a Tânia não o quer exposto.
+const consultorio = {
+  '@type': 'MedicalBusiness',
+  '@id': absoluta('#consultorio'),
+  name: `${site.nome}, ${site.designacao}`,
+  url: site.url,
+  image: absoluta('assets/img/partilha.png'),
+  address: local.address,
+  geo: { '@type': 'GeoCoordinates', latitude: site.mapa.lat, longitude: site.mapa.lon },
+  areaServed: site.cidade,
+  ...(site.telefone ? { telephone: `+351${site.telefone.replace(/\s/g, '')}` } : {}),
+  ...(site.email ? { email: site.email } : {}),
+  employee: { '@id': absoluta('#tania-fonseca') },
+};
+
 const dados = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -43,6 +58,7 @@ const dados = {
       about: { '@id': pessoa['@id'] },
     },
     pessoa,
+    consultorio,
   ],
 };
 ---

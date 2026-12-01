@@ -18,7 +18,7 @@ ordem: 3
 
 ## Confidencialidade
 
-O que se conversa em consulta é confidencial. Os limites legais dessa confidencialidade são explicados logo na primeira consulta.
+O que se conversa em consulta é confidencial. A natureza e os limites éticos e legais dessa confidencialidade são explicados logo no início do acompanhamento.
 
 ## No fim da consulta
 

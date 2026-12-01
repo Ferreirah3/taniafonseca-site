@@ -30,4 +30,4 @@ O que merece atenção é uma mudança marcada em relação ao que era habitual.
 
 Se as mudanças se mantêm, se o seu filho pede ajuda ou se os pais se sentem sem saída, uma consulta pode ajudar a perceber o que se passa. Com adolescentes, a primeira consulta combina-se de forma a que ele ou ela se sinta parte da decisão.
 
-Se estiver preocupado com a segurança do seu filho, não espere pela consulta: ligue SNS 24 (808 24 24 24) ou, em caso de emergência, 112.
+Se estiver preocupado com a segurança do seu filho, não espere pela consulta: ligue SNS 24 (808 24 24 24) ou, em caso de emergência, 112. A página [Linhas de apoio](linhas-de-apoio.html) tem outros contactos que atendem a qualquer hora.
