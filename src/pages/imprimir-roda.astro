@@ -1,0 +1,68 @@
+---
+// Roda das folhas para imprimir: as doze emoções em roda, para marcar a folha do dia.
+import Imprimir from '../layouts/Imprimir.astro';
+import CabecaImpressao from '../components/CabecaImpressao.astro';
+import Emocao from '../components/Emocao.astro';
+import { emocoes } from '../lib/emocoes.js';
+import { folhas } from '../lib/folhas.js';
+
+const n = folhas.length;
+const passo = 360 / n;
+const rad = (graus) => (graus * Math.PI) / 180;
+const ponto = (graus, raio) => `${(raio * Math.cos(rad(graus))).toFixed(2)} ${(raio * Math.sin(rad(graus))).toFixed(2)}`;
+// Fatias a começar no topo, no sentido dos ponteiros do relógio.
+const fatias = folhas.map((f, i) => {
+  const inicio = -90 + i * passo;
+  const meio = inicio + passo / 2;
+  return {
+    ...f,
+    caminho: `M0 0L${ponto(inicio, 100)}A100 100 0 0 1 ${ponto(inicio + passo, 100)}Z`,
+    x: 50 + 35.5 * Math.cos(rad(meio)),
+    y: 50 + 35.5 * Math.sin(rad(meio)),
+    par: i % 2 === 0,
+  };
+});
+---
+<Imprimir titulo="Roda das folhas | Tânia Fonseca, Psicóloga">
+  <style is:inline slot="estilos">
+    .roda { position: relative; width: 172mm; height: 172mm; margin: 6mm auto 0; }
+    .roda > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .roda-folha { position: absolute; width: 32mm; text-align: center; transform: translate(-50%, -50%); font-size: 10.5pt; font-weight: 700; line-height: 1.1; color: #08294b; }
+    .roda-folha .emocao { width: 24.5mm; margin: 0 auto 0.6mm; }
+    .roda-centro { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 40mm; height: 40mm; border: 0.5mm solid #08294b; border-radius: 50%; background: #fff; transform: translate(-50%, -50%); }
+    .roda-centro img { width: 25mm; }
+    h1 { margin-top: 6mm; }
+  </style>
+
+  <section class="folha">
+    <CabecaImpressao />
+    <div class="identificacao">
+      <span>Nome (opcional):</span>
+      <span>Data:</span>
+    </div>
+    <h1>A roda das folhas</h1>
+    <p class="entrada">Como está a tua folha agora? Marca-a com uma mola ou aponta com o dedo.</p>
+
+    <div class="roda">
+      <svg viewBox="-101 -101 202 202" aria-hidden="true">
+        {fatias.map((f) => (
+          <path d={f.caminho} fill={f.par ? '#edf3f8' : '#fbf9f6'} stroke="#c9d6df" stroke-width="0.35" />
+        ))}
+        <circle r="100" fill="none" stroke="#08294b" stroke-width="0.7" />
+      </svg>
+      {fatias.map((f) => (
+        <div class="roda-folha" style={`left:${f.x.toFixed(2)}%;top:${f.y.toFixed(2)}%`}>
+          <Emocao tipo={f.tipo} decorativa />
+          {emocoes[f.tipo].nome}
+        </div>
+      ))}
+      <div class="roda-centro"><img src="assets/img/simbolo.svg" alt=""></div>
+    </div>
+
+    <p class="rotulo">Para levar comigo</p>
+    <div class="caixa caixa-azul">
+      <p>O que fez a minha folha mudar hoje? O que me ajudou?</p>
+    </div>
+    <CabecaImpressao parte="pe" />
+  </section>
+</Imprimir>

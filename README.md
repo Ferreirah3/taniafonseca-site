@@ -69,3 +69,17 @@ Procurar `class="pc"` e `confirmado: false` para ver o que falta.
 - Não publicar testemunhos de clientes nem promessas de resultados.
 - Não anunciar avaliação neuropsicológica.
 - Não guardar aqui palavras-passe, chaves nem dados de clientes.
+
+## Folhas das emoções
+
+- `src/pages/folhas.astro`: jogo «Como está a tua folha hoje?», respiração guiada e ligações para os materiais de imprimir. Os textos estão em `src/lib/folhas.js` e as figuras em `src/components/Emocao.astro`. A página não guarda nem envia nada.
+- `src/pages/linhas-de-apoio.astro`: linhas que atendem a qualquer hora. Só entram linhas confirmadas em fontes oficiais; ao alterar, confirmar na fonte e atualizar a data.
+- `src/pages/imprimir-*.astro`: folhas A4 das cartas, da roda e da capa da amostra. Não são publicadas. Para gerar os PDF de `public/assets/materiais/`:
+
+  ```
+  npm run build
+  python3 ferramentas/gerar_materiais.py dist public/assets/materiais
+  npm run build
+  ```
+
+- Testes: `testes/testar_folhas.py <url> <pasta de capturas>`. Em `testes/testar_site.py`, o segundo argumento é `-` (a pré-visualização numa só página já não é gerada).

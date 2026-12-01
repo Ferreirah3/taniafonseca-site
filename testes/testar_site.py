@@ -6,7 +6,8 @@ from playwright.sync_api import sync_playwright
 
 BASE, PREVIEW, SHOTS = sys.argv[1].rstrip("/"), sys.argv[2].rstrip("/"), sys.argv[3]
 PAGINAS = ["index.html", "acompanhamento.html", "sobre-mim.html", "emdr.html",
-           "perguntas-frequentes.html", "contactos.html", "politica-de-privacidade.html"]
+           "perguntas-frequentes.html", "contactos.html", "politica-de-privacidade.html",
+           "folhas.html", "linhas-de-apoio.html"]
 ok = True
 
 def check(cond, msg):
@@ -110,31 +111,32 @@ with sync_playwright() as p:
     page.screenshot(path=f"{SHOTS}/mobile-contactos.png", full_page=True)
     ctx.close()
 
-    # ---------- 3. pré-visualização numa só página ----------
-    print("6. Pré-visualização (uma página, vistas por #)")
-    ctx = browser.new_context(viewport={"width": 1280, "height": 900})
-    page = ctx.new_page()
-    perros = []
-    page.on("pageerror", lambda e: perros.append(str(e)))
-    page.goto(f"{PREVIEW}/index.html")
-    check(page.locator(".vista:not([hidden])").count() == 1 and page.locator("h1:visible").inner_text().startswith("Acompanhamento psicológico"), "abre na página inicial")
-    for rotulo, vista in [("Acompanhamento", "acompanhamento"), ("Sobre mim", "sobre-mim"), ("EMDR", "emdr"),
-                          ("Perguntas frequentes", "perguntas-frequentes"), ("Contactos", "contactos")]:
-        page.locator(".menu li a", has_text=rotulo).first.click()
-        page.wait_for_timeout(150)
-        visivel = page.eval_on_selector_all(".vista", "els => els.filter(e => !e.hidden).map(e => e.dataset.vista)")
-        check(visivel == [vista], f"«{rotulo}» mostra a vista {visivel}")
-    page.locator(".topo .botao", has_text="Marcar consulta").click(); page.wait_for_timeout(300)
-    check(page.url.endswith("#contactos--pedido") and page.locator("#formulario-pedido").is_visible(), "«Marcar consulta» abre o formulário")
-    page.locator(".marca").click(); page.wait_for_timeout(150)
-    page.locator(".cartao", has_text="Crianças").click(); page.wait_for_timeout(300)
-    check(page.url.endswith("#acompanhamento--criancas"), f"cartão «Crianças» → {page.url.split('/')[-1]}")
-    restantes = page.eval_on_selector_all("a[href]", "els => els.map(e => e.getAttribute('href')).filter(h => /\\.html/.test(h) || h === './')")
-    check(restantes == [], f"sem ligações a ficheiros .html por converter: {restantes}")
-    ids = page.evaluate("(() => { const s = {}; document.querySelectorAll('[id]').forEach(e => s[e.id] = (s[e.id]||0)+1); return Object.keys(s).filter(k => s[k] > 1); })()")
-    check(ids == [], f"sem ids repetidos: {ids}")
-    check(perros == [], f"sem erros de script: {perros}")
-    ctx.close()
+    # ---------- 3. pré-visualização numa só página (já não é gerada; passar "-" para saltar) ----------
+    if PREVIEW != "-":
+        print("6. Pré-visualização (uma página, vistas por #)")
+        ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        page = ctx.new_page()
+        perros = []
+        page.on("pageerror", lambda e: perros.append(str(e)))
+        page.goto(f"{PREVIEW}/index.html")
+        check(page.locator(".vista:not([hidden])").count() == 1 and page.locator("h1:visible").inner_text().startswith("Acompanhamento psicológico"), "abre na página inicial")
+        for rotulo, vista in [("Acompanhamento", "acompanhamento"), ("Sobre mim", "sobre-mim"), ("EMDR", "emdr"),
+                              ("Perguntas frequentes", "perguntas-frequentes"), ("Contactos", "contactos")]:
+            page.locator(".menu li a", has_text=rotulo).first.click()
+            page.wait_for_timeout(150)
+            visivel = page.eval_on_selector_all(".vista", "els => els.filter(e => !e.hidden).map(e => e.dataset.vista)")
+            check(visivel == [vista], f"«{rotulo}» mostra a vista {visivel}")
+        page.locator(".topo .botao", has_text="Marcar consulta").click(); page.wait_for_timeout(300)
+        check(page.url.endswith("#contactos--pedido") and page.locator("#formulario-pedido").is_visible(), "«Marcar consulta» abre o formulário")
+        page.locator(".marca").click(); page.wait_for_timeout(150)
+        page.locator(".cartao", has_text="Crianças").click(); page.wait_for_timeout(300)
+        check(page.url.endswith("#acompanhamento--criancas"), f"cartão «Crianças» → {page.url.split('/')[-1]}")
+        restantes = page.eval_on_selector_all("a[href]", "els => els.map(e => e.getAttribute('href')).filter(h => /\\.html/.test(h) || h === './')")
+        check(restantes == [], f"sem ligações a ficheiros .html por converter: {restantes}")
+        ids = page.evaluate("(() => { const s = {}; document.querySelectorAll('[id]').forEach(e => s[e.id] = (s[e.id]||0)+1); return Object.keys(s).filter(k => s[k] > 1); })()")
+        check(ids == [], f"sem ids repetidos: {ids}")
+        check(perros == [], f"sem erros de script: {perros}")
+        ctx.close()
 
     print("Erros de consola no site:", erros or "nenhum")
     print("Respostas com erro:", falhas_rede or "nenhuma")

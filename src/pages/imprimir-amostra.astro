@@ -1,0 +1,65 @@
+---
+// Capa da amostra para imprimir e mostrar à Tânia. O PDF final junta esta capa,
+// as cartas e a roda (ferramentas/gerar_materiais.py).
+import Imprimir from '../layouts/Imprimir.astro';
+import CabecaImpressao from '../components/CabecaImpressao.astro';
+import Emocao from '../components/Emocao.astro';
+import { emocoes } from '../lib/emocoes.js';
+import { folhas } from '../lib/folhas.js';
+---
+<Imprimir titulo="Folhas das emoções: amostra | Tânia Fonseca, Psicóloga">
+  <style is:inline slot="estilos">
+    .mostruario { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5mm 2mm; margin-top: 2mm; padding: 6mm 4mm 5mm; border-radius: 4mm; background: #fbf9f6; border: 0.3mm solid #c9d6df; text-align: center; font-size: 9.6pt; font-weight: 700; color: #08294b; }
+    .mostruario .emocao { width: 21mm; margin: 0 auto 1mm; }
+    .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+    .duas .rotulo { margin-top: 0; }
+  </style>
+  <section class="folha">
+    <CabecaImpressao tema="Amostra para rever" />
+    <h1>Folhas das emoções</h1>
+    <p class="entrada">
+      As folhas do símbolo ganharam expressão. Esta amostra mostra o que já existe com elas, para veres,
+      experimentares e dizeres o que muda.
+    </p>
+
+    <p class="rotulo">As doze folhas</p>
+    <div class="mostruario">
+      {folhas.map((f) => (
+        <div><Emocao tipo={f.tipo} decorativa />{emocoes[f.tipo].nome}</div>
+      ))}
+    </div>
+
+    <p class="rotulo">O que está nesta amostra</p>
+    <div class="caixa">
+      <ol>
+        <li><strong>Cartas das emoções</strong> (páginas 2 a 5): instruções, 18 cartas para recortar e versos opcionais.</li>
+        <li><strong>Roda das folhas</strong> (página 6): para marcar a folha do dia com uma mola.</li>
+        <li><strong>No site</strong>, em taniafonseca.pt/folhas.html: o jogo «Como está a tua folha hoje?» e uma respiração guiada de um minuto, para usar no telemóvel ou num tablet.</li>
+      </ol>
+    </div>
+
+    <div class="duas" style="margin-top:7mm">
+      <div>
+        <p class="rotulo">O que preciso que me digas</p>
+        <div class="caixa caixa-azul">
+          <ul>
+            <li>Os nomes das emoções estão bem? Falta alguma? Há alguma que não usarias?</li>
+            <li>As frases e as sugestões do jogo servem para as idades com que trabalhas?</li>
+            <li>As cartas ficam no site para qualquer pessoa descarregar, ou são só para os teus utentes?</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <p class="rotulo">A ter em conta</p>
+        <div class="caixa">
+          <ul>
+            <li>São apoios para conversar. Não são um teste e não avaliam ninguém.</li>
+            <li>Os textos estão por rever e aparecem no site com a etiqueta «Textos em revisão» até os aprovares.</li>
+            <li>Os desenhos são originais, feitos a partir da folha do teu símbolo.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <CabecaImpressao parte="pe" />
+  </section>
+</Imprimir>

@@ -1,0 +1,141 @@
+---
+// Cartas das emoções para imprimir: instruções, 18 cartas (12 folhas, 3 em branco,
+// 3 perguntas) e versos opcionais. Cada carta mede 63 x 88 mm.
+import Imprimir from '../layouts/Imprimir.astro';
+import CabecaImpressao from '../components/CabecaImpressao.astro';
+import Emocao from '../components/Emocao.astro';
+import { emocoes } from '../lib/emocoes.js';
+import { folhas, perguntasDasCartas } from '../lib/folhas.js';
+
+const cartas = [
+  ...folhas.map((f) => ({ tipo: 'folha', emocao: f.tipo })),
+  ...[1, 2, 3].map(() => ({ tipo: 'branco' })),
+  ...perguntasDasCartas.map((pergunta) => ({ tipo: 'pergunta', pergunta })),
+];
+const paginas = [cartas.slice(0, 9), cartas.slice(9, 18)];
+---
+<Imprimir titulo="Cartas das emoções | Tânia Fonseca, Psicóloga">
+  <style is:inline slot="estilos">
+    .indice { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3mm 2mm; margin-top: 2mm; text-align: center; font-size: 8.6pt; font-weight: 600; color: #08294b; }
+    .indice .emocao { width: 16mm; margin: 0 auto 0.5mm; }
+    .folha-cartas { padding: 0; align-items: center; justify-content: center; }
+    .cartas-legenda { position: absolute; top: 6mm; left: 0; right: 0; text-align: center; font-size: 7.6pt; color: #51666f; }
+    .cartas { display: grid; grid-template-columns: repeat(3, 63mm); grid-auto-rows: 88mm; border-top: 0.25mm dashed #8ea3b3; border-left: 0.25mm dashed #8ea3b3; }
+    .carta { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6mm 5mm 7mm; border-right: 0.25mm dashed #8ea3b3; border-bottom: 0.25mm dashed #8ea3b3; text-align: center; }
+    .carta-fundo { display: grid; place-items: center; width: 44mm; height: 44mm; border-radius: 50%; background: #edf3f8; }
+    .carta-fundo .emocao { width: 30mm; }
+    .carta-nome { margin-top: 5mm; font-family: "Source Serif 4", Georgia, serif; font-size: 18pt; font-weight: 700; line-height: 1.05; color: #08294b; }
+    .carta-pe { position: absolute; bottom: 3.5mm; left: 0; right: 0; font-size: 6pt; letter-spacing: 0.08em; color: #7b8f9c; }
+    .carta-linha { width: 40mm; margin-top: 9mm; border-bottom: 0.3mm solid #9fb3c2; }
+    .carta-ajuda { margin-top: 1.5mm; font-size: 7.5pt; color: #51666f; }
+    .carta-pergunta { justify-content: center; }
+    .carta-pergunta-dentro { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 5mm; border-radius: 4mm; background: #ddeaf3; }
+    .carta-pergunta-dentro svg { width: 15mm; color: #40688e; }
+    .carta-pergunta-dentro p { margin-top: 4mm; font-family: "Source Serif 4", Georgia, serif; font-size: 14pt; font-weight: 700; line-height: 1.2; color: #08294b; }
+    .carta-pergunta .carta-pe { bottom: 9mm; }
+    .verso { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 4mm; background: #ddeaf3; }
+    .verso img { width: 30mm; }
+    .carta-verso { padding: 5mm; }
+  </style>
+
+  <section class="folha">
+    <CabecaImpressao />
+    <h1>Cartas das emoções</h1>
+    <p class="entrada">Doze folhas para ajudar a dar nome ao que se sente e a conversar sobre isso.</p>
+
+    <p class="rotulo">O que vamos fazer</p>
+    <div class="caixa">
+      <ol>
+        <li>Imprimir as duas páginas de cartas. Em papel mais grosso (160 g ou mais) ficam mais resistentes.</li>
+        <li>Recortar pelas linhas a tracejado. Ficam 18 cartas: 12 folhas, 3 em branco e 3 perguntas.</li>
+        <li>Escolher uma das formas de jogar. Não há respostas certas nem erradas.</li>
+      </ol>
+    </div>
+
+    <p class="rotulo">Três formas de jogar</p>
+    <div class="colunas">
+      <div class="caixa">
+        <h2>A folha de hoje</h2>
+        <p>Espalha as cartas na mesa. Cada pessoa escolhe a folha que mais se parece com o que está a sentir e, se quiser, conta porquê. Quem não quiser explicar, não explica.</p>
+      </div>
+      <div class="caixa">
+        <h2>Mímica das folhas</h2>
+        <p>Tira uma carta sem a mostrar e faz a cara e o corpo dessa emoção. Os outros adivinham qual é. Depois troca-se.</p>
+      </div>
+      <div class="caixa">
+        <h2>Uma história para cada folha</h2>
+        <p>Tira uma folha e uma pergunta. Conta uma vez em que te sentiste assim, ou inventa uma história para a folha.</p>
+      </div>
+    </div>
+
+    <p class="rotulo">As doze folhas</p>
+    <div class="indice">
+      {folhas.map((f) => (
+        <div><Emocao tipo={f.tipo} decorativa />{emocoes[f.tipo].nome}</div>
+      ))}
+    </div>
+
+    <p class="rotulo">Para levar comigo</p>
+    <div class="caixa caixa-azul">
+      <p>Qual foi a folha mais fácil de explicar? E a mais difícil?</p>
+    </div>
+
+    <p class="rotulo">Para os adultos</p>
+    <p>
+      Estas cartas ajudam a conversar. Não são um teste e não avaliam ninguém. Todas as emoções fazem parte de nós:
+      não há folhas boas nem más. As cartas em branco servem para desenhar uma emoção que falte.
+    </p>
+    <CabecaImpressao parte="pe" />
+  </section>
+
+  {paginas.map((pagina, numero) => (
+    <section class="folha folha-cartas">
+      <p class="cartas-legenda">Cartas das emoções, página {numero + 1} de 2. Recortar pelas linhas a tracejado.</p>
+      <div class="cartas">
+        {pagina.map((carta) => (
+          carta.tipo === 'folha' ? (
+            <div class="carta">
+              <div class="carta-fundo"><Emocao tipo={carta.emocao} decorativa /></div>
+              <p class="carta-nome">{emocoes[carta.emocao].nome}</p>
+              <p class="carta-pe">Tânia Fonseca, Psicóloga</p>
+            </div>
+          ) : carta.tipo === 'branco' ? (
+            <div class="carta">
+              <div class="carta-fundo">
+                <svg class="emocao" viewBox="0 0 120 132" aria-hidden="true">
+                  <path d="M60 124V104" fill="none" stroke="#08294b" stroke-width="4" stroke-linecap="round" />
+                  <path d="M60 8C96 30 104 72 60 106 16 72 24 30 60 8Z" fill="#fff" stroke="#40688e" stroke-width="2.2" stroke-dasharray="5 4" />
+                </svg>
+              </div>
+              <p class="carta-linha"></p>
+              <p class="carta-ajuda">Desenha a cara e escreve o nome</p>
+              <p class="carta-pe">Tânia Fonseca, Psicóloga</p>
+            </div>
+          ) : (
+            <div class="carta carta-pergunta">
+              <div class="carta-pergunta-dentro">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <path d="M8 114c32-7 60-26 77-60" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M85 54c-5-19 3-37 21-47 7 20-1 38-21 47z" fill="currentColor" />
+                  <path d="M57 90c-15-7-22-22-17-39 15 7 22 22 17 39z" fill="currentColor" />
+                  <path d="M72 78c9-13 25-18 42-13-9 13-25 18-42 13z" fill="currentColor" />
+                </svg>
+                <p>{carta.pergunta}</p>
+              </div>
+              <p class="carta-pe">Tânia Fonseca, Psicóloga</p>
+            </div>
+          )
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="folha folha-cartas">
+    <p class="cartas-legenda">Versos das cartas (opcional). Imprimir no verso de cada página de cartas.</p>
+    <div class="cartas">
+      {Array.from({ length: 9 }).map(() => (
+        <div class="carta carta-verso"><div class="verso"><img src="assets/img/simbolo.svg" alt=""></div></div>
+      ))}
+    </div>
+  </section>
+</Imprimir>

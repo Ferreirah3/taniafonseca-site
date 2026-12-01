@@ -1,0 +1,22 @@
+---
+// Cabeçalho e rodapé dos materiais de imprimir, iguais em todas as folhas.
+import { site } from '../lib/site.js';
+const { tema = 'Emoções', parte = 'cabeca' } = Astro.props;
+---
+{parte === 'cabeca' ? (
+  <div class="cabeca">
+    <div class="cabeca-marca">
+      <img src="assets/img/simbolo.svg" alt="">
+      <div>
+        <span class="cabeca-nome">{site.nome}</span>
+        <span class="cabeca-papel">{site.designacao}</span>
+      </div>
+    </div>
+    <p class="cabeca-tipo">Material de apoio<strong>{tema}</strong></p>
+  </div>
+) : (
+  <p class="pe">
+    <span>{site.nome} · {site.designacao} · Cédula Profissional n.º {site.cedula}</span>
+    <span>taniafonseca.pt</span>
+  </p>
+)}

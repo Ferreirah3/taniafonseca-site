@@ -18,6 +18,7 @@ import { menu, ligacao, site } from '../lib/site.js';
         {menu.map((item) => (
           <li><a href={ligacao(item.slug)}>{item.rotulo}</a></li>
         ))}
+        <li><a href={ligacao('folhas')}>Folhas das emoções</a></li>
       </ul>
     </nav>
     <div class="rodape-legal">
@@ -28,6 +29,7 @@ import { menu, ligacao, site } from '../lib/site.js';
       <p class="rodape-urgencia">
         Este site não é um serviço de urgência. Em caso de emergência, ligue 112.
         Para aconselhamento psicológico, ligue SNS 24: 808 24 24 24.
+        <a href={ligacao('linhas-de-apoio')}>Ver as linhas de apoio</a>.
       </p>
     </div>
   </div>

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Emocao from '../components/Emocao.astro';
 import { ligacao, menu } from '../lib/site.js';
 ---
 <Base
@@ -8,10 +9,12 @@ import { ligacao, menu } from '../lib/site.js';
   raiz
 >
   <header class="pagina-topo">
-    <div class="pagina-topo-dentro">
-      <h1>Página não encontrada</h1>
-      <p class="entrada">O endereço que abriu não existe ou mudou. Pode continuar a partir de uma destas páginas.</p>
-      <svg class="ramo ramo-pagina" aria-hidden="true"><use href="#ramo" /></svg>
+    <div class="pagina-topo-dentro artigo-topo-dentro">
+      <div>
+        <h1>Página não encontrada</h1>
+        <p class="entrada">O endereço que abriu não existe ou mudou. Pode continuar a partir de uma destas páginas.</p>
+      </div>
+      <Emocao tipo="duvida" decorativa />
     </div>
   </header>
 

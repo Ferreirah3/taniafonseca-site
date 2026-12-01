@@ -60,6 +60,8 @@ export const paginas = [
   'inicio',
   ...menu.map((item) => item.slug),
   ...artigos.map(enderecoDoArtigo),
+  'folhas',
+  'linhas-de-apoio',
   'politica-de-privacidade',
 ];
 

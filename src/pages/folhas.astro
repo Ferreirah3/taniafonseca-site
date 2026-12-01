@@ -1,0 +1,147 @@
+---
+// Página das folhas das emoções: jogo "Como está a tua folha hoje?", respiração
+// guiada de um minuto e materiais para imprimir. Os textos do jogo falam com a
+// criança, por "tu"; a parte final fala com os adultos, por "você".
+// Nada do que se escolhe aqui é guardado ou enviado.
+import Base from '../layouts/Base.astro';
+import Chamada from '../components/Chamada.astro';
+import Emocao from '../components/Emocao.astro';
+import { emocoes } from '../lib/emocoes.js';
+import { folhas, folhasRevistas, respiracao } from '../lib/folhas.js';
+import { site, ligacao } from '../lib/site.js';
+
+const materiais = [
+  {
+    ficheiro: 'assets/materiais/cartas-das-emocoes.pdf',
+    imagem: 'assets/materiais/cartas-das-emocoes.png',
+    titulo: 'Cartas das emoções',
+    texto: 'As doze folhas em cartas para recortar, mais três cartas em branco e três perguntas para conversar. Inclui três formas de jogar.',
+    acao: 'Descarregar as cartas',
+    formato: 'PDF, 4 páginas A4',
+  },
+  {
+    ficheiro: 'assets/materiais/roda-das-emocoes.pdf',
+    imagem: 'assets/materiais/roda-das-emocoes.png',
+    titulo: 'Roda das folhas',
+    texto: 'Uma roda com as doze folhas para pôr no frigorífico ou na secretária. Marca-se a folha do dia com uma mola.',
+    acao: 'Descarregar a roda',
+    formato: 'PDF, 1 página A4',
+  },
+];
+---
+<Base
+  titulo="Como está a tua folha hoje? Jogo das emoções para crianças | Tânia Fonseca"
+  descricao="Um jogo simples para as crianças darem nome ao que sentem, uma respiração guiada de um minuto e materiais para imprimir. Da psicóloga Tânia Fonseca, em Aveiro."
+  pagina="folhas"
+>
+  <header class="pagina-topo">
+    <div class="pagina-topo-dentro">
+      <h1>Como está a tua folha hoje?</h1>
+      <p class="entrada">
+        Escolhe a folha que mais se parece com o que estás a sentir agora. Não há folhas certas nem erradas.
+      </p>
+      {!folhasRevistas && (
+        <p class="artigo-estado folhas-estado">
+          {site.mostrarRevisao
+            ? <span class="pc">Textos para a Tânia rever. Ainda não são os finais.</span>
+            : <span class="etiqueta">Textos em revisão</span>}
+        </p>
+      )}
+    </div>
+  </header>
+
+  <section class="conteudo folhas-jogo" id="escolher" aria-label="Escolher uma folha">
+    <ul class="ramo-folhas">
+      {folhas.map((folha) => (
+        <li>
+          <a class="folha-botao" href={`#folha-${folha.tipo}`} data-folha={folha.tipo}>
+            <span class="folha-haste"><Emocao tipo={folha.tipo} decorativa /></span>
+            <span class="folha-nome">{emocoes[folha.tipo].nome}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="nota folhas-dica">Toca numa folha para saber mais sobre ela.</p>
+
+    <div class="folhas-fichas">
+      {folhas.map((folha) => (
+        <article class="folha-ficha" id={`folha-${folha.tipo}`}>
+          <Emocao tipo={folha.tipo} decorativa />
+          <div>
+            <h2 tabindex="-1">{emocoes[folha.tipo].nome}</h2>
+            <p class="folha-frase">{folha.frase}</p>
+            <div class="folha-experimenta">
+              <h3>Experimenta</h3>
+              <p>{folha.experimenta}</p>
+            </div>
+            <p class="folha-acoes">
+              <a class="botao" href="#respirar">Respirar com a folha</a>
+              <a class="ligacao" href="#escolher">Escolher outra folha</a>
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="respirar" id="respirar">
+    <div class="respirar-dentro">
+      <div class="respirar-texto">
+        <h2>Respirar com a folha</h2>
+        <p>
+          Um minuto chega. Quando a folha enche, inspira pelo nariz durante {respiracao.inspirar} segundos.
+          Quando esvazia, deita o ar fora devagar durante {respiracao.expirar} segundos.
+          Repete {respiracao.voltas} vezes.
+        </p>
+        <p class="respirar-aviso">Se sentires tonturas, faz uma pausa e respira como costumas.</p>
+      </div>
+      <div
+        class="respirar-palco"
+        data-inspirar={respiracao.inspirar}
+        data-expirar={respiracao.expirar}
+        data-voltas={respiracao.voltas}
+      >
+        <div class="respirar-folha"><Emocao tipo="calma" decorativa /></div>
+        <p class="respirar-passo" role="status">Quando quiseres, carrega em Começar.</p>
+        <p class="respirar-conta" aria-hidden="true"></p>
+        <button class="botao respirar-botao" type="button">Começar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="conteudo" id="imprimir">
+    <h2 class="folhas-titulo">Para imprimir</h2>
+    <ul class="materiais">
+      {materiais.map((material) => (
+        <li>
+          <img src={material.imagem} alt="" width="420" height="594" loading="lazy">
+          <div>
+            <h3>{material.titulo}</h3>
+            <p>{material.texto}</p>
+            <p>
+              <a class="ligacao" href={material.ficheiro} download>{material.acao}</a>
+              <span class="material-formato">{material.formato}</span>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="conteudo folhas-adultos" id="para-adultos">
+    <h2 class="folhas-titulo">Para pais e para quem acompanha</h2>
+    <p>
+      Estas folhas ajudam a pôr nome ao que se sente e a começar uma conversa. Podem ser usadas em casa, na escola
+      ou em consulta, com crianças e também com adolescentes e adultos.
+    </p>
+    <p>
+      Não são um teste e não avaliam ninguém. O que se escolhe nesta página não fica guardado nem é enviado.
+    </p>
+    <p>
+      Se uma emoção difícil aparece muitas vezes, dura muito tempo ou atrapalha o dia a dia, vale a pena falar com
+      um psicólogo. Se a preocupação for urgente, veja as <a class="ligacao" href={ligacao('linhas-de-apoio')}>linhas de apoio</a>.
+    </p>
+  </section>
+
+  <Chamada />
+</Base>

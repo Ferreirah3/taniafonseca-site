@@ -1,0 +1,89 @@
+---
+// Linhas de apoio que atendem a qualquer hora. Só entram aqui linhas confirmadas em
+// fontes oficiais, com a data da confirmação. Antes de acrescentar ou alterar um
+// número, confirmar na fonte e atualizar "confirmadoEm".
+import Base from '../layouts/Base.astro';
+
+const confirmadoEm = '1 de dezembro de 2026';
+const linhas = [
+  {
+    nome: 'Emergência',
+    numero: '112',
+    quando: 'Perigo de vida, seu ou de outra pessoa.',
+    horario: 'Todos os dias, 24 horas. Chamada gratuita.',
+    destaque: true,
+  },
+  {
+    nome: 'Linha Nacional de Prevenção do Suicídio e Apoio Psicológico',
+    numero: '1411',
+    quando: 'Pensamentos de suicídio, desespero ou uma crise emocional, seus ou de alguém próximo.',
+    horario: 'Todos os dias, 24 horas. Gratuita e confidencial.',
+  },
+  {
+    nome: 'SNS 24, aconselhamento psicológico',
+    numero: '808 24 24 24',
+    quando: 'Falar com um psicólogo do Serviço Nacional de Saúde. Durante a chamada, escolha a opção de aconselhamento psicológico.',
+    horario: 'Todos os dias, 24 horas.',
+  },
+  {
+    nome: 'SOS Criança e Jovem',
+    numero: '116 111',
+    quando: 'Para crianças e jovens que precisam de falar com alguém sobre o que os preocupa.',
+    horario: 'Todos os dias, 24 horas. Gratuita e confidencial. Linha do Instituto de Apoio à Criança.',
+  },
+  {
+    nome: 'Informação às vítimas de violência doméstica',
+    numero: '800 202 148',
+    quando: 'Informação e apoio em situações de violência doméstica. Também por SMS, para o 3060.',
+    horario: 'Todos os dias, 24 horas. Chamada gratuita.',
+  },
+];
+const fontes = [
+  { nome: 'gov.pt, Contactos de emergência em Portugal', href: 'https://www.gov.pt/guias/contactos-de-emergencia-em-portugal' },
+  { nome: 'Governo de Portugal, entrada em funcionamento da linha 1411', href: 'https://portugal.gov.pt/gc25/comunicacao/noticias/nova-linha-de-prevencao-do-suicidio-entra-em-funcionamento' },
+  { nome: 'Instituto de Apoio à Criança', href: 'https://iacrianca.pt/' },
+  { nome: 'Comissão para a Cidadania e a Igualdade de Género', href: 'https://www.cig.gov.pt/' },
+];
+---
+<Base
+  titulo="Linhas de apoio: a quem ligar se precisa de ajuda agora | Tânia Fonseca"
+  descricao="Linhas de apoio em Portugal que atendem a qualquer hora: emergência 112, prevenção do suicídio 1411, SNS 24, SOS Criança e Jovem e violência doméstica."
+  pagina="linhas-de-apoio"
+>
+  <header class="pagina-topo">
+    <div class="pagina-topo-dentro">
+      <h1>Linhas de apoio</h1>
+      <p class="entrada">
+        Este site não é um serviço de urgência. Se precisa de ajuda agora, estas linhas atendem a qualquer hora.
+      </p>
+      <svg class="ramo ramo-pagina" aria-hidden="true"><use href="#ramo" /></svg>
+    </div>
+  </header>
+
+  <div class="conteudo">
+    <ul class="linhas">
+      {linhas.map((linha) => (
+        <li class={linha.destaque ? 'linha linha-destaque' : 'linha'}>
+          <div>
+            <h2>{linha.nome}</h2>
+            <p>{linha.quando}</p>
+            <p class="linha-horario">{linha.horario}</p>
+          </div>
+          <a class="linha-numero" href={`tel:${linha.numero.replace(/\s/g, '')}`} aria-label={`Ligar ${linha.numero}, ${linha.nome}`}>{linha.numero}</a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="linhas-nota">
+      <p>
+        Números e horários confirmados em fontes oficiais a {confirmadoEm}. Os horários podem mudar: em caso de
+        dúvida, ligue 112.
+      </p>
+      <ul class="lista">
+        {fontes.map((fonte) => (
+          <li><a class="ligacao" href={fonte.href} rel="noopener">{fonte.nome}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Base>

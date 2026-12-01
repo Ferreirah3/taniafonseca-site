@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Retrato from '../components/Retrato.astro';
 import Chamada from '../components/Chamada.astro';
+import Emocao from '../components/Emocao.astro';
 import { ligacao, marcar, site } from '../lib/site.js';
 
 const publicos = [
@@ -120,6 +121,25 @@ const passos = [
       <p class="nota">
         <span class="pc">Quando a consulta é para uma criança ou um adolescente, o pedido é feito pelos pais ou representantes legais.</span>
       </p>
+    </div>
+  </section>
+
+  <section class="folhas-convite">
+    <div class="folhas-convite-dentro">
+      <div class="folhas-convite-figuras" aria-hidden="true">
+        <Emocao tipo="curiosidade" decorativa />
+        <Emocao tipo="alegria" decorativa />
+        <Emocao tipo="medo" decorativa />
+        <Emocao tipo="calma" decorativa />
+      </div>
+      <div>
+        <h2>As folhas das emoções</h2>
+        <p>
+          Um jogo simples para ajudar as crianças a dar nome ao que sentem, com uma respiração guiada de um minuto
+          e cartas para imprimir.
+        </p>
+        <p><a class="ligacao" href={ligacao('folhas')}>Experimentar o jogo das folhas</a></p>
+      </div>
     </div>
   </section>
 

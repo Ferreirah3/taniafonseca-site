@@ -1681,3 +1681,544 @@ header.topo a img.a-abanar {
     animation: none !important;
   }
 }
+
+/* ---------- página das folhas: jogo, respiração e materiais ---------- */
+/* As folhas nascem de um ramo: cada fila assenta numa linha contínua. */
+.folhas-jogo {
+  scroll-margin-top: 6.5rem;
+}
+
+.folhas-estado {
+  margin: 1.25rem 0 0;
+}
+
+.ramo-folhas {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  row-gap: 2.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.folha-botao {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  color: var(--azul-noite);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.folha-haste {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: clamp(5.75rem, 11.5vw, 8.5rem);
+  border-bottom: 3px solid var(--azul-noite);
+}
+
+.ramo-folhas li:first-child .folha-haste,
+.ramo-folhas li:nth-child(6n + 1) .folha-haste {
+  border-bottom-left-radius: 3px;
+}
+
+.folha-haste .emocao {
+  width: clamp(4.25rem, 8.5vw, 6.5rem);
+  translate: 0 4.6%;
+  transform-origin: 50% 96%;
+  transition: transform 0.2s ease;
+}
+
+.ramo-folhas li:nth-child(3n + 2) .emocao {
+  width: clamp(3.75rem, 7.4vw, 5.6rem);
+}
+
+.ramo-folhas li:nth-child(4n + 3) .emocao {
+  width: clamp(4.6rem, 9.3vw, 7.1rem);
+}
+
+/* No ramo as folhas estão quietas; acordam quando se passa por elas ou se escolhe uma. */
+.ramo-folhas .emocao *,
+.folhas-convite .emocao * {
+  animation-play-state: paused;
+}
+
+.folha-botao:hover .emocao *,
+.folha-botao:focus-visible .emocao *,
+.folha-botao[aria-current="true"] .emocao *,
+.folhas-convite:hover .emocao * {
+  animation-play-state: running;
+}
+
+.folha-botao:hover .emocao,
+.folha-botao:focus-visible .emocao,
+.folha-botao[aria-current="true"] .emocao {
+  transform: scale(1.1);
+}
+
+.folha-nome {
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  font-size: 1rem;
+}
+
+.folha-botao[aria-current="true"] .folha-nome {
+  background: var(--azul-noite);
+  color: #fff;
+}
+
+.folhas-dica {
+  margin-top: 1.5rem;
+}
+
+.folhas-fichas {
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+}
+
+.folha-ficha {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--linha);
+  border-radius: 1.5rem;
+  background: var(--creme-claro);
+  scroll-margin-top: 7rem;
+}
+
+.folha-ficha + .folha-ficha {
+  margin-top: 1.5rem;
+}
+
+.js .folha-ficha {
+  display: none;
+  margin-top: 0;
+}
+
+.js .folha-ficha[data-ativa] {
+  display: grid;
+  animation: ficha-entrar 0.35s ease-out;
+}
+
+@keyframes ficha-entrar {
+  from { opacity: 0; translate: 0 10px; }
+}
+
+.folha-ficha .emocao {
+  width: clamp(8rem, 19vw, 13rem);
+}
+
+.folha-ficha h2 {
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+}
+
+.folha-frase {
+  max-width: 34rem;
+  margin: 1rem 0 0;
+  color: var(--azul-noite);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.folha-experimenta {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.4rem;
+  border-radius: 1rem;
+  background: var(--azul-claro);
+}
+
+.folha-experimenta h3 {
+  font-family: var(--sem-serifa);
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.folha-experimenta p {
+  margin: 0.35rem 0 0;
+}
+
+.folha-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin: 1.75rem 0 0;
+}
+
+/* respiração guiada */
+.respirar {
+  margin-top: var(--espaco-secao);
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+  background: var(--azul-noite);
+  color: #dbe7f0;
+  scroll-margin-top: 5rem;
+}
+
+.respirar-dentro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  max-width: var(--largura);
+  margin-inline: auto;
+  padding-inline: var(--margem);
+}
+
+.respirar h2 {
+  color: #fff;
+  font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+}
+
+.respirar-texto p {
+  max-width: 30rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.2rem;
+}
+
+.respirar-texto .respirar-aviso {
+  color: #a9c4d8;
+  font-size: 1rem;
+}
+
+.respirar-palco {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.respirar-folha {
+  --ar: 0.82;
+  --tempo: 0.6s;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(11rem, 24vw, 15rem);
+  aspect-ratio: 1;
+}
+
+.respirar-folha::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(143, 187, 214, 0.2);
+  transform: scale(var(--ar));
+  transition: transform var(--tempo) ease-in-out;
+}
+
+.respirar-folha .emocao {
+  position: relative;
+  width: 58%;
+  transform: scale(var(--ar));
+  transform-origin: 50% 55%;
+  transition: transform var(--tempo) ease-in-out;
+}
+
+.respirar .emocao-corpo {
+  animation: none;
+}
+
+.respirar-passo {
+  min-height: 1.4em;
+  margin: 0.5rem 0 0;
+  color: #fff;
+  font-family: var(--serifa);
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.respirar-conta {
+  min-height: 1.6em;
+  margin: 0;
+  color: #a9c4d8;
+  font-variant-numeric: tabular-nums;
+}
+
+.respirar .botao {
+  background: #fff;
+  color: var(--azul-noite);
+}
+
+.respirar .botao:hover {
+  background: var(--azul-claro);
+}
+
+.respirar :focus-visible {
+  outline-color: #fff;
+}
+
+html:not(.js) .respirar-palco .botao,
+html:not(.js) .respirar-passo,
+html:not(.js) .folhas-dica {
+  display: none;
+}
+
+/* materiais para imprimir e nota para os adultos */
+.folhas-titulo {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.5rem);
+}
+
+.materiais {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.materiais li {
+  display: grid;
+  grid-template-columns: clamp(7rem, 14vw, 10.5rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.materiais img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--linha);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.materiais h3 {
+  font-size: 1.4rem;
+}
+
+.materiais p {
+  margin: 0.6rem 0 0;
+}
+
+.material-formato {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--texto-2);
+  font-size: 0.9rem;
+}
+
+.folhas-adultos p {
+  max-width: 44rem;
+}
+
+/* convite na página inicial */
+.folhas-convite {
+  max-width: var(--largura);
+  margin: var(--espaco-secao) auto 0;
+  padding-inline: var(--margem);
+}
+
+.folhas-convite-dentro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.folhas-convite-figuras {
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 3px solid var(--azul-noite);
+}
+
+.folhas-convite-figuras .emocao {
+  width: clamp(3.5rem, 7vw, 5.5rem);
+  translate: 0 4.6%;
+}
+
+.folhas-convite-figuras .emocao:nth-child(2) {
+  width: clamp(4.25rem, 8.5vw, 6.75rem);
+}
+
+.folhas-convite h2 {
+  font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.5rem);
+}
+
+.folhas-convite p {
+  max-width: 34rem;
+  margin: 0.9rem 0 0;
+}
+
+@media (max-width: 62rem) {
+  .ramo-folhas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .folha-haste {
+    height: clamp(5.75rem, 17vw, 8.5rem);
+  }
+
+  .folha-haste .emocao {
+    width: clamp(4rem, 12vw, 6.5rem);
+  }
+
+  .ramo-folhas li:nth-child(3n + 2) .emocao {
+    width: clamp(3.5rem, 10.5vw, 5.6rem);
+  }
+
+  .ramo-folhas li:nth-child(4n + 3) .emocao {
+    width: clamp(4.3rem, 13vw, 7.1rem);
+  }
+
+  .respirar-dentro,
+  .materiais {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .ramo-folhas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .folha-haste {
+    height: 24vw;
+  }
+
+  .folha-haste .emocao {
+    width: 17vw;
+  }
+
+  .ramo-folhas li:nth-child(3n + 2) .emocao {
+    width: 15vw;
+  }
+
+  .ramo-folhas li:nth-child(4n + 3) .emocao {
+    width: 19vw;
+  }
+
+  .folha-nome {
+    padding-inline: 0.4rem;
+    font-size: 0.9rem;
+  }
+
+  .folha-ficha,
+  .folhas-convite-dentro {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .folha-ficha .emocao {
+    width: 7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .folha-ficha[data-ativa] {
+    animation: none;
+  }
+
+  .folha-haste .emocao,
+  .respirar-folha::before,
+  .respirar-folha .emocao {
+    transform: none !important;
+    transition: none;
+  }
+}
+
+/* ---------- linhas de apoio ---------- */
+.linhas {
+  display: grid;
+  gap: 1rem;
+  max-width: 52rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid var(--linha);
+  border-radius: 1rem;
+  background: var(--creme-claro);
+}
+
+.linha h2 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.linha p {
+  margin: 0.4rem 0 0;
+}
+
+.linha .linha-horario {
+  color: var(--texto-2);
+  font-size: 0.95rem;
+}
+
+.linha-numero {
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.6rem;
+  background: var(--azul-acao);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.linha-numero:hover {
+  background: var(--azul-noite);
+}
+
+.linha-destaque {
+  border-color: var(--azul-noite);
+  background: var(--azul-noite);
+  color: #dbe7f0;
+}
+
+.linha-destaque h2 {
+  color: #fff;
+}
+
+.linha-destaque .linha-horario {
+  color: #a9c4d8;
+}
+
+.linha-destaque .linha-numero {
+  background: #fff;
+  color: var(--azul-noite);
+}
+
+.linha-destaque .linha-numero:hover {
+  background: var(--azul-claro);
+}
+
+.linha-destaque :focus-visible {
+  outline-color: #fff;
+}
+
+.linhas-nota {
+  max-width: 52rem;
+  margin-top: 2rem;
+  color: var(--texto-2);
+  font-size: 1rem;
+}
+
+.rodape-urgencia a {
+  color: inherit;
+}
+
+@media (max-width: 36rem) {
+  .linha {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}

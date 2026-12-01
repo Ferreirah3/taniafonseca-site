@@ -1,0 +1,50 @@
+---
+// Folha A4 para os materiais de imprimir (cartas, roda, amostra). Estas páginas não
+// são publicadas: servem só para gerar os PDF com ferramentas/gerar_materiais.py.
+// A estrutura segue o Modelo_folha_atividade da Tânia: cabeçalho com o símbolo,
+// "Material de apoio", caixas de instruções e rodapé com a cédula.
+const { titulo } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>{titulo}</title>
+<meta name="robots" content="noindex, nofollow">
+<style is:inline>
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-4-latin.woff2") format("woff2"); font-weight: 200 900; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-latin.woff2") format("woff2"); font-weight: 300 900; }
+@page { size: A4; margin: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Figtree", system-ui, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #14304a; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+p { margin: 0; }
+.folha { position: relative; display: flex; flex-direction: column; width: 210mm; height: 297mm; padding: 13mm 15mm 11mm; overflow: hidden; break-after: page; }
+.folha:last-child { break-after: auto; }
+.cabeca { display: flex; align-items: center; justify-content: space-between; padding-bottom: 4mm; border-bottom: 0.5mm solid #08294b; }
+.cabeca-marca { display: flex; align-items: center; gap: 3mm; }
+.cabeca-marca img { display: block; width: auto; height: 13mm; }
+.cabeca-nome { display: block; font-family: "Source Serif 4", Georgia, serif; font-size: 14pt; font-weight: 700; line-height: 1.05; color: #08294b; }
+.cabeca-papel { display: block; margin-top: 0.6mm; font-size: 6.8pt; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #40688e; }
+.cabeca-tipo { text-align: right; font-size: 7.2pt; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #2b6e99; }
+.cabeca-tipo strong { display: block; margin-top: 0.6mm; font-size: 10pt; letter-spacing: 0; text-transform: none; color: #08294b; }
+h1 { margin: 8mm 0 0; font-family: "Source Serif 4", Georgia, serif; font-size: 27pt; font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; color: #08294b; }
+.entrada { max-width: 150mm; margin-top: 3mm; font-size: 12.5pt; line-height: 1.4; color: #08294b; }
+.rotulo { margin: 7mm 0 2mm; font-size: 7.6pt; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #2b6e99; }
+.caixa { padding: 4mm 5mm; border: 0.3mm solid #c9d6df; border-radius: 3mm; background: #fbf9f6; }
+.caixa-azul { border-color: #ddeaf3; background: #ddeaf3; }
+.caixa ol, .caixa ul { margin: 0; padding-left: 5mm; }
+.caixa li + li { margin-top: 1.2mm; }
+.colunas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.colunas h2, .caixa h2 { margin: 0 0 1.5mm; font-family: "Source Serif 4", Georgia, serif; font-size: 12.5pt; line-height: 1.15; color: #08294b; }
+.identificacao { display: grid; grid-template-columns: 2.2fr 1fr; gap: 8mm; margin-top: 6mm; font-size: 9.5pt; color: #51666f; }
+.identificacao span { display: block; padding-bottom: 1.2mm; border-bottom: 0.3mm solid #9fb3c2; }
+.pe { display: flex; justify-content: space-between; margin-top: auto; padding-top: 3mm; border-top: 0.3mm solid #c9d6df; font-size: 8pt; color: #51666f; }
+.emocao { display: block; overflow: visible; }
+</style>
+<slot name="estilos" />
+</head>
+<body>
+<slot />
+</body>
+</html>

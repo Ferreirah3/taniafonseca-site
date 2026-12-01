@@ -116,6 +116,105 @@
     });
   }
 
+  // ---------- folhas das emoções: escolher uma folha ----------
+  // Mostra a ficha da folha escolhida. Nada é guardado nem enviado: a escolha
+  // vive só nesta página e desaparece quando ela é fechada.
+  var jogo = document.querySelector('.folhas-jogo');
+  if (jogo) {
+    var botoesFolha = Array.prototype.slice.call(jogo.querySelectorAll('.folha-botao'));
+    var fichas = Array.prototype.slice.call(jogo.querySelectorAll('.folha-ficha'));
+    var dica = jogo.querySelector('.folhas-dica');
+
+    var escolherFolha = function (tipo, focar) {
+      var ativa = null;
+      fichas.forEach(function (ficha) {
+        var eEsta = ficha.id === 'folha-' + tipo;
+        if (eEsta) { ficha.setAttribute('data-ativa', ''); ativa = ficha; } else { ficha.removeAttribute('data-ativa'); }
+      });
+      botoesFolha.forEach(function (botao) {
+        if (ativa && botao.getAttribute('data-folha') === tipo) botao.setAttribute('aria-current', 'true');
+        else botao.removeAttribute('aria-current');
+      });
+      if (dica) dica.hidden = !!ativa;
+      if (ativa && focar) {
+        ativa.querySelector('h2').focus({ preventScroll: true });
+        ativa.scrollIntoView({ behavior: semMovimento ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    };
+
+    jogo.addEventListener('click', function (evento) {
+      var botao = evento.target.closest('.folha-botao');
+      if (!botao) return;
+      evento.preventDefault();
+      escolherFolha(botao.getAttribute('data-folha'), true);
+    });
+
+    if (window.location.hash.indexOf('#folha-') === 0) escolherFolha(window.location.hash.slice(7), false);
+  }
+
+  // ---------- folhas das emoções: respiração guiada ----------
+  // A folha enche enquanto se inspira e esvazia enquanto se expira. Os tempos e
+  // o número de voltas vêm da página (src/lib/folhas.js).
+  var palco = document.querySelector('.respirar-palco');
+  if (palco) {
+    var folhaAr = palco.querySelector('.respirar-folha');
+    var passo = palco.querySelector('.respirar-passo');
+    var conta = palco.querySelector('.respirar-conta');
+    var botaoRespirar = palco.querySelector('.respirar-botao');
+    var tempoInspirar = Number(palco.getAttribute('data-inspirar'));
+    var tempoExpirar = Number(palco.getAttribute('data-expirar'));
+    var voltas = Number(palco.getAttribute('data-voltas'));
+    var relogio = null;
+    var volta = 0;
+    var fase = '';
+    var resta = 0;
+
+    var mostrarConta = function () {
+      conta.textContent = resta + ' s, volta ' + volta + ' de ' + voltas;
+    };
+
+    var mudarFase = function (nova) {
+      fase = nova;
+      resta = nova === 'inspirar' ? tempoInspirar : tempoExpirar;
+      folhaAr.style.setProperty('--tempo', resta + 's');
+      folhaAr.style.setProperty('--ar', nova === 'inspirar' ? '1.16' : '0.82');
+      passo.textContent = nova === 'inspirar' ? 'Inspira pelo nariz' : 'Deita o ar fora devagar';
+      mostrarConta();
+    };
+
+    var pararRespiracao = function (completa) {
+      window.clearInterval(relogio);
+      relogio = null;
+      palco.removeAttribute('data-a-respirar');
+      folhaAr.style.setProperty('--tempo', '0.8s');
+      folhaAr.style.setProperty('--ar', '0.82');
+      conta.textContent = '';
+      passo.textContent = completa ? 'Feito. Repara como está o teu corpo agora.' : 'Quando quiseres, começa outra vez.';
+      botaoRespirar.textContent = completa ? 'Respirar outra vez' : 'Começar';
+    };
+
+    var tique = function () {
+      resta -= 1;
+      if (resta > 0) { mostrarConta(); return; }
+      if (fase === 'inspirar') { mudarFase('expirar'); return; }
+      if (volta < voltas) { volta += 1; mudarFase('inspirar'); return; }
+      pararRespiracao(true);
+    };
+
+    botaoRespirar.addEventListener('click', function () {
+      if (relogio) { pararRespiracao(false); return; }
+      volta = 1;
+      palco.setAttribute('data-a-respirar', '');
+      botaoRespirar.textContent = 'Parar';
+      mudarFase('inspirar');
+      relogio = window.setInterval(tique, 1000);
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && relogio) pararRespiracao(false);
+    });
+  }
+
   // ---------- mapa da página de contactos ----------
   // O mapa só é pedido ao OpenStreetMap quando a pessoa carrega no botão.
   var mapa = document.getElementById('mapa');
