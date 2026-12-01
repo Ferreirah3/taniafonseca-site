@@ -47,9 +47,10 @@ export const site = {
   // é independente e continua em "emTeste".
   mostrarRevisao: false,
 
-  // Modo de teste: mostra o aviso no topo e pede aos motores de pesquisa para
-  // não indexarem. Passar a false no dia da publicação.
-  emTeste: true,
+  // Bloqueio geral aos motores de pesquisa. Desligado a 1 de dezembro de 2026, às 12h07,
+  // por ordem do Henrique: o site está lançado. O que a Tânia ainda não aprovou continua
+  // fora do sitemap e sem indexação (ver "paginas", mais abaixo).
+  emTeste: false,
 };
 
 export const menu = [
