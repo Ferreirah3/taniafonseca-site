@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- Modelo da imagem de partilha (1200 x 630). Usar com scripts/gerar-partilha.py. -->
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: "Source Serif 4";
+    src: url("../public/assets/fonts/source-serif-4-latin.woff2") format("woff2");
+    font-weight: 200 900;
+  }
+  @font-face {
+    font-family: "Figtree";
+    src: url("../public/assets/fonts/figtree-latin.woff2") format("woff2");
+    font-weight: 300 900;
+  }
+  html, body { margin: 0; }
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #f7f3ef;
+    color: #08294b;
+    font-family: "Figtree", sans-serif;
+  }
+  .circulo {
+    position: absolute;
+    right: -150px;
+    top: -110px;
+    width: 720px;
+    height: 720px;
+    border-radius: 50%;
+    background: #ddeaf3;
+  }
+  .simbolo {
+    position: absolute;
+    right: 70px;
+    top: 105px;
+    width: 420px;
+  }
+  .texto {
+    position: absolute;
+    left: 80px;
+    top: 0;
+    bottom: 0;
+    width: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .nome {
+    font-family: "Source Serif 4", serif;
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+  .papel {
+    margin-top: 12px;
+    color: #40688e;
+    font-family: "Source Serif 4", serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.46em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 46px 0 0;
+    font-family: "Source Serif 4", serif;
+    font-size: 66px;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+    line-height: 1.04;
+  }
+  h1::after {
+    content: "";
+    display: block;
+    width: 96px;
+    height: 4px;
+    margin-top: 30px;
+    border-radius: 2px;
+    background: #438cb5;
+  }
+  .sub {
+    margin: 26px 0 0;
+    font-size: 30px;
+  }
+</style>
+</head>
+<body>
+  <div class="circulo"></div>
+  <img class="simbolo" src="../public/assets/img/simbolo.svg" alt="">
+  <div class="texto">
+    <div class="nome">Tânia Fonseca</div>
+    <div class="papel">Psicóloga</div>
+    <h1>Acompanhamento psicológico em Aveiro e online</h1>
+    <p class="sub">Crianças, adolescentes e adultos</p>
+  </div>
+</body>
+</html>

@@ -45,11 +45,23 @@ Procurar `class="pc"` e `confirmado: false` para ver o que falta.
 
 ## Antes de publicar
 
-1. Retirar o aviso de versão de teste e o `noindex` em `src/layouts/Base.astro`.
-2. Confirmar todos os textos `pc` e preencher os dados em `src/lib/site.js`.
-3. Ligar o formulário a um serviço de envio em `public/assets/site.js` (`enviarPedido`).
+1. Em `src/lib/site.js`: pôr o domínio definitivo em `url` e passar `emTeste` a `false`. Isto retira o
+   aviso de versão de teste e o `noindex`, liga o endereço canónico e abre o `robots.txt`.
+2. Confirmar todos os textos `pc` e preencher os dados em `src/lib/site.js` (morada, telefone e email
+   entram sozinhos nos dados estruturados).
+3. Ligar o formulário a um serviço de envio em `public/assets/site.js` (`enviarPedido`) e configurar
+   nesse serviço o email automático de confirmação a quem pede a consulta.
 4. Fechar a política de privacidade, o número de registo na ERS e a ligação ao Livro de Reclamações.
 5. Trocar o lugar reservado do retrato e a imagem do consultório por fotografias reais.
+6. Registar o site no Google Search Console e enviar `sitemap.xml`.
+
+## Pesquisa e partilha
+
+- Título e descrição de cada página: atributos `titulo` e `descricao` no topo de cada ficheiro em `src/pages/`.
+- Dados estruturados (schema.org): `src/components/DadosEstruturados.astro`.
+- `sitemap.xml` e `robots.txt`: gerados por `src/pages/sitemap.xml.js` e `src/pages/robots.txt.js`.
+- Imagem de partilha (1200 x 630): editar `scripts/partilha.html` e correr `python3 scripts/gerar-partilha.py`.
+- Página de erro: `src/pages/404.astro`. Usa o caminho de `url` para funcionar em qualquer endereço.
 
 ## Regras
 

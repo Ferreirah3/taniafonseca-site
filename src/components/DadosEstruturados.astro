@@ -1,0 +1,47 @@
+---
+// Dados estruturados (schema.org) para os motores de pesquisa.
+// Só entram os dados confirmados: morada, telefone e email aparecem aqui
+// automaticamente quando forem preenchidos em src/lib/site.js.
+import { site, absoluta } from '../lib/site.js';
+
+const local = {
+  '@type': 'Place',
+  name: site.local,
+  address: {
+    '@type': 'PostalAddress',
+    ...(site.morada ? { streetAddress: site.morada } : {}),
+    addressLocality: site.cidade,
+    addressCountry: 'PT',
+  },
+};
+
+const pessoa = {
+  '@type': 'Person',
+  '@id': absoluta('#tania-fonseca'),
+  name: site.nome,
+  jobTitle: site.designacao,
+  url: site.url,
+  workLocation: local,
+  memberOf: { '@type': 'Organization', name: 'Ordem dos Psicólogos Portugueses' },
+  identifier: { '@type': 'PropertyValue', name: 'Cédula profissional', value: site.cedula },
+  knowsLanguage: 'pt',
+  ...(site.telefone ? { telephone: site.telefone } : {}),
+  ...(site.email ? { email: site.email } : {}),
+};
+
+const dados = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': absoluta('#site'),
+      url: site.url,
+      name: `${site.nome}, ${site.designacao}`,
+      inLanguage: 'pt-PT',
+      about: { '@id': pessoa['@id'] },
+    },
+    pessoa,
+  ],
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(dados)} />

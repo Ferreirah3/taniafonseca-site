@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { ligacao, menu } from '../lib/site.js';
+---
+<Base
+  titulo="Página não encontrada | Tânia Fonseca, Psicóloga"
+  descricao="A página que procurava não existe ou mudou de endereço."
+  raiz
+>
+  <header class="pagina-topo">
+    <div class="pagina-topo-dentro">
+      <h1>Página não encontrada</h1>
+      <p class="entrada">O endereço que abriu não existe ou mudou. Pode continuar a partir de uma destas páginas.</p>
+      <svg class="ramo ramo-pagina" aria-hidden="true"><use href="#ramo" /></svg>
+    </div>
+  </header>
+
+  <div class="conteudo conteudo-erro">
+    <ul class="lista">
+      <li><a class="ligacao" href={ligacao('inicio')}>Página inicial</a></li>
+      {menu.map((item) => (
+        <li><a class="ligacao" href={ligacao(item.slug)}>{item.rotulo}</a></li>
+      ))}
+    </ul>
+  </div>
+</Base>

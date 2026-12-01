@@ -11,6 +11,14 @@ export const site = {
   telefone: null,
   email: null,
   registoErs: null,
+
+  // Endereço público onde este build é servido, com barra no fim.
+  // Mudar para o domínio definitivo quando existir (ex.: 'https://taniafonseca.pt/').
+  url: 'https://ferreirah3.github.io/taniafonseca-site/',
+
+  // Modo de teste: mostra o aviso no topo e pede aos motores de pesquisa para
+  // não indexarem. Passar a false no dia da publicação.
+  emTeste: true,
 };
 
 export const menu = [
@@ -21,10 +29,23 @@ export const menu = [
   { slug: 'contactos', rotulo: 'Contactos' },
 ];
 
+// Todas as páginas públicas, pela ordem em que entram no sitemap.
+export const paginas = ['inicio', ...menu.map((item) => item.slug), 'politica-de-privacidade'];
+
 // Ligação relativa para uma página ("inicio" é a página inicial).
 export function ligacao(slug, ancora) {
   const base = slug === 'inicio' ? './' : `${slug}.html`;
   return ancora ? `${base}#${ancora}` : base;
+}
+
+// Endereço completo de uma página ou de um ficheiro, para motores de pesquisa
+// e pré-visualizações de partilha.
+export function absoluta(caminho = '') {
+  return new URL(caminho, site.url).href;
+}
+
+export function enderecoDaPagina(slug) {
+  return absoluta(slug === 'inicio' ? '' : `${slug}.html`);
 }
 
 export const marcar = ligacao('contactos', 'pedido');

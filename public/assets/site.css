@@ -875,6 +875,10 @@ a {
   padding-bottom: var(--espaco-secao);
 }
 
+.conteudo-erro {
+  padding-bottom: var(--espaco-secao);
+}
+
 .dados {
   margin: 0;
 }
