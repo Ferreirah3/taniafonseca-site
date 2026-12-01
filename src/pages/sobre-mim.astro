@@ -4,7 +4,7 @@ import Retrato from '../components/Retrato.astro';
 import Chamada from '../components/Chamada.astro';
 import { ligacao, site } from '../lib/site.js';
 // As quatro partes do símbolo e o que cada uma representa na forma de trabalhar.
-// Texto por confirmar pela Tânia.
+// Bloco aprovado a 1 de dezembro de 2026.
 const traco = 'fill="none" stroke="var(--azul-noite)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
 const partesDaArvore = [
   {
@@ -83,7 +83,7 @@ const partesDaArvore = [
     <section class="bloco arvore">
       <h2>O que a árvore do símbolo quer dizer</h2>
       <p class="arvore-entrada">
-        <span class="pc">O símbolo junta uma árvore e um cérebro. Uso-o para explicar como trabalho.</span>
+        O símbolo junta uma árvore e um cérebro. Uso-o para explicar como trabalho.
       </p>
       <ol class="arvore-partes">
         {partesDaArvore.map((parte) => (
@@ -91,15 +91,15 @@ const partesDaArvore = [
             <svg viewBox="0 0 64 64" aria-hidden="true" set:html={parte.desenho} />
             <div>
               <h3>{parte.nome}: {parte.valor}</h3>
-              <p><span class="pc">{parte.texto}</span></p>
+              <p>{parte.texto}</p>
             </div>
           </li>
         ))}
       </ol>
       <p class="nota">
-        <span class="pc">Estes compromissos seguem os princípios do Código Deontológico da Ordem dos Psicólogos Portugueses:
+        Estes compromissos seguem os princípios do Código Deontológico da Ordem dos Psicólogos Portugueses:
         respeito pela dignidade e pelos direitos da pessoa, competência, responsabilidade, integridade, e beneficência
-        e não-maleficência.</span>
+        e não-maleficência.
       </p>
     </section>
   </div>

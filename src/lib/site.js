@@ -13,9 +13,9 @@ export const site = {
   morada: 'Rua dos Combatentes da Grande Guerra, 127',
   codigoPostal: '3810-087',
   telefone: null,
-  // Telefone que consta do registo público da ERS. Só passa para "telefone"
-  // quando a Tânia confirmar que o quer no site.
-  telefonePorConfirmar: '925 916 515',
+  // O telefone a mostrar é o profissional, indicado pela Tânia no formulário (pergunta A1).
+  // Até lá fica "por confirmar"; o número do registo público da ERS não é usado.
+  telefonePorConfirmar: null,
   // Número para o botão de WhatsApp, só com algarismos e indicativo (ex.: '351912345678').
   // A null, o botão não aparece.
   whatsapp: null,
