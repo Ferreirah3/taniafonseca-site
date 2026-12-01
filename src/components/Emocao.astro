@@ -3,6 +3,7 @@
 // Para acrescentar uma emoção, juntar uma entrada a "emocoes" e, se tiver animação
 // própria, uma regra ".emocao-<tipo> .emocao-corpo" em public/assets/site.css.
 // O catálogo completo vê-se em src/pages/catalogo-folhas.astro.
+// Os acessórios (coração, brilho, zzz) têm contorno escuro para se verem em fundos claros e em papel.
 import { emocoes } from '../lib/emocoes.js';
 
 const { tipo = 'calma', decorativa = false } = Astro.props;
@@ -25,7 +26,7 @@ const faces = {
     `<path class="emocao-fumo" fill="none" stroke="#438cb5" stroke-width="2.6" stroke-linecap="round" d="M20 36q-5-7 2-12M100 36q5-7-2-12"/>`,
   medo: olhosAbertos(9, -2.5, 1.5) + `<path ${fino} d="M37 45q8-7 15-2M68 43q7-5 15 2"/><ellipse cx="60" cy="85" rx="5.5" ry="6.5" fill="${e.traco}"/>`,
   cansaco: `<path ${t} d="M41 61h12M67 61h12"/><path ${fino} d="M42 67q5 3.5 10 0M68 67q5 3.5 10 0" opacity=".6"/><path ${t} d="M51 85h18"/>` +
-    `<path class="emocao-zzz" fill="none" stroke="#ddeaf3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M90 26h9l-9 10h9"/>`,
+    `<path class="emocao-zzz" fill="none" stroke="#40688e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M90 26h9l-9 10h9"/>`,
   duvida: olhosAbertos(8, 1.5, 0) + `<path ${fino} d="M38 49h13M68 44q7-6 14 0"/><path ${t} d="M50 83q8-5 17 2"/>` +
     `<path class="emocao-sinal" fill="none" stroke="#08294b" stroke-width="2.8" stroke-linecap="round" d="M92 30c0-9 13-9 13 0 0 6-6.5 5-6.5 11"/><circle class="emocao-sinal" cx="98.5" cy="47" r="1.9" fill="#08294b"/>`,
   alegria: felizes + `<path d="M45 75q15 18 30 0z" fill="${e.traco}"/><circle cx="37" cy="73" r="4.5" fill="rgba(255,255,255,.5)"/><circle cx="83" cy="73" r="4.5" fill="rgba(255,255,255,.5)"/>`,
@@ -33,10 +34,10 @@ const faces = {
     `<path ${t} d="M52 83q4-3 8 0t8 0"/><ellipse cx="38" cy="74" rx="6" ry="4" fill="#e7b3a6" opacity=".85"/><ellipse cx="82" cy="74" rx="6" ry="4" fill="#e7b3a6" opacity=".85"/>`,
   surpresa: olhosAbertos(9.5, 0, 0) + `<path ${fino} d="M38 44q8-6 15 0M67 44q8-6 15 0"/><ellipse cx="60" cy="85" rx="6" ry="7.5" fill="${e.traco}"/>`,
   carinho: felizes + `<path ${t} d="M50 78q10 8 20 0"/>` +
-    `<path class="emocao-coracao" d="M97 30c-3-6-11-3-11 3 0 6 7 9 11 13 4-4 11-7 11-13 0-6-8-9-11-3z" fill="#ddeaf3"/>`,
+    `<path class="emocao-coracao" d="M97 30c-3-6-11-3-11 3 0 6 7 9 11 13 4-4 11-7 11-13 0-6-8-9-11-3z" fill="#8fbbd6" stroke="#40688e" stroke-width="1.2"/>`,
   curiosidade: `<circle cx="45" cy="59" r="9.5" fill="#fff"/><circle cx="75" cy="60" r="7.5" fill="#fff"/><circle cx="47.5" cy="57" r="3.4" fill="#08294b"/><circle cx="77" cy="58" r="3" fill="#08294b"/>` +
     `<path ${fino} d="M36 45q9-6 17-1M69 49h12"/><path ${t} d="M51 81q8 6 17-1"/>` +
-    `<path class="emocao-brilho" d="M98 24l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z" fill="#ddeaf3"/>`,
+    `<path class="emocao-brilho" d="M98 24l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z" fill="#8fbbd6" stroke="#40688e" stroke-width="1.2" stroke-linejoin="round"/>`,
 };
 ---
 <svg
