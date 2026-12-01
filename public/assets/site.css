@@ -2237,3 +2237,18 @@ html:not(.js) .folhas-dica {
   gap: 0.75rem 1rem;
   margin: 1.25rem 0;
 }
+
+/* artigos escritos em Markdown: as listas ficam como as restantes listas do site */
+.artigo-corpo ul,
+.artigo-corpo ol {
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+}
+
+.artigo-corpo li {
+  margin-bottom: 0.5rem;
+}
+
+.artigo-corpo a {
+  color: var(--azul-acao);
+}

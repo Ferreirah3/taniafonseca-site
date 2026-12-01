@@ -1,0 +1,52 @@
+{
+  "perguntas": [
+    {
+      "pergunta": "Como posso marcar uma consulta?",
+      "resposta": "Pelo formulário de contacto, por telefone, por WhatsApp ou por email, como se sentir mais confortável. Depois de receber o seu pedido, entro em contacto, até dois dias úteis, para combinarmos o dia e a hora."
+    },
+    {
+      "pergunta": "Como é a primeira consulta?",
+      "resposta": "Serve para perceber o que o traz, esclarecer as suas dúvidas e explicar como funciona o acompanhamento. No final, decidimos em conjunto os próximos passos. Quando a consulta é para uma criança ou um adolescente, a primeira consulta é habitualmente só com os pais ou tutores."
+    },
+    {
+      "pergunta": "Quanto tempo dura cada consulta e com que frequência acontece?",
+      "resposta": "Cada consulta dura cerca de uma hora. A primeira costuma demorar um pouco mais: entre 1h15 e 1h30 no caso dos adultos, e cerca de uma hora com os pais, quando a consulta é para uma criança ou um adolescente. A frequência é combinada entre nós e depende de cada situação. Numa fase inicial, sugiro consultas semanais ou, pelo menos, quinzenais."
+    },
+    {
+      "pergunta": "Qual é o valor da consulta?",
+      "resposta": "A consulta custa a partir de 50 €, presencial ou online. O valor é sempre confirmado antes da primeira consulta. O pagamento pode ser feito por MB WAY, por transferência bancária ou em numerário."
+    },
+    {
+      "pergunta": "Tem acordo com seguros ou planos de saúde?",
+      "resposta": "Tenho acordo com a Medicare, com um valor de consulta reduzido. Com outros seguros de saúde, emito a fatura com o número da apólice, e o pedido de reembolso é feito por si junto da seguradora."
+    },
+    {
+      "pergunta": "E se precisar de desmarcar?",
+      "resposta": "Peço que avise com pelo menos 24 horas de antecedência, por email ou por telefone. Se o aviso chegar com menos de 24 horas, o valor da consulta não é devolvido, salvo motivo justificado por atestado médico ou documento semelhante. Há uma tolerância de 15 minutos de atraso, que agradeço que avise, se possível. Passados esses 15 minutos, considera-se falta sem aviso prévio, e o valor da consulta também não é devolvido."
+    },
+    {
+      "pergunta": "As consultas podem ser online?",
+      "resposta": "Sim. As consultas online são feitas por videochamada, habitualmente pelo Microsoft Teams. Precisa de uma ligação estável à internet e de um espaço onde possa falar com privacidade."
+    },
+    {
+      "pergunta": "O que conversamos nas consultas é confidencial?",
+      "resposta": "Os psicólogos têm o dever de manter a confidencialidade da informação partilhada em consulta. No início do acompanhamento, explicarei a natureza e os limites éticos e legais dessa confidencialidade."
+    },
+    {
+      "pergunta": "O meu filho precisa de acompanhamento. Como funciona?",
+      "resposta": "O pedido de consulta para uma criança ou um jovem pode ser feito pelos pais ou representantes legais. A criança ou o jovem é informado e envolvido no processo de acordo com a sua idade. Quando os pais estão separados e ambos mantêm as responsabilidades parentais, procuro obter o consentimento de ambos. Se existir uma decisão judicial ou uma situação específica, conversaremos sobre o que se aplica."
+    },
+    {
+      "pergunta": "Qual é a diferença entre um psicólogo e um psiquiatra?",
+      "resposta": "O psicólogo e o psiquiatra têm formações e formas de intervenção diferentes, que podem complementar-se. O psiquiatra é médico e pode prescrever medicação. O psicólogo realiza avaliação e intervenção psicológicas, através da relação terapêutica e de estratégias ajustadas a cada pessoa. Quando se revela útil, os dois profissionais podem articular o acompanhamento."
+    },
+    {
+      "pergunta": "Onde posso estacionar e como é o acesso?",
+      "resposta": "O parque de estacionamento subterrâneo da Praça Marquês de Pombal fica mesmo ao lado do Centro de Psicologia do Marquês. É um parque pago. A entrada do edifício tem um degrau."
+    },
+    {
+      "pergunta": "Preciso de ajuda urgente. O que devo fazer?",
+      "resposta": "Este site não é um serviço de urgência. Em caso de emergência, ligue 112. Para aconselhamento psicológico, ligue SNS 24: 808 24 24 24. A página Linhas de apoio tem outros contactos que atendem a qualquer hora."
+    }
+  ]
+}

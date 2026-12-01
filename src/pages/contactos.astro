@@ -34,10 +34,6 @@ import { ligacao, site } from '../lib/site.js';
           <dt>Online</dt>
           <dd>Por videochamada, habitualmente pelo Microsoft Teams</dd>
         </div>
-        <div>
-          <dt>Horário</dt>
-          <dd>{site.horario}, por marcação</dd>
-        </div>
         {(site.telefone || site.mostrarRevisao) && (
         <div>
           <dt>Telefone</dt>
@@ -150,7 +146,7 @@ import { ligacao, site } from '../lib/site.js';
 
         <fieldset class="campo">
           <legend>Quando tem mais disponibilidade</legend>
-          <label class="opcao"><input type="checkbox" name="horario" value="dias-uteis"> Dias úteis, a partir das 17h30</label>
+          <label class="opcao"><input type="checkbox" name="horario" value="dias-uteis"> Dias úteis, ao fim do dia</label>
           <label class="opcao"><input type="checkbox" name="horario" value="sabado"> Sábado à tarde</label>
         </fieldset>
 
@@ -199,8 +195,9 @@ import { ligacao, site } from '../lib/site.js';
           <Fragment>
             <h3>Falta só enviar</h3>
             <p>
-              O seu pedido está pronto. Escolha por onde o quer enviar: abre-se a aplicação com a mensagem já escrita,
-              e basta carregar em enviar. Respondo {site.resposta}.
+              Obrigada pelo seu contacto. O seu pedido de consulta está pronto: escolha por onde o quer enviar, e
+              abre-se a aplicação com a mensagem já escrita. Depois de o receber, entrarei em contacto consigo em
+              breve, {site.resposta}, para agendarmos o dia e a hora da primeira consulta.
             </p>
             <p class="confirmacao-envio">
               {site.whatsapp && <a class="botao" id="enviar-whatsapp" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">Enviar por WhatsApp</a>}

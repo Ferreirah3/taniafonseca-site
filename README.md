@@ -91,6 +91,8 @@ O retrato em `public/assets/img/tania-fonseca.*` é a fotografia que a Tânia en
 ## Publicar e gerir o que aparece
 
 - `ferramentas/publicar.sh "mensagem"` constrói o site e envia-o para o ramo `gh-pages`, que o GitHub Pages serve em taniafonseca.pt.
-- O que a Tânia ainda não aprovou fica escondido: não entra no menu, nas listas nem no sitemap, e não é indexado, mas abre pelo endereço direto para ela rever. Um artigo aparece quando `revisto` passa a `true` em `src/lib/artigos.js`; a página das folhas aparece quando `folhasRevistas` passa a `true` em `src/lib/folhas.js`.
+- O que a Tânia ainda não aprovou fica escondido: não entra no menu, nas listas nem no sitemap, e não é indexado, mas abre pelo endereço direto para ela rever. Um artigo aparece quando `revisto` passa a `true` no cabeçalho do seu ficheiro; a página das folhas aparece quando `mostrarFolhas` passa a `true` em `src/conteudo/geral.json`. As duas coisas fazem-se no painel.
 - O bloqueio geral aos motores de pesquisa é `emTeste`, em `src/lib/site.js`. Passa a `false` no dia do lançamento.
-- Onde está cada informação: contactos, horário, valor de resposta e registos em `src/lib/site.js`; perguntas frequentes em `src/pages/perguntas-frequentes.astro`; artigos em `src/lib/artigos.js`.
+- Onde está cada informação: contactos, nota do horário e tempo de resposta em `src/conteudo/geral.json`; perguntas frequentes em `src/conteudo/perguntas.json`; artigos em `src/conteudo/artigos/`, um ficheiro Markdown por artigo. O resto dos textos está nas páginas, em `src/pages/`.
+- Painel de edição: o ficheiro `.pages.yml` descreve estes três conteúdos para o Pages CMS (https://pagescms.org). A Tânia edita-os num formulário e cada gravação é um commit no ramo `main`.
+- Publicação automática: `.github/workflows/publicar.yml` constrói e publica o site a cada alteração no ramo `main`. `ferramentas/publicar.sh` fica como alternativa manual.

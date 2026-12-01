@@ -2,79 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Chamada from '../components/Chamada.astro';
 
-// Respostas confirmadas pela Tânia no formulário a 1 de dezembro de 2026.
-// "confirmado: false" assinala uma resposta ainda por confirmar.
-const perguntas = [
-  {
-    p: 'Como posso marcar uma consulta?',
-    r: 'Pelo formulário de contacto, por telefone, por WhatsApp ou por email, como se sentir mais confortável. Depois de receber o seu pedido, entro em contacto, até dois dias úteis, para combinarmos o dia e a hora.',
-    confirmado: true,
-  },
-  {
-    p: 'Como é a primeira consulta?',
-    r: 'Serve para perceber o que o traz, esclarecer as suas dúvidas e explicar como funciona o acompanhamento. No final, decidimos em conjunto os próximos passos. Quando a consulta é para uma criança ou um adolescente, a primeira consulta é habitualmente só com os pais ou tutores.',
-    confirmado: true,
-  },
-  {
-    p: 'Quanto tempo dura cada consulta e com que frequência acontece?',
-    r: 'Cada consulta dura cerca de uma hora. A primeira costuma demorar um pouco mais: entre 1h15 e 1h30 no caso dos adultos, e cerca de uma hora com os pais, quando a consulta é para uma criança ou um adolescente. A frequência é combinada entre nós e depende de cada situação. Numa fase inicial, sugiro consultas semanais ou, pelo menos, quinzenais.',
-    confirmado: true,
-  },
-  {
-    p: 'Em que horário são as consultas?',
-    r: 'Dou consultas em horário pós-laboral: nos dias úteis a partir das 17h30 e ao sábado à tarde. O dia e a hora são combinados consigo.',
-    confirmado: true,
-  },
-  {
-    p: 'Qual é o valor da consulta?',
-    r: 'A consulta custa a partir de 50 €, presencial ou online. O valor é sempre confirmado antes da primeira consulta. O pagamento pode ser feito por MB WAY, por transferência bancária ou em numerário.',
-    confirmado: true,
-  },
-  {
-    p: 'Tem acordo com seguros ou planos de saúde?',
-    r: 'Tenho acordo com a Medicare: com este plano, a consulta de 50 € passa a custar 30 €. Com outros seguros de saúde, emito a fatura com o número da apólice, e o pedido de reembolso é feito por si junto da seguradora.',
-    confirmado: true,
-  },
-  {
-    p: 'E se precisar de desmarcar?',
-    r: 'Peço que avise com pelo menos 24 horas de antecedência, por email ou por telefone. Se o aviso chegar com menos de 24 horas, o valor da consulta não é devolvido, salvo motivo justificado por atestado médico ou documento semelhante. Há uma tolerância de 15 minutos de atraso, que agradeço que avise, se possível. Passados esses 15 minutos, considera-se falta sem aviso prévio, e o valor da consulta também não é devolvido.',
-    confirmado: true,
-  },
-  {
-    p: 'As consultas podem ser online?',
-    r: 'Sim. As consultas online são feitas por videochamada, habitualmente pelo Microsoft Teams. Precisa de uma ligação estável à internet e de um espaço onde possa falar com privacidade.',
-    confirmado: true,
-  },
-  {
-    p: 'O que conversamos nas consultas é confidencial?',
-    r: 'Os psicólogos têm o dever de manter a confidencialidade da informação partilhada em consulta. No início do acompanhamento, explico a natureza e os limites éticos e legais dessa confidencialidade.',
-    confirmado: true,
-  },
-  {
-    p: 'O meu filho precisa de acompanhamento. Como funciona?',
-    r: 'O pedido de consulta para uma criança ou um jovem pode ser feito pelos pais ou representantes legais. A criança ou o jovem é informado e envolvido no processo de acordo com a sua idade. Quando os pais estão separados e ambos mantêm as responsabilidades parentais, procuro obter o consentimento de ambos. Se existir uma decisão judicial ou uma situação específica, conversamos sobre o que se aplica.',
-    confirmado: true,
-  },
-  {
-    p: 'Qual é a diferença entre um psicólogo e um psiquiatra?',
-    r: 'O psicólogo e o psiquiatra têm formações e formas de intervenção diferentes, que podem complementar-se. O psiquiatra é médico e pode prescrever medicação. O psicólogo realiza avaliação e intervenção psicológicas, através da relação terapêutica e de estratégias ajustadas a cada pessoa. Quando se revela útil, os dois profissionais podem articular o acompanhamento.',
-    confirmado: true,
-  },
-  {
-    p: 'Onde posso estacionar e como é o acesso?',
-    r: 'O parque de estacionamento subterrâneo da Praça Marquês de Pombal fica mesmo ao lado do Centro de Psicologia do Marquês. É um parque pago. A entrada do edifício tem um degrau.',
-    confirmado: true,
-  },
-  {
-    p: 'Preciso de ajuda urgente. O que devo fazer?',
-    r: 'Este site não é um serviço de urgência. Em caso de emergência, ligue 112. Para aconselhamento psicológico, ligue SNS 24: 808 24 24 24. A página Linhas de apoio tem outros contactos que atendem a qualquer hora.',
-    confirmado: true,
-  },
-];
+// As perguntas e as respostas estão em src/conteudo/perguntas.json, que a Tânia edita no painel.
+import dados from '../conteudo/perguntas.json';
+const perguntas = dados.perguntas.map((item) => ({ p: item.pergunta, r: item.resposta, confirmado: true }));
 ---
 <Base
   titulo="Perguntas frequentes sobre consultas de psicologia | Tânia Fonseca"
-  descricao="Respostas às dúvidas mais comuns sobre as consultas de psicologia com Tânia Fonseca: marcação, valor, horário, seguros, consultas online e confidencialidade."
+  descricao="Respostas às dúvidas mais comuns sobre as consultas de psicologia com Tânia Fonseca: marcação, valor, seguros, desmarcações, consultas online e confidencialidade."
   pagina="perguntas-frequentes"
 >
   <header class="pagina-topo">

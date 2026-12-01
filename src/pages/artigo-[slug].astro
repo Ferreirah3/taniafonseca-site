@@ -6,10 +6,12 @@ import { artigos, enderecoDoArtigo } from '../lib/artigos.js';
 import { site, ligacao } from '../lib/site.js';
 
 export function getStaticPaths() {
-  return artigos.map((artigo) => ({ params: { slug: artigo.slug }, props: { artigo } }));
+  return artigos.map((artigo) => ({ params: { slug: artigo.slug } }));
 }
 
-const { artigo } = Astro.props;
+// O texto do artigo vem do ficheiro Markdown; procura-se pelo endereço.
+const artigo = artigos.find((a) => a.slug === Astro.params.slug);
+const Conteudo = artigo.Content;
 ---
 <Base
   titulo={`${artigo.titulo} | Tânia Fonseca, psicóloga em Aveiro`}
@@ -39,11 +41,7 @@ const { artigo } = Astro.props;
           </p>
         )}
 
-        {artigo.blocos.map((bloco) => (
-          bloco.h ? <h2>{bloco.h}</h2>
-          : bloco.lista ? <ul class="lista">{bloco.lista.map((item) => <li>{item}</li>)}</ul>
-          : <p>{bloco.p}</p>
-        ))}
+        <Conteudo />
 
         {artigo.fontes && (
           <section class="artigo-fontes">

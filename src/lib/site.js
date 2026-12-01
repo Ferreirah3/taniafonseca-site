@@ -2,6 +2,8 @@
 // O que estiver a null ainda não foi confirmado pela Tânia e aparece no site
 // assinalado como "por confirmar".
 import { artigos, enderecoDoArtigo } from './artigos.js';
+// Contactos e outros dados que a Tânia edita no painel (ver .pages.yml).
+import geral from '../conteudo/geral.json';
 import { folhasRevistas } from './folhas.js';
 
 export const site = {
@@ -14,20 +16,20 @@ export const site = {
   morada: 'Rua dos Combatentes da Grande Guerra, 127',
   codigoPostal: '3810-087',
   // Telemóvel profissional, indicado pela Tânia no formulário a 1 de dezembro de 2026 (pergunta A1).
-  telefone: '923 171 571',
+  telefone: geral.telefone || null,
   telefonePorConfirmar: null,
   // Número para o botão de WhatsApp, só com algarismos e indicativo (ex.: '351912345678').
   // A null, o botão não aparece.
-  whatsapp: '351923171571',
+  whatsapp: geral.whatsapp || null,
   // Email profissional da Tânia, confirmado a 1 de dezembro de 2026.
-  email: 'psi.tfonseca@gmail.com',
+  email: geral.email,
   // Dois registos na ERS, indicados pela Tânia: consultas presenciais e consultas online.
   registoErs: '174966',
   registoErsOnline: '174967',
-  // A Tânia não quer mostrar o horário completo, só esta indicação (pergunta A6).
-  horario: 'Dias úteis a partir das 17h30 e sábados à tarde',
+  // A Tânia não quer expor o horário (pergunta A6): há só esta nota, numa página, e as opções do formulário.
+  notaHorario: geral.notaHorario || null,
   // Tempo de resposta a um pedido (pergunta B6).
-  resposta: 'até dois dias úteis',
+  resposta: geral.resposta,
   // Localização do centro, para o mapa da página de contactos.
   mapa: { lat: 40.63879, lon: -8.65196, idGoogle: 'ChIJ7Xe1XxqZIw0RN6f7OzxuBTo' },
 

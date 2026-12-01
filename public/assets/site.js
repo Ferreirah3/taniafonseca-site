@@ -248,7 +248,7 @@
   var rotulos = {
     proprio: 'Para mim',
     menor: 'Para um menor de 18 anos',
-    'dias-uteis': 'Dias úteis, a partir das 17h30',
+    'dias-uteis': 'Dias úteis, ao fim do dia',
     sabado: 'Sábado à tarde',
     presencial: 'Presencial, em Aveiro',
     online: 'Online',

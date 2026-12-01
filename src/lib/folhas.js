@@ -1,8 +1,9 @@
 // Textos do jogo "Como está a tua folha hoje?" (src/pages/folhas.astro) e das cartas para imprimir.
 // Falam com a criança, por "tu". Cada folha tem uma frase que explica a emoção e uma coisa
 // simples para experimentar. São apoios para conversar: não avaliam nem diagnosticam.
-// "revisto" passa a true quando a Tânia ler e aprovar os textos.
-export const folhasRevistas = false;
+// A página só aparece no site quando a Tânia a ligar no painel ("mostrarFolhas" em src/conteudo/geral.json).
+import geral from '../conteudo/geral.json';
+export const folhasRevistas = geral.mostrarFolhas === true;
 
 export const folhas = [
   {

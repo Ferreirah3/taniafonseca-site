@@ -1,0 +1,118 @@
+# Painel de edição do site (Pages CMS, https://pagescms.org).
+# Define o que a Tânia pode alterar sem mexer no código. Cada gravação no painel é um commit
+# no ramo main; a partir daí o GitHub constrói e publica o site sozinho
+# (.github/workflows/publicar.yml). O desenho e a estrutura das páginas não se mudam aqui.
+content:
+  - name: geral
+    label: Contactos e dados gerais
+    type: file
+    path: src/conteudo/geral.json
+    fields:
+      - name: telefone
+        label: Telemóvel
+        type: string
+        description: "Como aparece no site, com espaços. Exemplo: 923 171 571"
+      - name: whatsapp
+        label: Número do WhatsApp
+        type: string
+        description: "Só algarismos, com 351 à frente. Exemplo: 351923171571. Deixar vazio tira o botão do WhatsApp."
+      - name: email
+        label: Email
+        type: string
+        required: true
+      - name: notaHorario
+        label: Nota sobre o horário
+        type: text
+        description: "Uma frase. Aparece só na página Acompanhamento. Deixar vazio para não dizer nada sobre o horário."
+      - name: resposta
+        label: Tempo de resposta
+        type: string
+        description: "Completa a frase «Respondo ...». Exemplo: até dois dias úteis"
+      - name: mostrarFolhas
+        label: Mostrar a página das folhas das emoções
+        type: boolean
+        description: "Ligar só depois de rever os textos do jogo. Enquanto estiver desligado, a página abre apenas pelo endereço direto."
+
+  - name: perguntas
+    label: Perguntas frequentes
+    type: file
+    path: src/conteudo/perguntas.json
+    fields:
+      - name: perguntas
+        label: Perguntas
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.pergunta}"
+        fields:
+          - name: pergunta
+            label: Pergunta
+            type: string
+            required: true
+          - name: resposta
+            label: Resposta
+            type: text
+            required: true
+
+  - name: artigos
+    label: Artigos
+    type: collection
+    path: src/conteudo/artigos
+    filename: "{primary}.md"
+    view:
+      primary: titulo
+      fields: [titulo, revisto, data]
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: resumo
+        label: Resumo
+        type: text
+        required: true
+        description: "Uma ou duas frases. Aparece na lista de artigos e no Google."
+      - name: emocao
+        label: Folha que acompanha o artigo
+        type: select
+        options:
+          values:
+            - { value: alegria, label: Alegria }
+            - { value: calma, label: Calma }
+            - { value: carinho, label: Carinho }
+            - { value: curiosidade, label: Curiosidade }
+            - { value: surpresa, label: Surpresa }
+            - { value: duvida, label: Dúvida }
+            - { value: vergonha, label: Vergonha }
+            - { value: cansaco, label: Cansaço }
+            - { value: ansiedade, label: Ansiedade }
+            - { value: medo, label: Medo }
+            - { value: tristeza, label: Tristeza }
+            - { value: raiva, label: Raiva }
+      - name: revisto
+        label: "Aprovado: mostrar no site"
+        type: boolean
+        default: false
+        description: "Desligado, o artigo fica guardado mas não aparece na lista nem no Google."
+      - name: data
+        label: Data
+        type: date
+        description: "Os artigos mais recentes aparecem primeiro."
+      - name: ordem
+        type: number
+        hidden: true
+      - name: fontes
+        label: Fontes (opcional)
+        type: object
+        list: true
+        fields:
+          - name: nome
+            label: Nome da fonte
+            type: string
+          - name: url
+            label: Endereço
+            type: string
+      - name: body
+        label: Texto do artigo
+        type: rich-text

@@ -7,4 +7,6 @@ export default defineConfig({
   output: 'static',
   build: { format: 'file' },
   devToolbar: { enabled: false },
+  // Os artigos são escritos em Markdown; as aspas ficam como a Tânia as escrever.
+  markdown: { smartypants: false },
 });

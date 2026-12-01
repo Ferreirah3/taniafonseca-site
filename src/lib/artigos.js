@@ -1,224 +1,33 @@
-// Artigos do site.
-// Todos os textos são rascunhos até a Tânia os rever e assinar: enquanto
-// "revisto" estiver a false, a página mostra o aviso de rascunho.
-// "emocao" escolhe a figura animada do artigo (lista em src/lib/emocoes.js).
-// "fontes" é opcional: estudos e relatórios citados, com ligação.
-// Cada bloco é um parágrafo (p), um subtítulo (h) ou uma lista (lista).
-export const artigos = [
-  {
-    slug: 'ansiedade-nas-criancas',
-    titulo: 'Ansiedade nas crianças: quando procurar ajuda',
-    resumo: 'Ter medo faz parte de crescer. Os sinais que mostram que a preocupação está a ocupar demasiado espaço, e o que pode fazer em casa.',
-    emocao: 'ansiedade',
-    revisto: true,
-    blocos: [
-      { p: 'Ter medo e preocupar-se faz parte de crescer. O escuro, uma escola nova ou a separação dos pais ao início do dia assustam muitas crianças, e na maior parte das vezes esses medos passam com o tempo e com o apoio de quem cuida delas.' },
-      { p: 'A pergunta útil não é se a criança tem medos, mas se esses medos estão a ocupar demasiado espaço na vida dela.' },
-      { h: 'Sinais a que vale a pena estar atento' },
-      { lista: [
-        'Dores de barriga ou de cabeça frequentes, sobretudo antes da escola, depois de o médico ter afastado outras causas.',
-        'Recusa em ir à escola, a festas ou a atividades de que antes gostava.',
-        'Dificuldade em adormecer ou em dormir sozinha.',
-        'Preocupações que voltam sempre, mesmo depois de ser tranquilizada.',
-        'Mais choro, irritação ou birras do que é habitual.',
-      ] },
-      { h: 'O que pode fazer em casa' },
-      { lista: [
-        'Ouvir sem desvalorizar. "Não é nada" costuma fechar a conversa; "conta-me o que te preocupa" abre-a.',
-        'Manter rotinas previsíveis, sobretudo ao deitar.',
-        'Ajudar a enfrentar o que assusta em passos pequenos, em vez de evitar tudo ou de forçar.',
-        'Mostrar como lida com as suas próprias preocupações.',
-      ] },
-      { h: 'Quando procurar ajuda' },
-      { p: 'Vale a pena falar com um psicólogo quando a preocupação dura há várias semanas, interfere com a escola, o sono ou as amizades, ou quando a família sente que já não sabe como ajudar. Pedir ajuda cedo não significa que haja um problema grave: significa não esperar que o mal-estar cresça.' },
-    ],
-  },
-  {
-    slug: 'adolescente-fechou-se',
-    titulo: 'O meu filho adolescente fechou‑se: o que posso fazer?',
-    resumo: 'Mais tempo no quarto e menos conversa fazem parte da adolescência. Como distinguir a privacidade normal de uma mudança que merece atenção.',
-    emocao: 'tristeza',
-    revisto: true,
-    blocos: [
-      { p: 'A adolescência traz uma necessidade nova de privacidade. Passar mais tempo no quarto, contar menos e preferir os amigos aos pais é, muitas vezes, parte de crescer.' },
-      { p: 'O que merece atenção é uma mudança marcada em relação ao que era habitual.' },
-      { h: 'Mudanças que merecem atenção' },
-      { lista: [
-        'Afastar-se também dos amigos, e não só da família.',
-        'Queda nas notas ou faltas à escola.',
-        'Alterações no sono ou no apetite.',
-        'Perda de interesse por coisas de que gostava.',
-        'Irritação ou tristeza que se prolongam por semanas.',
-      ] },
-      { h: 'Como se aproximar' },
-      { lista: [
-        'Criar momentos sem interrogatório: uma viagem de carro ou uma refeição a dois ajudam mais do que "temos de falar".',
-        'Ouvir mais do que aconselhar.',
-        'Manter rotinas e limites, mesmo quando há resistência.',
-        'Dizer com clareza que está disponível, sem exigir resposta imediata.',
-      ] },
-      { h: 'Quando procurar ajuda' },
-      { p: 'Se as mudanças se mantêm, se o seu filho pede ajuda ou se os pais se sentem sem saída, uma consulta pode ajudar a perceber o que se passa. Com adolescentes, a primeira consulta combina-se de forma a que ele ou ela se sinta parte da decisão.' },
-      { p: 'Se estiver preocupado com a segurança do seu filho, não espere pela consulta: ligue SNS 24 (808 24 24 24) ou, em caso de emergência, 112.' },
-    ],
-  },
-  {
-    slug: 'primeira-consulta-de-psicologia',
-    titulo: 'Primeira consulta de psicologia: o que esperar',
-    resumo: 'Não é preciso trazer nada preparado. Como decorre a primeira consulta, o que é confidencial e como se decide o que vem a seguir.',
-    emocao: 'calma',
-    revisto: true,
-    blocos: [
-      { p: 'É comum chegar à primeira consulta com dúvidas: o que vou dizer, por onde começo, e se não souber explicar. Não é preciso trazer nada preparado.' },
-      { h: 'Como decorre' },
-      { lista: [
-        'Começamos por conversar sobre o que o traz e há quanto tempo.',
-        'Faço algumas perguntas para perceber o contexto: família, trabalho ou escola, saúde e sono.',
-        'Pode perguntar o que quiser sobre a forma como trabalho.',
-        'Não tem de contar tudo no primeiro dia. Cada pessoa tem o seu ritmo.',
-      ] },
-      { h: 'Confidencialidade' },
-      { p: 'O que se conversa em consulta é confidencial. Os limites legais dessa confidencialidade são explicados logo na primeira consulta.' },
-      { h: 'No fim da consulta' },
-      { p: 'Conversamos sobre o que faz sentido a seguir: continuar ou não, com que regularidade e com que objetivos. A decisão é sua.' },
-      { h: 'Se a consulta é para uma criança' },
-      { p: 'A primeira consulta é, em regra, com os pais ou tutores da criança, para perceber a preocupação e combinar os passos seguintes.' },
-    ],
-  },
-  {
-    slug: 'birras-e-raiva-nas-criancas',
-    titulo: 'Birras e raiva nas crianças: o que está por trás',
-    resumo: 'A raiva é uma emoção como as outras. O que costuma desencadear uma birra, o que ajuda no momento e quando vale a pena pedir apoio.',
-    emocao: 'raiva',
-    revisto: false,
-    blocos: [
-      { p: 'A raiva é uma emoção como as outras: aparece quando algo parece injusto, frustrante ou assustador. Nas crianças pequenas, que ainda não têm palavras nem travões para o que sentem, sai muitas vezes em forma de birra.' },
-      { h: 'O que costuma estar por trás' },
-      { lista: ['Cansaço, fome ou excesso de estímulos.', 'Frustração por não conseguir ou não poder fazer alguma coisa.', 'Dificuldade em dizer o que sente.', 'Mudanças na rotina ou na família.'] },
-      { h: 'O que ajuda no momento' },
-      { lista: [
-        'Manter a calma e ficar por perto. A criança precisa de um adulto tranquilo para conseguir acalmar-se.',
-        'Poucas palavras, ditas em voz baixa. As explicações ficam para depois.',
-        'Garantir a segurança, sem ceder ao que desencadeou a birra só para ela acabar.',
-        'Quando passar, dar nome ao que aconteceu: "ficaste muito zangado porque...".',
-      ] },
-      { h: 'Quando procurar ajuda' },
-      { p: 'Quando as explosões são muito frequentes ou intensas para a idade, quando a criança se magoa ou magoa os outros, ou quando a família sente que anda sempre a medir cada passo.' },
-    ],
-  },
-  {
-    slug: 'medo-de-falhar-nos-testes',
-    titulo: 'Medo de falhar: quando os testes e as notas pesam demais',
-    resumo: 'Algum nervosismo ajuda a estudar. Os sinais de que o medo de falhar está a ocupar demasiado espaço e o que os pais podem fazer.',
-    emocao: 'medo',
-    revisto: false,
-    blocos: [
-      { p: 'Algum nervosismo antes de um teste ajuda a estudar e a estar atento. O problema começa quando o medo de falhar ocupa tudo: o sono, o apetite, a vontade de ir à escola.' },
-      { h: 'Sinais de que o medo está a mandar' },
-      { lista: ['Estudar muitas horas e sentir que nunca chega.', 'Ter brancas nos testes, apesar de saber a matéria.', 'Evitar tarefas com medo de não as fazer bem.', 'Dores de cabeça ou de barriga em dias de avaliação.', 'Dizer de si próprio coisas como "sou burro" ou "não valho nada".'] },
-      { h: 'O que os pais podem fazer' },
-      { lista: ['Elogiar o esforço e a forma de estudar, e não só a nota.', 'Falar dos próprios erros com naturalidade.', 'Ajudar a planear o estudo em blocos curtos, com pausas e horas de sono protegidas.', 'Perguntar "o que te preocupa mais?" antes de dar soluções.'] },
-      { h: 'Quando procurar ajuda' },
-      { p: 'Se o medo impede o seu filho de mostrar o que sabe, o leva a evitar a escola ou vem acompanhado de muita autocrítica, a psicologia pode ajudar a aprender formas de lidar com a ansiedade de desempenho.' },
-    ],
-  },
-  {
-    slug: 'cansaco-que-nao-passa',
-    titulo: 'Cansaço que não passa: sinais de esgotamento',
-    resumo: 'Há cansaço que um fim de semana resolve e há cansaço que se instala. Os sinais a que vale a pena dar atenção e por onde começar.',
-    emocao: 'cansaco',
-    revisto: false,
-    blocos: [
-      { p: 'Há cansaço que se resolve com um fim de semana de descanso. E há um cansaço que se instala e não passa, mesmo depois de dormir ou de férias.' },
-      { h: 'Sinais a que vale a pena dar atenção' },
-      { lista: ['Acordar já cansado, semanas a fio.', 'Irritação com coisas pequenas, em casa e no trabalho.', 'Dificuldade em concentrar-se e em tomar decisões.', 'Perder o gosto por atividades que antes davam prazer.', 'Sentir que nada do que faz chega.'] },
-      { h: 'Por onde começar' },
-      { lista: ['Falar com o médico de família, para afastar causas físicas.', 'Rever o que pode ser adiado, delegado ou recusado.', 'Proteger o sono e os momentos de pausa como se fossem compromissos.', 'Dizer a alguém de confiança como se tem sentido.'] },
-      { h: 'Quando procurar ajuda' },
-      { p: 'Quando o cansaço dura há semanas, afeta o trabalho ou as relações, ou vem com tristeza e desânimo persistentes. Em consulta, procuramos perceber o que o está a manter e o que pode mudar.' },
-    ],
-  },
-  {
-    slug: 'psicologia-ou-coaching',
-    titulo: 'Psicologia ou coaching: qual é a diferença?',
-    resumo: 'São dois apoios diferentes, com formações, regras e objetivos distintos. O que cada um oferece e como escolher.',
-    emocao: 'duvida',
-    revisto: false,
-    blocos: [
-      { p: 'São dois apoios diferentes, com formações, regras e objetivos distintos. Saber o que cada um oferece ajuda a escolher bem.' },
-      { h: 'O que é a psicologia' },
-      { lista: [
-        'O psicólogo tem formação universitária em Psicologia e está inscrito na Ordem dos Psicólogos Portugueses, com cédula profissional.',
-        'Está obrigado a um código deontológico e ao sigilo profissional.',
-        'Avalia e intervém em dificuldades emocionais, comportamentais e de saúde psicológica, com métodos apoiados em evidência científica.',
-      ] },
-      { h: 'O que é o coaching' },
-      { lista: [
-        'O coach ajuda a definir objetivos e a organizar passos para os alcançar, sobretudo na vida profissional ou em projetos pessoais.',
-        'Em Portugal não é uma profissão regulada: não há uma ordem profissional nem uma formação obrigatória.',
-        'Pode ser útil para quem está bem e quer orientação para uma meta concreta.',
-      ] },
-      { h: 'Como escolher' },
-      { lista: [
-        'Se há sofrimento, ansiedade, tristeza persistente, dificuldades de sono ou um acontecimento difícil, procure um psicólogo.',
-        'Se o que procura é método e foco para um objetivo, o coaching pode servir.',
-        'Em qualquer caso, pergunte pela formação, pela experiência e pela forma de trabalhar.',
-      ] },
-      { p: 'Na dúvida, uma primeira consulta de psicologia ajuda a perceber que tipo de apoio faz mais sentido.' },
-    ],
-  },
-  {
-    slug: 'saude-mental-e-esperanca-de-vida',
-    titulo: 'Saúde mental e esperança de vida: o que diz a investigação',
-    resumo: 'É frequente ler que as perturbações mentais "matam mais do que o cancro". O que o estudo por trás da frase encontrou, e o que não quer dizer.',
-    emocao: 'curiosidade',
-    revisto: false,
-    blocos: [
-      { p: 'É frequente ler que as perturbações mentais "matam mais do que o cancro". A frase simplifica demasiado, mas há um estudo sério por trás dela.' },
-      { h: 'O que o estudo encontrou' },
-      { p: 'Uma revisão publicada em 2015 na revista JAMA Psychiatry juntou 203 estudos de 29 países. Concluiu que as pessoas com perturbações mentais têm cerca do dobro do risco de morrer mais cedo do que a restante população, o que corresponde a cerca de dez anos de vida a menos. Os autores estimaram que cerca de 8 milhões de mortes por ano, em todo o mundo, estão associadas a perturbações mentais.' },
-      { h: 'O que isto quer dizer, e o que não quer' },
-      { lista: [
-        'Não quer dizer que a perturbação mental seja a causa direta da morte. Cerca de dois terços destas mortes devem-se a doenças físicas.',
-        'Quer dizer que quem vive com uma perturbação mental tem, muitas vezes, mais fatores de risco e mais dificuldade em cuidar da saúde física.',
-        'Por isso a comparação direta com o cancro é enganadora: mede coisas diferentes.',
-      ] },
-      { h: 'O que retiro daqui' },
-      { p: 'Cuidar da saúde mental é também cuidar do corpo, e o contrário. Sono, alimentação, movimento e consultas médicas em dia fazem parte do acompanhamento psicológico, e não são um assunto à parte.' },
-    ],
-    fontes: [
-      { nome: 'Walker, McGee e Druss (2015), Mortality in Mental Disorders and Global Disease Burden Implications, JAMA Psychiatry', url: 'https://jamanetwork.com/journals/jamapsychiatry/fullarticle/2110027' },
-      { nome: 'Universidade de Emory, resumo do estudo', url: 'https://news.emory.edu/stories/2015/02/walker_jama_mortality_mental_health_rsph/index.html' },
-    ],
-  },
-  {
-    slug: 'retrato-da-saude-mental-no-mundo',
-    titulo: 'Mais de mil milhões de pessoas: o retrato da saúde mental no mundo',
-    resumo: 'Os dados mais recentes da Organização Mundial da Saúde sobre saúde mental, e o que significam para as famílias.',
-    emocao: 'surpresa',
-    revisto: false,
-    blocos: [
-      { p: 'Em setembro de 2025, a Organização Mundial da Saúde publicou novos dados sobre a saúde mental no mundo. Os números ajudam a pôr em perspetiva aquilo que muitas famílias vivem em silêncio.' },
-      { h: 'Os números principais' },
-      { lista: [
-        'Mais de mil milhões de pessoas vivem com uma perturbação mental, quase uma em cada sete.',
-        'A ansiedade e a depressão são as mais comuns e afetam mais as mulheres.',
-        'Cerca de 7% das crianças dos 5 aos 9 anos e 14% dos adolescentes dos 10 aos 19 vivem com uma perturbação mental.',
-        'As perturbações mentais são a segunda causa de incapacidade prolongada.',
-        'Em mediana, os governos gastam 2% do orçamento da saúde em saúde mental.',
-      ] },
-      { h: 'O que retiro daqui' },
-      { lista: [
-        'Passar por uma dificuldade de saúde mental é comum. Não é sinal de fraqueza nem de falha dos pais.',
-        'Muitas dificuldades começam cedo. Estar atento na infância e na adolescência faz diferença.',
-        'A maior parte das pessoas não recebe o apoio de que precisa. Pedir ajuda cedo é a melhor forma de contrariar esta estatística.',
-      ] },
-    ],
-    fontes: [
-      { nome: 'Organização Mundial da Saúde, comunicado de 2 de setembro de 2025', url: 'https://www.who.int/news/item/02-09-2025-over-a-billion-people-living-with-mental-health-conditions-services-require-urgent-scale-up' },
-      { nome: 'Organização Mundial da Saúde, World mental health today: latest data', url: 'https://www.who.int/publications/i/item/9789240113817' },
-    ],
-  },
-];
+// Os artigos estão em src/conteudo/artigos, um ficheiro Markdown por artigo, e são editados
+// pela Tânia no painel (ver .pages.yml). O cabeçalho de cada ficheiro tem o título, o resumo,
+// a folha (emoção), a data e "revisto": só os artigos com revisto: true aparecem nas listas
+// e no sitemap; os outros abrem apenas pelo endereço direto.
+const ficheiros = import.meta.glob('../conteudo/artigos/*.md', { eager: true });
+
+// O endereço vem do nome do ficheiro, sem data à frente, sem acentos e em minúsculas.
+const endereco = (caminho) => caminho.split('/').pop().replace(/\.md$/, '')
+  .replace(/^\d{4}-\d{2}-\d{2}-/, '')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+const comoData = (valor) => (valor instanceof Date ? valor.toISOString().slice(0, 10) : String(valor ?? ''));
+
+export const artigos = Object.entries(ficheiros)
+  .map(([caminho, modulo]) => {
+    const f = modulo.frontmatter ?? {};
+    return {
+      slug: endereco(caminho),
+      titulo: f.titulo ?? '',
+      resumo: f.resumo ?? '',
+      emocao: f.emocao ?? 'calma',
+      revisto: f.revisto === true,
+      data: comoData(f.data),
+      ordem: Number(f.ordem ?? 0),
+      fontes: Array.isArray(f.fontes) && f.fontes.length ? f.fontes : null,
+      Content: modulo.Content,
+    };
+  })
+  // mais recentes primeiro; com a mesma data, pela ordem indicada
+  .sort((a, b) => b.data.localeCompare(a.data) || a.ordem - b.ordem || a.titulo.localeCompare(b.titulo));
 
 export const enderecoDoArtigo = (artigo) => `artigo-${artigo.slug}`;

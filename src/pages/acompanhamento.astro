@@ -64,10 +64,7 @@ import { ligacao, site } from '../lib/site.js';
         As consultas presenciais decorrem no {site.local}, em {site.cidade}. As consultas online são feitas por
         videochamada, habitualmente pelo Microsoft Teams.
       </p>
-      <p>
-        Dou consultas em horário pós-laboral: nos dias úteis a partir das 17h30 e ao sábado à tarde. O dia e a hora
-        são combinados consigo.
-      </p>
+      {site.notaHorario && <p>{site.notaHorario} O dia e a hora são combinados consigo.</p>}
       <p><a class="ligacao" href={ligacao('perguntas-frequentes')}>Ver as perguntas frequentes</a></p>
     </section>
   </div>
