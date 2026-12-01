@@ -1,0 +1,26 @@
+---
+// Catálogo interno das folhas com emoções. Não entra no menu, no mapa do site
+// nem na publicação: serve de referência e para gerar o catálogo da Drive.
+import Base from '../layouts/Base.astro';
+import Emocao from '../components/Emocao.astro';
+import { emocoes } from '../lib/emocoes.js';
+---
+<Base titulo="Catálogo das folhas | Tânia Fonseca" descricao="Catálogo interno das figuras dos artigos." pagina="catalogo-folhas" privada>
+  <header class="pagina-topo">
+    <div class="pagina-topo-dentro">
+      <h1>Folhas com emoções</h1>
+      <p class="entrada">As {Object.keys(emocoes).length} figuras disponíveis para os artigos. Cada uma é a folha do símbolo com uma expressão e uma animação próprias.</p>
+    </div>
+  </header>
+  <div class="conteudo">
+    <ul class="catalogo">
+      {Object.entries(emocoes).map(([tipo, dados]) => (
+        <li data-tipo={tipo}>
+          <Emocao tipo={tipo} />
+          <strong>{dados.nome}</strong>
+          <code>{tipo}</code>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

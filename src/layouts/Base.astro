@@ -6,7 +6,7 @@ import { site, absoluta, enderecoDaPagina } from '../lib/site.js';
 
 // "raiz" é usado pela página de erro, que pode ser servida em qualquer caminho:
 // fixa a base das ligações relativas na raiz do site.
-const { titulo, descricao, pagina = '', raiz = false } = Astro.props;
+const { titulo, descricao, pagina = '', raiz = false, privada = false } = Astro.props;
 const endereco = pagina && !raiz ? enderecoDaPagina(pagina) : site.url;
 const imagemPartilha = absoluta('assets/img/partilha.png');
 ---
@@ -18,7 +18,7 @@ const imagemPartilha = absoluta('assets/img/partilha.png');
 {raiz && <base href={new URL(site.url).pathname}>}
 <title>{titulo}</title>
 <meta name="description" content={descricao}>
-{site.emTeste || raiz ? <meta name="robots" content="noindex, nofollow"> : <link rel="canonical" href={endereco}>}
+{site.emTeste || raiz || privada ? <meta name="robots" content="noindex, nofollow"> : <link rel="canonical" href={endereco}>}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_PT">
 <meta property="og:site_name" content={`${site.nome}, ${site.designacao}`}>
@@ -37,9 +37,9 @@ const imagemPartilha = absoluta('assets/img/partilha.png');
 <DadosEstruturados />
 <script is:inline>document.documentElement.classList.add('js');</script>
 </head>
-<body data-pagina={pagina}>
+<body data-pagina={pagina} class={site.mostrarRevisao ? 'revisao' : undefined}>
 <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
-{site.emTeste && (
+{site.mostrarRevisao && (
   <p class="aviso-teste">Versão de teste para revisão. Os textos <span class="pc">assinalados assim</span> ainda estão por confirmar.</p>
 )}
 <Cabecalho pagina={pagina} />

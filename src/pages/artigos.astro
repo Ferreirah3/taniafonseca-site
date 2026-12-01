@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Chamada from '../components/Chamada.astro';
 import Emocao from '../components/Emocao.astro';
 import { artigos, enderecoDoArtigo } from '../lib/artigos.js';
-import { ligacao } from '../lib/site.js';
+import { site, ligacao } from '../lib/site.js';
 ---
 <Base
   titulo="Artigos sobre psicologia para pais, adolescentes e adultos | Tânia Fonseca"
@@ -27,7 +27,11 @@ import { ligacao } from '../lib/site.js';
           <Emocao tipo={artigo.emocao} decorativa />
           <h2><a href={ligacao(enderecoDoArtigo(artigo))}>{artigo.titulo}</a></h2>
           <p>{artigo.resumo}</p>
-          {!artigo.revisto && <p class="artigo-estado"><span class="pc">Rascunho por rever</span></p>}
+          {!artigo.revisto && (
+            <p class="artigo-estado">
+              {site.mostrarRevisao ? <span class="pc">Rascunho por rever</span> : <span class="etiqueta">Em revisão</span>}
+            </p>
+          )}
         </li>
       ))}
     </ul>

@@ -77,7 +77,7 @@ with sync_playwright() as p:
     check(not page.locator("#erro-email").is_hidden() and page.locator("#erro-nome").is_hidden(), "email inválido é recusado; nome já aceite")
     page.fill("#email", "maria@exemplo.pt"); page.fill("#telemovel", "910000000")
     check(page.locator("#campo-idade").is_hidden(), "campo da idade escondido por omissão")
-    page.check("input[name='para-quem'][value='menor']")
+    page.check("input[name='para-quem'][value='menor']"); page.select_option("#relacao", "Mãe")
     check(page.locator("#campo-idade").is_visible() and page.locator("#rotulo-idade").inner_text() == "Idade da criança ou do adolescente", "campo da idade aparece para «menor de 18 anos»")
     page.fill("#idade", "9"); page.check("input[name='modalidade'][value='online']")
     page.check("input[name='horario'][value='tarde']"); page.fill("#mensagem", "Mensagem de teste.")

@@ -21,7 +21,7 @@ const servicoFormulario = site.envioFormulario ? 'Formspark' : null;
         Este site recolhe o mínimo de dados possível. Não usa cookies, não mede visitas e não partilha dados para
         publicidade. Os únicos dados pessoais que recebe são os que escrever no formulário de marcação.
       </p>
-      <p class="nota">Última atualização: {atualizada}. <span class="pc">Versão para revisão antes do lançamento.</span></p>
+      <p class="nota">Última atualização: {atualizada}.{site.mostrarRevisao && <span class="pc"> Versão para revisão antes do lançamento.</span>}</p>
     </div>
   </header>
 
@@ -47,7 +47,7 @@ const servicoFormulario = site.envioFormulario ? 'Formspark' : null;
         <p>Só os que escrever no formulário de marcação:</p>
         <ul class="lista">
           <li>nome, email e, se quiser, telemóvel;</li>
-          <li>se a consulta é para si ou para um menor de 18 anos, e a idade de quem vai à consulta;</li>
+          <li>se a consulta é para si ou para um menor de 18 anos, a idade de quem vai à consulta e, no caso de um menor, a sua relação com ele;</li>
           <li>a preferência por consulta presencial ou online e os dias e horas em que tem mais disponibilidade;</li>
           <li>a mensagem, se a escrever.</li>
         </ul>
@@ -79,14 +79,14 @@ const servicoFormulario = site.envioFormulario ? 'Formspark' : null;
             Envio do formulário:
             {servicoFormulario
               ? <Fragment>{servicoFormulario}, que recebe o pedido e o encaminha para o meu email.</Fragment>
-              : <span class="pc">serviço por configurar. Enquanto o site estiver em modo de teste, o formulário não envia nem guarda nada.</span>}
+              : <Fragment>o formulário ainda não está ligado a nenhum serviço de envio. Até estar, os pedidos não são enviados nem guardados.</Fragment>}
           </li>
           <li>
             Alojamento do site: GitHub Pages (GitHub, Inc., Estados Unidos). Como qualquer alojamento, regista o
             endereço IP de quem visita o site, por razões técnicas e de segurança. As transferências para fora da
             União Europeia são feitas ao abrigo dos mecanismos previstos no Regulamento.
           </li>
-          <li>Correio eletrónico: <span class="pc">fornecedor por confirmar</span>.</li>
+          <li>Correio eletrónico: Gmail (Google Ireland Limited), onde recebo os pedidos.</li>
         </ul>
       </section>
 

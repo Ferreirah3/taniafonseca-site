@@ -34,6 +34,7 @@ import { ligacao, site } from '../lib/site.js';
           <dt>Online</dt>
           <dd>Por videochamada, num horário combinado</dd>
         </div>
+        {(site.telefone || site.mostrarRevisao) && (
         <div>
           <dt>Telefone</dt>
           <dd>
@@ -42,6 +43,7 @@ import { ligacao, site } from '../lib/site.js';
               : <span class="pc">{site.telefonePorConfirmar ?? 'por confirmar'}</span>}
           </dd>
         </div>
+        )}
         <div>
           <dt>Email</dt>
           <dd>
@@ -113,6 +115,20 @@ import { ligacao, site } from '../lib/site.js';
           <label class="opcao"><input type="radio" name="para-quem" value="menor"> Para um menor de 18 anos</label>
           <p class="erro" id="erro-para-quem" hidden>Indique para quem é a consulta.</p>
         </fieldset>
+
+        <div class="campo" id="campo-relacao" hidden>
+          <label for="relacao">Qual é a sua relação com o menor? *</label>
+          <select id="relacao" name="relacao">
+            <option value="">Escolha uma opção</option>
+            <option>Mãe</option>
+            <option>Pai</option>
+            <option>Representante legal ou tutor</option>
+            <option>Outro familiar</option>
+            <option>Outra</option>
+          </select>
+          <p class="campo-dica">A consulta de um menor precisa do consentimento de quem tem as responsabilidades parentais.</p>
+          <p class="erro" id="erro-relacao" hidden>Indique a sua relação com o menor.</p>
+        </div>
 
         <div class="campo" id="campo-idade" hidden>
           <label for="idade" id="rotulo-idade">Idade</label>

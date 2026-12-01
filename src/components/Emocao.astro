@@ -1,53 +1,55 @@
 ---
-// Figura animada de cada artigo: uma folha do logótipo com expressão.
-// Desenho original deste site. tipo: ansiedade | tristeza | calma.
+// Figuras dos artigos: folhas do símbolo com expressão. Desenhos originais deste site.
+// Para acrescentar uma emoção, juntar uma entrada a "emocoes" e, se tiver animação
+// própria, uma regra ".emocao-<tipo> .emocao-corpo" em public/assets/site.css.
+// O catálogo completo vê-se em src/pages/catalogo-folhas.astro.
+import { emocoes } from '../lib/emocoes.js';
+
 const { tipo = 'calma', decorativa = false } = Astro.props;
-const cores = { ansiedade: 'var(--azul)', tristeza: 'var(--azul-folha)', calma: '#8fbbd6' };
-const nomes = { ansiedade: 'Folha com ar preocupado', tristeza: 'Folha com ar triste', calma: 'Folha com ar tranquilo' };
-const cor = cores[tipo] ?? cores.calma;
-const tracos = { fill: 'none', stroke: 'var(--azul-noite)', 'stroke-width': 3, 'stroke-linecap': 'round' };
+const e = emocoes[tipo] ?? emocoes.calma;
+const t = `fill="none" stroke="${e.traco}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;
+const fino = t.replace('stroke-width="3"', 'stroke-width="2.6"');
+const olhosAbertos = (r = 8.5, px = 0, py = 1) =>
+  `<circle cx="46" cy="60" r="${r}" fill="#fff"/><circle cx="74" cy="60" r="${r}" fill="#fff"/>` +
+  `<circle cx="${46 + px}" cy="${60 + py}" r="3.2" fill="#08294b"/><circle cx="${74 + px}" cy="${60 + py}" r="3.2" fill="#08294b"/>`;
+const pontos = `<circle cx="47" cy="62" r="3.6" fill="${e.traco}"/><circle cx="73" cy="62" r="3.6" fill="${e.traco}"/>`;
+const fechados = `<path ${t} d="M40 60q6.5 5.5 13 0M67 60q6.5 5.5 13 0"/>`;
+const felizes = `<path ${t} d="M40 63q6.5-7 13 0M67 63q6.5-7 13 0"/>`;
+const faces = {
+  ansiedade: olhosAbertos() + `<path ${fino} d="M38 47q7-6 13-2M69 45q6-4 13 2"/><path ${t} d="M47 82q4.5-5 9 0t9 0 9 0"/>` +
+    `<path class="emocao-gota" d="M95 34c4.5 6.5 4.5 11 0 13-4.5-2-4.5-6.5 0-13z" fill="#ddeaf3" stroke="#438cb5" stroke-width="1.2"/>`,
+  tristeza: pontos + `<path ${fino} d="M39 55l13-5M81 55l-13-5"/><path ${t} d="M50 85q10-9 20 0"/>` +
+    `<path class="emocao-lagrima" d="M44 69c3.2 4.8 3.2 8 0 9.5-3.2-1.5-3.2-4.7 0-9.5z" fill="#ddeaf3"/>`,
+  calma: fechados + `<path ${t} d="M49 77q11 10 22 0"/><circle cx="38" cy="72" r="4.5" fill="rgba(255,255,255,.45)"/><circle cx="82" cy="72" r="4.5" fill="rgba(255,255,255,.45)"/>`,
+  raiva: pontos + `<path ${t} d="M37 50l15 7M83 50l-15 7"/><path ${t} d="M47 85l6.5-5 6.5 5 6.5-5 6.5 5"/>` +
+    `<path class="emocao-fumo" fill="none" stroke="#438cb5" stroke-width="2.6" stroke-linecap="round" d="M20 36q-5-7 2-12M100 36q5-7-2-12"/>`,
+  medo: olhosAbertos(9, -2.5, 1.5) + `<path ${fino} d="M37 45q8-7 15-2M68 43q7-5 15 2"/><ellipse cx="60" cy="85" rx="5.5" ry="6.5" fill="${e.traco}"/>`,
+  cansaco: `<path ${t} d="M41 61h12M67 61h12"/><path ${fino} d="M42 67q5 3.5 10 0M68 67q5 3.5 10 0" opacity=".6"/><path ${t} d="M51 85h18"/>` +
+    `<path class="emocao-zzz" fill="none" stroke="#ddeaf3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M90 26h9l-9 10h9"/>`,
+  duvida: olhosAbertos(8, 1.5, 0) + `<path ${fino} d="M38 49h13M68 44q7-6 14 0"/><path ${t} d="M50 83q8-5 17 2"/>` +
+    `<path class="emocao-sinal" fill="none" stroke="#08294b" stroke-width="2.8" stroke-linecap="round" d="M92 30c0-9 13-9 13 0 0 6-6.5 5-6.5 11"/><circle class="emocao-sinal" cx="98.5" cy="47" r="1.9" fill="#08294b"/>`,
+  alegria: felizes + `<path d="M45 75q15 18 30 0z" fill="${e.traco}"/><circle cx="37" cy="73" r="4.5" fill="rgba(255,255,255,.5)"/><circle cx="83" cy="73" r="4.5" fill="rgba(255,255,255,.5)"/>`,
+  vergonha: `<circle cx="47" cy="64" r="3.2" fill="${e.traco}"/><circle cx="73" cy="64" r="3.2" fill="${e.traco}"/><path ${fino} d="M40 56q6-3 12 0M68 56q6-3 12 0"/>` +
+    `<path ${t} d="M52 83q4-3 8 0t8 0"/><ellipse cx="38" cy="74" rx="6" ry="4" fill="#e7b3a6" opacity=".85"/><ellipse cx="82" cy="74" rx="6" ry="4" fill="#e7b3a6" opacity=".85"/>`,
+  surpresa: olhosAbertos(9.5, 0, 0) + `<path ${fino} d="M38 44q8-6 15 0M67 44q8-6 15 0"/><ellipse cx="60" cy="85" rx="6" ry="7.5" fill="${e.traco}"/>`,
+  carinho: felizes + `<path ${t} d="M50 78q10 8 20 0"/>` +
+    `<path class="emocao-coracao" d="M97 30c-3-6-11-3-11 3 0 6 7 9 11 13 4-4 11-7 11-13 0-6-8-9-11-3z" fill="#ddeaf3"/>`,
+  curiosidade: `<circle cx="45" cy="59" r="9.5" fill="#fff"/><circle cx="75" cy="60" r="7.5" fill="#fff"/><circle cx="47.5" cy="57" r="3.4" fill="#08294b"/><circle cx="77" cy="58" r="3" fill="#08294b"/>` +
+    `<path ${fino} d="M36 45q9-6 17-1M69 49h12"/><path ${t} d="M51 81q8 6 17-1"/>` +
+    `<path class="emocao-brilho" d="M98 24l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z" fill="#ddeaf3"/>`,
+};
 ---
 <svg
   class={`emocao emocao-${tipo}`}
   viewBox="0 0 120 132"
   role={decorativa ? undefined : 'img'}
-  aria-label={decorativa ? undefined : nomes[tipo]}
+  aria-label={decorativa ? undefined : `Folha a representar ${e.nome.toLowerCase()}`}
   aria-hidden={decorativa ? 'true' : undefined}
 >
   <g class="emocao-corpo">
-    <path d="M60 124 V104" {...tracos} stroke-width="4" />
-    <path d="M60 8 C96 30 104 72 60 106 C16 72 24 30 60 8 Z" fill={cor} />
-    <path d="M60 22 V42" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" stroke-linecap="round" />
-
-    {tipo === 'ansiedade' && (
-      <Fragment>
-        <circle cx="46" cy="60" r="8.5" fill="#fff" />
-        <circle cx="74" cy="60" r="8.5" fill="#fff" />
-        <circle class="emocao-pupila" cx="46" cy="61" r="3.2" fill="var(--azul-noite)" />
-        <circle class="emocao-pupila" cx="74" cy="61" r="3.2" fill="var(--azul-noite)" />
-        <path d="M38 47 q7 -6 13 -2 M69 45 q6 -4 13 2" {...tracos} stroke-width="2.6" />
-        <path d="M47 82 q4.5 -5 9 0 t9 0 t9 0" {...tracos} />
-        <path class="emocao-gota" d="M95 34 c4.5 6.5 4.5 11 0 13 c-4.5 -2 -4.5 -6.5 0 -13z" fill="var(--azul-claro)" stroke="var(--azul)" stroke-width="1.2" />
-      </Fragment>
-    )}
-
-    {tipo === 'tristeza' && (
-      <Fragment>
-        <circle cx="47" cy="62" r="3.6" fill="#fff" />
-        <circle cx="73" cy="62" r="3.6" fill="#fff" />
-        <path d="M39 55 l13 -5 M81 55 l-13 -5" {...tracos} stroke="#fff" stroke-width="2.6" />
-        <path d="M50 85 q10 -9 20 0" {...tracos} stroke="#fff" />
-        <path class="emocao-lagrima" d="M44 69 c3.2 4.8 3.2 8 0 9.5 c-3.2 -1.5 -3.2 -4.7 0 -9.5z" fill="var(--azul-claro)" />
-      </Fragment>
-    )}
-
-    {tipo === 'calma' && (
-      <Fragment>
-        <path d="M40 60 q6.5 5.5 13 0 M67 60 q6.5 5.5 13 0" {...tracos} />
-        <path d="M49 77 q11 10 22 0" {...tracos} />
-        <circle cx="38" cy="72" r="4.5" fill="rgba(255,255,255,0.45)" />
-        <circle cx="82" cy="72" r="4.5" fill="rgba(255,255,255,0.45)" />
-      </Fragment>
-    )}
+    <path d="M60 124V104" fill="none" stroke="#08294b" stroke-width="4" stroke-linecap="round" />
+    <path d="M60 8C96 30 104 72 60 106 16 72 24 30 60 8Z" fill={e.cor} />
+    <path d="M60 22V42" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" stroke-linecap="round" />
+    <Fragment set:html={faces[tipo] ?? faces.calma} />
   </g>
 </svg>

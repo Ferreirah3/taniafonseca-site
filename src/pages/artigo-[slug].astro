@@ -32,7 +32,9 @@ const { artigo } = Astro.props;
       <div class="artigo-corpo">
         {!artigo.revisto && (
           <p class="artigo-estado">
-            <span class="pc">Rascunho para a Tânia rever. Ainda não é o texto final.</span>
+            {site.mostrarRevisao
+              ? <span class="pc">Rascunho para a Tânia rever. Ainda não é o texto final.</span>
+              : <span class="etiqueta">Texto em revisão</span>}
           </p>
         )}
 
@@ -41,6 +43,17 @@ const { artigo } = Astro.props;
           : bloco.lista ? <ul class="lista">{bloco.lista.map((item) => <li>{item}</li>)}</ul>
           : <p>{bloco.p}</p>
         ))}
+
+        {artigo.fontes && (
+          <section class="artigo-fontes">
+            <h2>Fontes</h2>
+            <ul class="lista">
+              {artigo.fontes.map((fonte) => (
+                <li><a class="ligacao" href={fonte.url} target="_blank" rel="noopener">{fonte.nome}</a></li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <p class="nota">
           Este texto é informativo e não substitui uma consulta. {site.nome}, psicóloga, cédula profissional

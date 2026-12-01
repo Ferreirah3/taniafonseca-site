@@ -89,6 +89,33 @@
     });
   }
 
+  // ---------- símbolo do cabeçalho: abana e deixa cair folhas ----------
+  var simbolo = document.querySelector('header.topo a img');
+  if (simbolo && !semMovimento) {
+    var ultimaQueda = 0;
+    simbolo.parentElement.addEventListener('mouseenter', function () {
+      var agora = Date.now();
+      if (agora - ultimaQueda < 900) return;
+      ultimaQueda = agora;
+      simbolo.classList.remove('a-abanar');
+      void simbolo.offsetWidth;
+      simbolo.classList.add('a-abanar');
+      var caixaSimbolo = simbolo.getBoundingClientRect();
+      for (var f = 0; f < 5; f += 1) {
+        var folha = document.createElement('span');
+        folha.className = 'folha-cai';
+        folha.setAttribute('aria-hidden', 'true');
+        folha.style.left = (caixaSimbolo.left + caixaSimbolo.width * (0.35 + Math.random() * 0.6)) + 'px';
+        folha.style.top = (caixaSimbolo.top + caixaSimbolo.height * (0.1 + Math.random() * 0.3)) + 'px';
+        folha.style.setProperty('--dx', (Math.random() * 50 - 15).toFixed(0) + 'px');
+        folha.style.setProperty('--giro', (120 + Math.random() * 240).toFixed(0) + 'deg');
+        folha.style.animationDelay = (f * 90) + 'ms';
+        folha.addEventListener('animationend', function (fim) { fim.target.remove(); });
+        document.body.appendChild(folha);
+      }
+    });
+  }
+
   // ---------- mapa da página de contactos ----------
   // O mapa só é pedido ao OpenStreetMap quando a pessoa carrega no botão.
   var mapa = document.getElementById('mapa');
@@ -170,6 +197,11 @@
     marcarErro('erro-para-quem', paraQuem, semParaQuem);
     if (semParaQuem) primeiro = primeiro || paraQuem[0];
 
+    var relacao = formulario.elements.relacao;
+    var semRelacao = valor('para-quem') === 'menor' && relacao.value === '';
+    marcarErro('erro-relacao', [relacao], semRelacao);
+    if (semRelacao) primeiro = primeiro || relacao;
+
     // Quem pede para si tem de ser maior de idade; para menores, pedem os pais.
     var idade = formulario.elements.idade;
     var menorPorSi = valor('para-quem') === 'proprio' && idade.value !== '' && Number(idade.value) < 18;
@@ -208,6 +240,7 @@
       ['Telemóvel', valor('telemovel')],
       ['A consulta é', rotulos[valor('para-quem')]],
     ];
+    if (valor('para-quem') === 'menor') campos.push(['Relação com o menor', valor('relacao')]);
     campos.push(['Idade', valor('idade')]);
     campos.push(['Modalidade', rotulos[valor('modalidade')]]);
     campos.push(['Disponibilidade', horarios]);
@@ -268,6 +301,8 @@
       // A idade é pedida nos dois casos; muda a pergunta e os limites.
       var paraMenor = evento.target.value === 'menor';
       campoIdade.hidden = false;
+      document.getElementById('campo-relacao').hidden = !paraMenor;
+      if (!paraMenor) formulario.elements.relacao.value = '';
       document.getElementById('rotulo-idade').textContent = paraMenor ? 'Idade da criança ou do adolescente' : 'A sua idade';
       document.getElementById('dica-idade').hidden = !paraMenor;
       formulario.elements.idade.max = paraMenor ? '17' : '120';
@@ -284,6 +319,7 @@
   document.getElementById('novo-pedido').addEventListener('click', function () {
     formulario.reset();
     campoIdade.hidden = true;
+    document.getElementById('campo-relacao').hidden = true;
     erroEnvio.hidden = true;
     confirmacao.hidden = true;
     formulario.hidden = false;

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Chamada from '../components/Chamada.astro';
+import { site } from '../lib/site.js';
 ---
 <Base
   titulo="EMDR: o que é e como funciona | Tânia Fonseca, psicóloga em Aveiro"
@@ -39,7 +40,7 @@ import Chamada from '../components/Chamada.astro';
 
     <section class="bloco bloco-caixa">
       <h2>A minha formação em EMDR</h2>
-      <p><span class="pc">Nível de formação, entidade formadora e ano, por confirmar.</span></p>
+      {site.mostrarRevisao && <p><span class="pc">Nível de formação, entidade formadora e ano, por confirmar.</span></p>}
     </section>
   </div>
 

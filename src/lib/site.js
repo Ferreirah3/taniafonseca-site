@@ -36,6 +36,11 @@ export const site = {
   // Enquanto estiver a null, o formulário fica em modo de teste e não envia nada.
   envioFormulario: process.env.ENVIO_FORMULARIO || null,
 
+  // Modo de revisão: mostra a faixa "Versão de teste" no topo e realça os textos por confirmar.
+  // Desligado a 1 de dezembro de 2026, a pedido do Henrique. O bloqueio aos motores de pesquisa
+  // é independente e continua em "emTeste".
+  mostrarRevisao: false,
+
   // Modo de teste: mostra o aviso no topo e pede aos motores de pesquisa para
   // não indexarem. Passar a false no dia da publicação.
   emTeste: true,
