@@ -24,6 +24,63 @@
     });
   }
 
+  // ---------- neve de inverno ----------
+  // Só na página inicial, de 1 de dezembro a 6 de janeiro, e só para quem não
+  // pediu ao sistema para reduzir animações. O botão "Parar a neve" desliga-a.
+  var hero = document.querySelector('body[data-pagina="inicio"] .hero');
+  var hoje = new Date();
+  var epocaDeNeve = hoje.getMonth() === 11 || (hoje.getMonth() === 0 && hoje.getDate() <= 6);
+  var semMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hero && epocaDeNeve && !semMovimento) {
+    var neveParada = false;
+    try { neveParada = sessionStorage.getItem('neve') === 'parada'; } catch (erro) { /* sem armazenamento */ }
+
+    var neve = document.createElement('div');
+    neve.className = 'neve';
+    neve.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 18; i += 1) {
+      var floco = document.createElement('span');
+      var tamanho = 4 + Math.random() * 6;
+      floco.style.left = (Math.random() * 100) + '%';
+      floco.style.width = tamanho + 'px';
+      floco.style.height = tamanho + 'px';
+      floco.style.animationDuration = (10 + Math.random() * 8) + 's';
+      floco.style.animationDelay = (-Math.random() * 18) + 's';
+      neve.appendChild(floco);
+    }
+
+    var botaoNeve = document.createElement('button');
+    botaoNeve.type = 'button';
+    botaoNeve.className = 'neve-botao';
+    var atualizarNeve = function () {
+      neve.hidden = neveParada;
+      botaoNeve.textContent = neveParada ? 'Mostrar a neve' : 'Parar a neve';
+    };
+    botaoNeve.addEventListener('click', function () {
+      neveParada = !neveParada;
+      try { sessionStorage.setItem('neve', neveParada ? 'parada' : 'ligada'); } catch (erro) { /* sem armazenamento */ }
+      atualizarNeve();
+    });
+    hero.appendChild(neve);
+    hero.appendChild(botaoNeve);
+    atualizarNeve();
+
+    // Um clique numa zona livre do topo faz cair uns flocos a partir desse ponto.
+    hero.addEventListener('click', function (evento) {
+      if (neveParada || evento.target.closest('a, button')) return;
+      var caixa = hero.getBoundingClientRect();
+      for (var n = 0; n < 7; n += 1) {
+        var extra = document.createElement('span');
+        extra.className = 'neve-clique';
+        extra.style.left = (evento.clientX - caixa.left + (Math.random() * 60 - 30)) + 'px';
+        extra.style.top = (evento.clientY - caixa.top) + 'px';
+        extra.style.animationDelay = (n * 70) + 'ms';
+        extra.addEventListener('animationend', function (fim) { fim.target.remove(); });
+        neve.appendChild(extra);
+      }
+    });
+  }
+
   // ---------- mapa da página de contactos ----------
   // O mapa só é pedido ao OpenStreetMap quando a pessoa carrega no botão.
   var mapa = document.getElementById('mapa');

@@ -1435,3 +1435,61 @@ body > header .botao {
 .artigo-topo h1 {
   text-wrap: balance;
 }
+
+/* ---------- neve de inverno (página inicial, criada por site.js) ---------- */
+.hero {
+  position: relative;
+}
+
+.neve {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.neve span {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: var(--azul);
+  opacity: 0.26;
+  animation: nevar linear infinite;
+}
+
+.neve span.neve-clique {
+  width: 7px;
+  height: 7px;
+  opacity: 0;
+  animation: nevar-clique 1.3s ease-in forwards;
+}
+
+.neve-botao {
+  position: absolute;
+  left: var(--recuo);
+  bottom: 0.75rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: var(--creme-claro);
+  color: var(--texto-2);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.neve-botao:hover {
+  border-color: var(--azul);
+  color: var(--azul-noite);
+}
+
+@keyframes nevar {
+  from { top: -12px; transform: translateX(0); }
+  to { top: 100%; transform: translateX(28px); }
+}
+
+@keyframes nevar-clique {
+  0% { opacity: 0.55; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(140px); }
+}
