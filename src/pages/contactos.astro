@@ -41,6 +41,8 @@ import { ligacao, site } from '../lib/site.js';
             {site.telefone
               ? <a class="ligacao" href={`tel:+351${site.telefone.replace(/\s/g, '')}`}>{site.telefone}</a>
               : <span class="pc">{site.telefonePorConfirmar ?? 'por confirmar'}</span>}
+            {/* Informação sobre o preço da chamada, exigida pelo Decreto-Lei n.º 59/2021 junto do número. */}
+            {site.telefone && <span class="nota-chamada">Chamada para rede móvel nacional</span>}
           </dd>
         </div>
         )}
