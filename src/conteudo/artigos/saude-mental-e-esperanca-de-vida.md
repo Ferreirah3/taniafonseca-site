@@ -16,12 +16,18 @@ fontes:
 
 ## O que o estudo encontrou
 
-Uma revisão publicada em 2015 na revista JAMA Psychiatry juntou 203 estudos de 29 países. Concluiu que as pessoas com perturbações mentais têm cerca do dobro do risco de morrer mais cedo do que a restante população, o que corresponde a cerca de dez anos de vida a menos. Os autores estimaram que cerca de 8 milhões de mortes por ano, em todo o mundo, estão associadas a perturbações mentais.
+Uma revisão sistemática com meta-análise, publicada em 2015 na revista JAMA Psychiatry, reuniu 203 estudos de 29 países.
+
+- Em 148 desses estudos, o risco de morte das pessoas com perturbações mentais foi cerca de 2,2 vezes o dos grupos de comparação.
+- Em 24 estudos que mediram os anos de vida potencialmente perdidos, a mediana foi de dez anos.
+- Os autores estimaram que cerca de 8 milhões de mortes por ano, em todo o mundo, estariam associadas a perturbações mentais.
 
 ## O que isto quer dizer, e o que não quer
 
-- Não quer dizer que a perturbação mental seja a causa direta da morte. Cerca de dois terços destas mortes devem-se a doenças físicas.
-- Quer dizer que quem vive com uma perturbação mental tem, muitas vezes, mais fatores de risco e mais dificuldade em cuidar da saúde física.
+- Não quer dizer que cada pessoa com uma perturbação mental perca dez anos de vida. O número é a mediana de um conjunto de estudos, e não uma previsão para cada pessoa.
+- Os 8 milhões são uma estimativa, calculada com os dados da mortalidade mundial de 2012. Não são uma contagem atual, nem provam que a perturbação mental foi a causa direta de cada uma dessas mortes.
+- Cerca de dois terços das mortes de pessoas com perturbações mentais deveram-se a causas naturais, como as doenças físicas.
+- Quem vive com uma perturbação mental tem, muitas vezes, mais fatores de risco e mais dificuldade em cuidar da saúde física.
 - Por isso a comparação direta com o cancro é enganadora: mede coisas diferentes.
 
 ## O que retiro daqui

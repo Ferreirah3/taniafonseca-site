@@ -1,13 +1,13 @@
 ---
 titulo: "Medo de falhar: quando os testes e as notas pesam demais"
-resumo: "Algum nervosismo ajuda a estudar. Os sinais de que o medo de falhar está a ocupar demasiado espaço e o que os pais podem fazer."
+resumo: "É comum sentir algum nervosismo antes de um teste. Os sinais de que o medo de falhar está a ocupar demasiado espaço e o que os pais podem fazer."
 emocao: medo
-revisto: false
-data: "2026-12-01"
+revisto: true
+data: "2026-12-02"
 ordem: 5
 ---
 
-Algum nervosismo antes de um teste ajuda a estudar e a estar atento. O problema começa quando o medo de falhar ocupa tudo: o sono, o apetite, a vontade de ir à escola.
+É comum sentir algum nervosismo antes de um teste. Quando a preocupação se torna intensa, pode interferir no sono, na concentração, na ida à escola ou na capacidade de mostrar o que se sabe.
 
 ## Sinais de que o medo está a mandar
 

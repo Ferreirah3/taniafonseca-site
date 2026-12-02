@@ -18,6 +18,8 @@ const imagemPartilha = absoluta('assets/img/partilha.png');
 {raiz && <base href={new URL(site.url).pathname}>}
 <title>{titulo}</title>
 <meta name="description" content={descricao}>
+{/* Validação da Search Console na conta da Tânia. Não apagar. A do Henrique é o ficheiro public/google6d69ce4128e75da5.html. */}
+<meta name="google-site-verification" content="WbWCHKE-MgEBeYPuZFLEPMLjuUwf_4PAD3s-SjQLcIY">
 {site.emTeste || raiz || privada ? <meta name="robots" content="noindex, nofollow"> : <link rel="canonical" href={endereco}>}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_PT">

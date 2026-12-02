@@ -6,7 +6,7 @@ import { site, ligacao } from '../lib/site.js';
 // Os pontos assinalados com "pc" dependem de respostas da Tânia ou de serviços
 // ainda por configurar. Rever sempre que mudar o formulário, o alojamento,
 // o serviço de envio ou o email.
-const atualizada = '1 de dezembro de 2026';
+const atualizada = '2 de dezembro de 2026';
 const servicoFormulario = site.envioFormulario ? 'Formspark' : null;
 ---
 <Base
@@ -98,7 +98,8 @@ const servicoFormulario = site.envioFormulario ? 'Formspark' : null;
       <section class="bloco">
         <h2>Durante quanto tempo ficam guardados</h2>
         <p>
-          <span class="pc">Se o pedido não der origem a uma consulta, os dados são apagados no prazo de 12 meses. Se der
+          <span class="pc">Se o pedido não der origem a uma consulta, os dados são apagados três meses depois do último
+          contacto, a não ser que ainda haja uma marcação ou um contacto pendente. Se der
           origem a acompanhamento, passam a fazer parte do processo clínico e são conservados pelos prazos aplicáveis
           aos registos de saúde.</span>
         </p>

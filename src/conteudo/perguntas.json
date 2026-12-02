@@ -14,15 +14,15 @@
     },
     {
       "pergunta": "Qual é o valor da consulta?",
-      "resposta": "A consulta custa a partir de 50 €, presencial ou online. O valor é sempre confirmado antes da primeira consulta. O pagamento pode ser feito por MB WAY, por transferência bancária ou em numerário."
+      "resposta": "A consulta custa a partir de 50 €, presencial ou online. O valor é sempre confirmado antes da primeira consulta. A consulta é paga no próprio dia, por MB WAY, por transferência bancária ou em numerário."
     },
     {
-      "pergunta": "Tem acordo com seguros ou planos de saúde?",
-      "resposta": "Tenho acordo com a Medicare, com um valor de consulta reduzido. Com outros seguros de saúde, emito a fatura com o número da apólice, e o pedido de reembolso é feito por si junto da seguradora."
+      "pergunta": "Tem acordo com seguros, planos de saúde ou ADSE?",
+      "resposta": "Tenho acordo com a Medicare: o valor é de 30 € por consulta. Com outros seguros de saúde, emito a fatura com o número da apólice, e o pedido de reembolso é feito por si junto da seguradora. Não tenho acordo direto com a ADSE nem com outros subsistemas: passo recibo, que pode usar para um eventual pedido de reembolso."
     },
     {
       "pergunta": "E se precisar de desmarcar?",
-      "resposta": "Peço que avise com pelo menos 24 horas de antecedência, por email ou por telefone. Se o aviso chegar com menos de 24 horas, o valor da consulta não é devolvido, salvo motivo justificado por atestado médico ou documento semelhante. Há uma tolerância de 15 minutos de atraso; se puder, avise por email ou por telemóvel. Passados esses 15 minutos, considera-se falta sem aviso prévio, e o valor da consulta também não é devolvido."
+      "resposta": "Se for necessário cancelar ou reagendar, agradeço que avise com a maior antecedência possível, por email ou por telefone."
     },
     {
       "pergunta": "As consultas podem ser online?",
@@ -35,6 +35,10 @@
     {
       "pergunta": "O meu filho precisa de acompanhamento. Como funciona?",
       "resposta": "O pedido de consulta para uma criança ou um jovem pode ser feito pelos pais ou representantes legais. A criança ou o jovem é informado e envolvido no processo de acordo com a sua idade. Quando os pais estão separados e ambos mantêm as responsabilidades parentais, procuro obter o consentimento de ambos. Se existir uma decisão judicial ou uma situação específica, conversaremos sobre o que se aplica."
+    },
+    {
+      "pergunta": "Pode passar declarações ou falar com a escola e outros profissionais?",
+      "resposta": "Sim. Posso elaborar declarações ou articular com professores e outros profissionais quando isso for pertinente para o acompanhamento, com o consentimento necessário e partilhando apenas a informação adequada a essa finalidade."
     },
     {
       "pergunta": "Qual é a diferença entre um psicólogo e um psiquiatra?",

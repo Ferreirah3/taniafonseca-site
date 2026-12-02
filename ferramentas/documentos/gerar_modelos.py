@@ -49,7 +49,7 @@ consentimento = "".join([
     h2("4. Registos e dados pessoais"),
     p("São feitos registos do acompanhamento, guardados em segurança durante pelo menos cinco anos depois do fim da intervenção. Os meus dados são tratados de acordo com o Regulamento Geral sobre a Proteção de Dados, e posso pedir para os consultar ou corrigir."),
     h2("5. Valor e desmarcações"),
-    p("O valor da consulta foi-me comunicado antes da primeira consulta. As desmarcações são feitas com pelo menos 24 horas de antecedência, por email ou por telefone. Sem esse aviso, e salvo motivo justificado por atestado médico ou documento semelhante, [o valor da consulta não é devolvido] [a consulta é cobrada]. Há uma tolerância de 15 minutos de atraso."),
+    p("O valor da consulta foi-me comunicado antes da primeira consulta. A consulta é paga no próprio dia. Se for necessário cancelar ou reagendar, aviso com a maior antecedência possível, por email ou por telefone."),
     h2("6. Consultas online"),
     p("Nas consultas online, comprometo-me a estar num espaço onde possa falar com privacidade e a não gravar a consulta. A psicóloga assume o mesmo compromisso."),
     h2("7. Crianças e adolescentes"),
