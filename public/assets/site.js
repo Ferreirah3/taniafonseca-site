@@ -217,16 +217,88 @@
 
   // ---------- mapa da página de contactos ----------
   // O mapa só é pedido ao OpenStreetMap quando a pessoa carrega no botão.
+  // O mapa interativo do OpenStreetMap precisa de WebGL. Num navegador sem WebGL
+  // (aceleração gráfica desligada, por exemplo) aparecia uma mensagem de erro no
+  // lugar do mapa. Nesse caso monta-se um mapa fixo com imagens do OpenStreetMap.
   var mapa = document.getElementById('mapa');
   var botaoMapa = document.getElementById('mostrar-mapa');
+
+  function temWebGL() {
+    try {
+      var tela = document.createElement('canvas');
+      return !!(tela.getContext('webgl2') || tela.getContext('webgl'));
+    } catch (erro) {
+      return false;
+    }
+  }
+
+  function mapaFixo(lat, lon) {
+    var zoom = 16;
+    var lado = 256;
+    var colunas = 5;
+    var linhas = 3;
+    var n = Math.pow(2, zoom);
+    var rad = (lat * Math.PI) / 180;
+    var x = ((lon + 180) / 360) * n;
+    var y = ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n;
+    var x0 = Math.floor(x) - (colunas - 1) / 2;
+    var y0 = Math.floor(y) - (linhas - 1) / 2;
+
+    var fixo = document.createElement('div');
+    fixo.className = 'mapa-fixo';
+    fixo.setAttribute('role', 'img');
+    fixo.setAttribute('aria-label', 'Mapa com a localização do consultório');
+
+    // A grelha é deslocada para o ponto do consultório ficar ao centro da caixa.
+    var grelha = document.createElement('div');
+    grelha.className = 'mapa-fixo-grelha';
+    grelha.style.width = colunas * lado + 'px';
+    grelha.style.marginLeft = -Math.round((x - x0) * lado) + 'px';
+    grelha.style.marginTop = -Math.round((y - y0) * lado) + 'px';
+    for (var l = 0; l < linhas; l++) {
+      for (var c = 0; c < colunas; c++) {
+        var imagem = document.createElement('img');
+        imagem.alt = '';
+        imagem.width = lado;
+        imagem.height = lado;
+        // Se uma imagem falhar, sai o mapa todo e fica a ligação para o Google Maps.
+        imagem.onerror = function () {
+          if (fixo.parentNode) fixo.parentNode.removeChild(fixo);
+        };
+        imagem.src = 'https://tile.openstreetmap.org/' + zoom + '/' + (x0 + c) + '/' + (y0 + l) + '.png';
+        grelha.appendChild(imagem);
+      }
+    }
+    fixo.appendChild(grelha);
+
+    var pino = document.createElement('span');
+    pino.className = 'mapa-fixo-pino';
+    fixo.appendChild(pino);
+
+    var credito = document.createElement('a');
+    credito.className = 'mapa-fixo-credito';
+    credito.href = 'https://www.openstreetmap.org/copyright';
+    credito.target = '_blank';
+    credito.rel = 'noopener';
+    credito.textContent = '© OpenStreetMap';
+    fixo.appendChild(credito);
+    return fixo;
+  }
+
   if (mapa && botaoMapa) {
     botaoMapa.addEventListener('click', function () {
-      var moldura = document.createElement('iframe');
-      moldura.src = mapa.getAttribute('data-src');
-      moldura.title = 'Mapa com a localização do consultório';
-      moldura.loading = 'lazy';
-      moldura.referrerPolicy = 'no-referrer';
-      mapa.insertBefore(moldura, mapa.firstChild);
+      var lat = parseFloat(mapa.getAttribute('data-lat'));
+      var lon = parseFloat(mapa.getAttribute('data-lon'));
+      if (temWebGL() || isNaN(lat) || isNaN(lon)) {
+        var moldura = document.createElement('iframe');
+        moldura.src = mapa.getAttribute('data-src');
+        moldura.title = 'Mapa com a localização do consultório';
+        moldura.loading = 'lazy';
+        moldura.referrerPolicy = 'no-referrer';
+        mapa.insertBefore(moldura, mapa.firstChild);
+      } else {
+        mapa.insertBefore(mapaFixo(lat, lon), mapa.firstChild);
+      }
       botaoMapa.hidden = true;
     });
   }

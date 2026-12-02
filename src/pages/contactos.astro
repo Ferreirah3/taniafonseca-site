@@ -69,7 +69,7 @@ import { ligacao, site } from '../lib/site.js';
         )}
       </dl>
 
-      <div class="mapa" id="mapa" data-src={`https://www.openstreetmap.org/export/embed.html?bbox=${(site.mapa.lon - 0.004).toFixed(5)}%2C${(site.mapa.lat - 0.002).toFixed(5)}%2C${(site.mapa.lon + 0.004).toFixed(5)}%2C${(site.mapa.lat + 0.002).toFixed(5)}&layer=mapnik&marker=${site.mapa.lat}%2C${site.mapa.lon}`}>
+      <div class="mapa" id="mapa" data-lat={site.mapa.lat} data-lon={site.mapa.lon} data-src={`https://www.openstreetmap.org/export/embed.html?bbox=${(site.mapa.lon - 0.004).toFixed(5)}%2C${(site.mapa.lat - 0.002).toFixed(5)}%2C${(site.mapa.lon + 0.004).toFixed(5)}%2C${(site.mapa.lat + 0.002).toFixed(5)}&layer=mapnik&marker=${site.mapa.lat}%2C${site.mapa.lon}`}>
         <div class="mapa-acoes">
           <button class="botao botao-secundario" type="button" id="mostrar-mapa">Mostrar mapa</button>
           <a
